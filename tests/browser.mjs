@@ -828,3 +828,29 @@ lab('dirac', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('elasticity', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /load/);
+  await set('speed', '100');
+  await click('play');
+  await until(`Number(document.getElementById('residual').textContent) < 1e-6`);
+  await click('play');
+  assert.match(await text('tip'), /^0\.53.*beam theory 0\.5365/);
+  await shot('running');
+  await set('initial', 'tap');
+  await set('speed', '0.5');
+  await set('show', 'volume');
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.3`);
+  await click('play');
+  await set('courant', 1.6);
+  assert.match(await text('status'), /^Unstable/);
+  await set('courant', 0.6);
+  for (const initial of ['squeeze', 'shear', 'known']) {
+    await set('initial', initial);
+    await click('step');
+    assert.equal(await text('steps'), '1', initial);
+  }
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});

@@ -52,6 +52,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Maxwell'ss](doc/maxwell.md) | glass, slits and a lens on Yee’s grid; energy and divergence kept exactly; Fresnel and cavity modes | done |
 | [Schrödinger](doc/schrodinger.md) | packets, tunnelling and a well; split-step, Crank-Nicolson and an unstable explicit scheme; exact packets and transmission | done |
 | [Dirac](doc/dirac.md) | Klein’s paradox, trembling motion and fermion doubling; exact Fourier stepping and two difference schemes | done |
+| [Elasticity](doc/elasticity.md) | a loaded beam and two kinds of wave with finite elements; locking; beam theory and exact modes | done |
 
 ## Development
 

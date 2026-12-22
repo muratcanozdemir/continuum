@@ -53,3 +53,5 @@ td, th { padding: 0.15rem 1rem 0.15rem 0; text-align: right; font-variant-numeri
 #profile.plane { height: auto; aspect-ratio: 1; max-width: 32rem; }
 @media (max-width: 45rem) { #profile.plane { height: auto; } }
 #rod.plane-small { height: auto; aspect-ratio: 1; max-width: 16rem; }
+/* A reference drawn the same size as what it is compared with. */
+#rod.body { height: auto; aspect-ratio: 1; max-width: 32rem; }

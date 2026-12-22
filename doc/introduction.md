@@ -34,6 +34,7 @@ and a page that explains both. Everything runs in the browser.
 | Maxwell'ss | [Maxwell's equations](maxwell.md) | [Lab](lab/maxwell/index.html) |
 | Schrödinger | [Schrödinger equation](schrodinger.md) | [Lab](lab/schrodinger/index.html) |
 | Dirac | [Dirac equation](dirac.md) | [Lab](lab/dirac/index.html) |
+| Elasticity | [Elasticity](elasticity.md) | [Lab](lab/elasticity/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution
