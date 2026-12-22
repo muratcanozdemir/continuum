@@ -53,7 +53,10 @@ import { study as together } from '../doc/lab/gaussian/panels.mjs';
 
 import { study as traced } from '../doc/lab/characteristics.mjs';
 
+import { study as lattice } from '../doc/lab/lattice.mjs';
+
 export const TABLES = {
+  'lattice_boltzmann.md': () => markdown(['Velocity'], [lattice(0.8)]),
   'characteristics.md': () => markdown(['Linear', 'Cubic'], ['linear', 'cubic'].map((order) => traced(order))),
   'gaussian.md': () =>
     [

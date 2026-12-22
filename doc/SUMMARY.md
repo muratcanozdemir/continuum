@@ -15,6 +15,7 @@
 - [Staggered grids](staggered.md)
 - [Finite elements](finite_elements.md)
 - [The method of characteristics](characteristics.md)
+- [Lattice Boltzmann](lattice_boltzmann.md)
 - [Measuring convergence](convergence.md)
 
 # Equations

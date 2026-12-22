@@ -18,6 +18,7 @@ equation, its lab.
 - [x] [Iterative solvers](iterative.md): over-relaxation, conjugate gradients, multigrid
 - [x] [Staggered grids](staggered.md)
 - [x] [The method of characteristics](characteristics.md): semi-Lagrangian stepping
+- [x] [Lattice Boltzmann](lattice_boltzmann.md): a fluid from colliding particles
 - [x] [Finite elements](finite_elements.md), in one dimension; the plate capstone extends them to two
 
 ## Equations
