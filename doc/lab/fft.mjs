@@ -74,3 +74,15 @@ export function derivative(u, length, order = 1) {
   return re;
 }
 // ANCHOR_END: spectral
+
+/** The transform of an n by n field, row after row: every row, then every column. */
+export function fft2(re, im, n, inverse = false) {
+  for (let j = 0; j < n; j++) fft(re.subarray(j * n, (j + 1) * n), im.subarray(j * n, (j + 1) * n), inverse);
+  const a = new Float64Array(n);
+  const b = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) [a[j], b[j]] = [re[j * n + i], im[j * n + i]];
+    fft(a, b, inverse);
+    for (let j = 0; j < n; j++) [re[j * n + i], im[j * n + i]] = [a[j], b[j]];
+  }
+}

@@ -707,3 +707,22 @@ lab('gray-scott', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 3);
 });
+
+lab('cahn-hilliard', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /^Stable/);
+  const before = Number(await text('energy'));
+  const mass = Number(await text('mass'));
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.02`);
+  await click('play');
+  assert.ok(Number(await text('energy')) < before);
+  assert.ok(Math.abs(Number(await text('mass')) - mass) < 1e-6);
+  await shot('running');
+  await set('scheme', 'explicit');
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'semi-implicit');
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 3);
+});
