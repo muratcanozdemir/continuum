@@ -23,6 +23,7 @@ and a page that explains both. Everything runs in the browser.
 | Laplace's | [Laplace's equation](laplace.md) | [Lab](lab/laplace/index.html) |
 | Poisson's | [Poisson's equation](poisson.md) | [Lab](lab/poisson/index.html) |
 | Helmholtz | [Helmholtz equation](helmholtz.md) | [Lab](lab/helmholtz/index.html) |
+| Biharmonic | [Biharmonic equation](biharmonic.md) | [Lab](lab/biharmonic/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution

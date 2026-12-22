@@ -28,7 +28,7 @@ test('the examples in the book run', async () => {
       count++;
     }
   }
-  assert.equal(count, 27);
+  assert.equal(count, 28);
 });
 
 test('anchors are included, closed and used', () => {
