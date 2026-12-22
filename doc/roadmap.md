@@ -59,7 +59,7 @@ Equilibrium
 - [x] [Laplace](laplace.md)
 - [x] [Poisson](poisson.md)
 - [x] [Helmholtz](helmholtz.md)
-- [ ] Biharmonic
+- [x] [Biharmonic](biharmonic.md)
 - [ ] Monge-Ampère
 
 ## Capstones

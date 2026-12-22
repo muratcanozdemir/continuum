@@ -617,3 +617,23 @@ lab('helmholtz', async ({ text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('biharmonic', async ({ text, click, set, until, shot }) => {
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Solved')`);
+  await click('play');
+  assert.ok(Number(await text('error')) < 0.02);
+  await shot('running');
+  await set('scheme', 'gauss-seidel');
+  await click('step');
+  assert.ok(Number(await text('residual')) > 0.1);
+  await set('edges', 'supported');
+  await set('initial', 'gaussian');
+  await set('scheme', 'preconditioned');
+  await click('step');
+  assert.match(await text('status'), /Solved/);
+  await set('edges', 'clamped');
+  await set('initial', 'wave');
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});

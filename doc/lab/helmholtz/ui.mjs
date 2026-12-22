@@ -11,7 +11,7 @@ startStationaryLab({
   selects: { initial: initialChoices(PLANE_SHAPES) },
   methods: [['direct', 'Direct, by sine transform'], ['cgnr', 'Conjugate gradients, normal equations'], ['gauss-seidel', 'Gauss-Seidel']],
   problem,
-  solve: { scheme: 'direct', steps: 1 },
+  solve: { scheme: 'direct', steps: 1, grids: [16, 32, 64, 128] },
   // The colours span the answer, however large.
   limits(config, run) {
     const top = run.reference().reduce((a, v) => Math.max(a, Math.abs(v)), 1e-3);

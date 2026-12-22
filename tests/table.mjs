@@ -20,6 +20,7 @@ import { problem as p_membrane } from '../doc/lab/membrane/problem.mjs';
 import { problem as p_laplace } from '../doc/lab/laplace/problem.mjs';
 import { problem as p_poisson } from '../doc/lab/poisson/problem.mjs';
 import { problem as p_helmholtz } from '../doc/lab/helmholtz/problem.mjs';
+import { problem as p_biharmonic } from '../doc/lab/biharmonic/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -124,6 +125,11 @@ export const TABLES = {
     markdown(
       ['Max error'],
       ['direct'].map((scheme) => converge(p_helmholtz, { scheme, k: 12 }, 1, [16, 32, 64, 128])),
+    ),
+  'biharmonic.md': () =>
+    markdown(
+      ['Max error'],
+      ['preconditioned'].map((scheme) => converge(p_biharmonic, { scheme, initial: 'wave' }, 80, [8, 16, 32, 64])),
     ),
 };
 
