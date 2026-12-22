@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klein-Gordon equation lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Klein-Gordon equation lab</h1>
+  <p>u<sub>tt</sub> = c² u<sub>xx</sub> − m² u: waves that disperse. <a href="../../klein-gordon.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" role="img" aria-label="Field along the line. Drag to draw the initial field."></canvas>
+    <canvas id="rod" role="img" aria-label="The line coloured by the field"></canvas>
+    <p class="legend"><span class="numerical">Numerical</span> <span class="exact">Exact</span> <span class="initial">Initial</span> · drag on the plot to draw your own start</p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Δt</dt><dd id="dt"></dd></div>
+      <div><dt>Energy</dt><dd id="energy"></dd></div>
+      <div><dt>Max error</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Initial shape <select name="initial"></select></label>
+    <label class="ring">Motion <select name="motion"></select></label>
+    <label>Ends <select name="boundary"></select></label>
+    <label>Scheme <select name="scheme"></select></label>
+    <label><span>Mass m = <output id="m-value"></output></span>
+      <input name="m" type="range" min="0" max="60" step="1"></label>
+    <label><span>Speed c = <output id="wavespeed-value"></output></span>
+      <input name="wavespeed" type="range" min="0.1" max="2" step="0.05"></label>
+    <label><span>Courant number C = <output id="courant-value"></output></span>
+      <input name="courant" type="range" min="0.1" max="2" step="0.05"></label>
+    <label><span>Grid cells N = <output id="cells-value"></output></span>
+      <input name="cells" type="range" min="32" max="512" step="2"></label>
+    <label>Length <select name="rod"><option>1</option><option>2</option></select></label>
+    <label>Speed (time units per second) <select name="speed"><option>0.1</option><option>0.5</option><option selected>1</option><option>4</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Frequency against wavenumber</h2>
+    <p class="legend"><span class="numerical">Scheme</span> <span class="exact">Equation</span> · against radians per node</p>
+    <canvas id="dispersion" role="img" aria-label="Frequency against wavenumber, of the scheme and of the equation"></canvas>
+    <h2>Convergence</h2>
+    <p>Solve to time 1 on finer and finer grids and compare each with the exact solution.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Max error</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>
