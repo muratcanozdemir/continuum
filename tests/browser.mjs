@@ -443,3 +443,23 @@ lab('sine-gordon', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('fokker-planck', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /^Stable/);
+  const mean = Number(await text('mean'));
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.5`);
+  await click('play');
+  assert.equal(Number(await text('mass')).toFixed(2), '1.00');
+  assert.ok(Number(await text('mean')) > mean, 'pulled to the centre');
+  await shot('running');
+  await set('scheme', 'explicit');
+  await set('step', 0.2);
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'crank-nicolson');
+  await set('step', 0.02);
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});

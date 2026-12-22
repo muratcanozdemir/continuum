@@ -7,6 +7,7 @@
 //     reference(t) -> the state to compare with,
 //     measures?(u) -> numbers to show,
 //     view?(u) -> the line to draw, where the state is not itself one
+//     origin?  -> the position of the first node, if not 0
 //   }
 
 import { maxError } from './measure.mjs';
@@ -28,6 +29,7 @@ export function simulate(problem, config) {
     start: p.start,
     stable: p.stable,
     view: p.view,
+    origin: p.origin,
     problem: p,
     reference,
     measure: () => ({ error: maxError(run.u, reference()), ...p.measures?.(run.u) }),

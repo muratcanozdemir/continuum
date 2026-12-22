@@ -24,7 +24,7 @@ equation, its lab.
 Diffusion
 
 - [x] [Heat](heat.md)
-- [ ] Fokker-Planck, which is also the Kolmogorov forward equation
+- [x] [Fokker-Planck, which is also the Kolmogorov forward equation](fokker-planck.md)
 - [ ] Black-Scholes
 
 Waves

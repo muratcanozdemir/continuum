@@ -54,7 +54,7 @@ export function startLab({
     const view = run.view ?? ((state) => state);
     const [u, start, reference] = [run.u, run.start, run.reference()].map(view);
     const { low, high } = limits(config, run);
-    drawProfile(profileCanvas, { start, u, reference, length: config.length, low, high });
+    drawProfile(profileCanvas, { start, u, reference, length: config.length, origin: run.origin, low, high });
     drawRod($('rod'), u, low, high);
     for (const [id, text] of Object.entries(readouts(run))) $(id).textContent = text;
   }
