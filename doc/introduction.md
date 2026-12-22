@@ -32,6 +32,7 @@ and a page that explains both. Everything runs in the browser.
 | Shallow waters | [Shallow water equations](shallow-water.md) | [Lab](lab/shallow-water/index.html) |
 | Navier-Stokes and Eulers | [Navier-Stokes and Euler equations](navier-stokes.md) | [Lab](lab/navier-stokes/index.html) |
 | Maxwell'ss | [Maxwell's equations](maxwell.md) | [Lab](lab/maxwell/index.html) |
+| Schrödinger | [Schrödinger equation](schrodinger.md) | [Lab](lab/schrodinger/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution

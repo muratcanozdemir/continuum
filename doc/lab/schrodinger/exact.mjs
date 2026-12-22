@@ -1,0 +1,58 @@
+// What is known exactly.
+
+// ANCHOR: free
+/** A Gaussian packet of width sigma, moving at k, with nothing in its way. */
+export function freePacket(x0, k, sigma) {
+  return (x, t) => {
+    // The width grows by the complex factor 1 + i t / (2 sigma^2).
+    const b = t / (2 * sigma * sigma);
+    const size = 1 + b * b;
+    const d = x - x0 - k * t;
+    const amplitude = (2 * Math.PI * sigma * sigma) ** -0.25 * size ** -0.25 * Math.exp(-(d * d) / (4 * sigma * sigma * size));
+    const phase = (d * d * b) / (4 * sigma * sigma * size) + k * (x - x0) - (k * k * t) / 2 - Math.atan(b) / 2;
+    return [amplitude * Math.cos(phase), amplitude * Math.sin(phase)];
+  };
+}
+// ANCHOR_END: free
+
+// ANCHOR: well
+/**
+ * In V = w^2 x^2 / 2 a packet of the ground state's width swings to and fro
+ * without changing shape, as the classical particle does.
+ */
+export function wellPacket(x0, k, w) {
+  return (x, t) => {
+    const [c, s] = [Math.cos(w * t), Math.sin(w * t)];
+    const at = x0 * c + (k / w) * s;
+    const p = k * c - w * x0 * s;
+    const amplitude = (w / Math.PI) ** 0.25 * Math.exp((-w * (x - at) ** 2) / 2);
+    const phase = p * x - (p * at) / 2 - (w * t) / 2 - (k * x0) / 2;
+    return [amplitude * Math.cos(phase), amplitude * Math.sin(phase)];
+  };
+}
+// ANCHOR_END: well
+
+// ANCHOR: barrier
+/** The part of a wave of wavenumber k that gets through a square barrier. */
+export function transmission(k, height, width) {
+  const over = (k * k) / 2 - height;
+  if (height === 0) return 1;
+  if (Math.abs(over) < 1e-9) return 1 / (1 + (height * width * width) / 2);
+  const q = Math.sqrt(2 * Math.abs(over));
+  const s = over > 0 ? Math.sin(q * width) : Math.sinh(q * width);
+  return 1 / (1 + (height * height * s * s) / (4 * ((k * k) / 2) * Math.abs(over)));
+}
+
+/** The same for a packet: each wavenumber in it weighted by how likely it is. */
+export function packetTransmission(k0, sigma, height, width) {
+  const spread = 1 / (2 * sigma);
+  let [through, total] = [0, 0];
+  for (let j = -600; j <= 600; j++) {
+    const k = k0 + (j / 100) * spread;
+    const weight = Math.exp(-(((k - k0) / spread) ** 2) / 2);
+    total += weight;
+    if (k > 0) through += weight * transmission(k, height, width);
+  }
+  return through / total;
+}
+// ANCHOR_END: barrier

@@ -24,6 +24,7 @@ import { problem as p_biharmonic } from '../doc/lab/biharmonic/problem.mjs';
 import { problem as p_monge_ampere } from '../doc/lab/monge-ampere/problem.mjs';
 import { problem as p_eikonal } from '../doc/lab/eikonal/problem.mjs';
 import { problem as p_hamilton_jacobi } from '../doc/lab/hamilton-jacobi/problem.mjs';
+import { problem as p_schrodinger } from '../doc/lab/schrodinger/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -168,6 +169,11 @@ export const TABLES = {
     markdown(
       ['Godunov', 'Lax-Friedrichs', 'ENO'],
       ['godunov', 'lax-friedrichs', 'eno2'].map((scheme) => converge(p_hamilton_jacobi, { scheme,  }, 0.5, [50, 100, 200, 400])),
+    ),
+  'schrodinger.md': () =>
+    markdown(
+      ['Crank-Nicolson'],
+      ['crank-nicolson'].map((scheme) => converge(p_schrodinger, { scheme, initial: 'free', step: 0.005 }, 5, [256, 512, 1024, 2048])),
     ),
 };
 
