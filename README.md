@@ -14,6 +14,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Differences and boundaries](doc/differences.md) | the second difference under Dirichlet, Neumann and periodic ends, and its implicit solve |
 | [Linear solvers](doc/linear_solvers.md) | tridiagonal and cyclic systems in linear time |
 | [Time integrators](doc/integrators.md) | Euler, Heun, Runge-Kutta 4, Strang splitting and where each is stable |
+| [Fourier](doc/fourier.md) | the fast transform and spectral derivatives |
 | [Measuring convergence](doc/convergence.md) | norms of the error and the observed order |
 
 | Equation | What it shows | Status |
