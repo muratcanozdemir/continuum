@@ -463,3 +463,25 @@ lab('fokker-planck', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('black-scholes', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /^Stable/);
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.5`);
+  await click('play');
+  assert.ok(Number(await text('atStrike')) > 0.05);
+  assert.ok(Number(await text('error')) < 1e-2);
+  await shot('running');
+  await set('initial', 'digital');
+  await set('step', 0.1);
+  assert.match(await text('status'), /rings/);
+  await set('scheme', 'explicit');
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'crank-nicolson');
+  await set('step', 0.01);
+  await set('initial', 'call');
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});

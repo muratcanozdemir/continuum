@@ -13,6 +13,7 @@ import { problem as p_allen_cahn } from '../doc/lab/allen-cahn/problem.mjs';
 import { problem as p_klein_gordon } from '../doc/lab/klein-gordon/problem.mjs';
 import { problem as p_sine_gordon } from '../doc/lab/sine-gordon/problem.mjs';
 import { problem as p_fokker_planck } from '../doc/lab/fokker-planck/problem.mjs';
+import { problem as p_black_scholes } from '../doc/lab/black-scholes/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -82,6 +83,11 @@ export const TABLES = {
     markdown(
       ['Crank-Nicolson', 'Backward Euler'],
       ['crank-nicolson', 'backward-euler'].map((scheme) => converge(p_fokker_planck, { scheme,  }, 1, [30, 60, 120, 240])),
+    ),
+  'black-scholes.md': () =>
+    markdown(
+      ['Crank-Nicolson', 'Implicit'],
+      ['crank-nicolson', 'implicit'].map((scheme) => converge(p_black_scholes, { scheme,  }, 1, [40, 80, 160, 320])),
     ),
 };
 

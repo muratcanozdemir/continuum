@@ -28,3 +28,4 @@
 - [Klein-Gordon equation](klein-gordon.md)
 - [Sine-Gordon equation](sine-gordon.md)
 - [Fokker-Planck equation](fokker-planck.md)
+- [Black-Scholes equation](black-scholes.md)
