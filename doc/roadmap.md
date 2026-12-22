@@ -16,8 +16,8 @@ equation, its lab.
 - [x] [Finite volumes](finite_volumes.md): HLL fluxes and slope limiters
 - [x] [Grids in two dimensions](grids.md): the Laplacian and alternating directions
 - [x] [Iterative solvers](iterative.md): over-relaxation, conjugate gradients, multigrid
-- [ ] Staggered grids
-- [ ] Finite elements
+- [x] [Staggered grids](staggered.md)
+- [x] [Finite elements](finite_elements.md), in one dimension; the plate capstone extends them to two
 
 ## Equations
 

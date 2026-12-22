@@ -18,6 +18,8 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Finite volumes](doc/finite_volumes.md) | conservation laws with HLL fluxes, slope limiters and three boundaries |
 | [Grids in two dimensions](doc/grids.md) | fields, the five-point Laplacian, alternating-direction implicit steps |
 | [Iterative solvers](doc/iterative.md) | over-relaxation, conjugate gradients and multigrid |
+| [Staggered grids](doc/staggered.md) | two quantities that drive each other, half a cell and half a step apart |
+| [Finite elements](doc/finite_elements.md) | hat functions on uneven nodes, assembled and solved |
 | [Measuring convergence](doc/convergence.md) | norms of the error and the observed order |
 
 | Equation | What it shows | Status |
