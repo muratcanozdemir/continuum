@@ -225,3 +225,51 @@ lab('wave', async ({ run, text, click, set, until, shot }) => {
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.1);
   await shot('convergence');
 });
+
+lab('advection', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /smears/);
+  const amount = await text('mass');
+  const modes = () => run(`document.getElementById('modes').toDataURL()`);
+  const plotted = await modes();
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.5`);
+  await click('play');
+  assert.equal(await text('mass'), amount, 'the ring keeps its total');
+  assert.ok(Number(await text('peak')) < 1, 'upwind smears the peak');
+  await shot('running');
+
+  await set('scheme', 'lax-wendroff');
+  assert.match(await text('status'), /ripples/);
+  assert.notEqual(await modes(), plotted, 'the mode plot follows the scheme');
+  await set('courant', 1);
+  assert.match(await text('status'), /exact/);
+  await click('step');
+  assert.ok(Number(await text('error')) < 1e-12);
+
+  await set('courant', 1.2);
+  assert.match(await text('status'), /^Unstable/);
+  await set('scheme', 'ftcs');
+  await set('courant', 0.8);
+  assert.match(await text('status'), /every mode/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await shot('blown-up');
+
+  const hidden = () => run(`document.querySelector('.ends').hidden`);
+  assert.equal(await hidden(), true);
+  await set('boundary', 'inflow');
+  assert.equal(await hidden(), false);
+  await set('inflow', 1);
+  await set('velocity', -0.55);
+  await set('scheme', 'upwind');
+  await click('step');
+  assert.equal(await text('steps'), '1');
+
+  await set('velocity', 0.55);
+  await set('inflow', 0);
+  await set('boundary', 'periodic');
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 5);
+  assert.ok(Math.abs(Number(await text('order')) - 1) < 0.1);
+  await shot('convergence');
+});

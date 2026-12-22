@@ -8,6 +8,7 @@ and a page that explains both. Everything runs in the browser.
 |---|---|---|
 | Heat | [Heat equation](heat.md) | [Lab](lab/heat/index.html) |
 | Wave | [Wave equation](wave.md) | [Lab](lab/wave/index.html) |
+| Advection | [Advection equation](advection.md) | [Lab](lab/advection/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution

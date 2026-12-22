@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { convergence as heat } from '../doc/lab/heat/convergence.mjs';
 import { convergence as wave } from '../doc/lab/wave/convergence.mjs';
+import { convergence as advection } from '../doc/lab/advection/convergence.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -26,6 +27,13 @@ export const TABLES = {
       ['Leapfrog', 'θ = 1/4', 'θ = 1/2'],
       ['leapfrog', 'average-acceleration', 'implicit'].map((scheme) =>
         wave({ scheme, profile: INITIAL.gaussian.f, motion: 'right', boundary: 'fixed', length: 1, speed: 0.5, time: 1 }),
+      ),
+    ),
+  'advection.md': () =>
+    markdown(
+      ['Upwind', 'Lax-Friedrichs', 'Lax-Wendroff'],
+      ['upwind', 'lax-friedrichs', 'lax-wendroff'].map((scheme) =>
+        advection({ scheme, profile: INITIAL.gaussian.f, boundary: 'periodic', length: 1, velocity: 0.5, time: 1 }),
       ),
     ),
 };
