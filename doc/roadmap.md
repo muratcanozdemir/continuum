@@ -64,7 +64,7 @@ Equilibrium
 
 ## Capstones
 
-- [ ] Shallow water: a channel, from finite volumes
+- [x] [Shallow water: a channel, from finite volumes](shallow-water.md)
 - [ ] Navier-Stokes, with Euler: flow round an obstacle
 - [ ] Maxwell, with the electromagnetic wave equation: fields on a staggered grid
 - [ ] Schrödinger: a packet meeting a barrier

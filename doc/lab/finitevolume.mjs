@@ -3,6 +3,9 @@
 // q has one or more parts (height and momentum, say), each a Float64Array of
 // cell averages. A law says what its flux is and how fast its waves can go:
 //   { flux: (cell) => [...], speeds: (cell) => [slowest, fastest] }
+// A law may also give waves: (left, right) => [slowest, fastest] where the two
+// states' own speeds do not bound what happens between them, and trusts(cell)
+// to say where a sloped face value may be used instead of the cell's average.
 
 import { INTEGRATORS } from './integrators.mjs';
 
@@ -26,9 +29,12 @@ export const LIMITERS = {
  * (Harten, Lax and van Leer).
  */
 export function hll(law, left, right) {
-  const [a, b] = [law.speeds(left), law.speeds(right)];
-  const slow = Math.min(a[0], b[0]);
-  const fast = Math.max(a[1], b[1]);
+  let waves = law.waves?.(left, right);
+  if (!waves) {
+    const [a, b] = [law.speeds(left), law.speeds(right)];
+    waves = [Math.min(a[0], b[0]), Math.max(a[1], b[1])];
+  }
+  const [slow, fast] = waves;
   if (slow >= 0) return law.flux(left);
   if (fast <= 0) return law.flux(right);
   const [f, g] = [law.flux(left), law.flux(right)];
@@ -61,11 +67,13 @@ export function rate(law, q, { dx, boundary, limiter = 'minmod', odd = [] }) {
     return (flipped ? -1 : 1) * q[k][cellAt(i, n, boundary)];
   };
   // The state of cell i at its right face (side 1) or its left (side -1).
-  const face = (i, side) =>
-    q.map((_, k) => {
+  const face = (i, side) => {
+    const sloped = q.map((_, k) => {
       const here = value(k, i);
       return here + (side / 2) * slope(here - value(k, i - 1), value(k, i + 1) - here);
     });
+    return !law.trusts || law.trusts(sloped) ? sloped : q.map((_, k) => value(k, i));
+  };
   const fluxes = Array.from({ length: n + 1 }, (_, i) => hll(law, face(i - 1, 1), face(i, -1)));
   return q.map((_, k) => Float64Array.from({ length: n }, (__, i) => (fluxes[i][k] - fluxes[i + 1][k]) / dx));
 }

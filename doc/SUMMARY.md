@@ -41,3 +41,4 @@
 - [Hamilton-Jacobi equation](hamilton-jacobi.md)
 - [Gray-Scott equations](gray-scott.md)
 - [Cahn-Hilliard equation](cahn-hilliard.md)
+- [Shallow water equations](shallow-water.md)

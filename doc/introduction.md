@@ -29,6 +29,7 @@ and a page that explains both. Everything runs in the browser.
 | Hamilton-Jacobi | [Hamilton-Jacobi equation](hamilton-jacobi.md) | [Lab](lab/hamilton-jacobi/index.html) |
 | Gray-Scotts | [Gray-Scott equations](gray-scott.md) | [Lab](lab/gray-scott/index.html) |
 | Cahn-Hilliard | [Cahn-Hilliard equation](cahn-hilliard.md) | [Lab](lab/cahn-hilliard/index.html) |
+| Shallow waters | [Shallow water equations](shallow-water.md) | [Lab](lab/shallow-water/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution
