@@ -370,3 +370,28 @@ lab('fisher', async ({ run, text, click, set, until, shot }) => {
   assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('allen-cahn', async ({ run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  await set('initial', 'mixture');
+  const before = Number(await text('energy'));
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 2`);
+  await click('play');
+  assert.ok(Number(await text('energy')) < before, 'energy falls');
+  await shot('running');
+  await set('scheme', 'explicit');
+  await set('initial', 'island');
+  await set('cells', 256);
+  await set('step', 1);
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'split');
+  await set('step', 0.1);
+  await set('cells', 128);
+  await set('initial', 'wall');
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.35);
+});

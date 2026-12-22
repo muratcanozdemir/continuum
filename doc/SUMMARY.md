@@ -24,3 +24,4 @@
 - [Burgers equation](burgers.md)
 - [Telegraph equation](telegraph.md)
 - [Fisher-KPP equation](fisher.md)
+- [Allen-Cahn equation](allen-cahn.md)
