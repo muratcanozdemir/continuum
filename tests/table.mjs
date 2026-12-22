@@ -33,7 +33,10 @@ function markdown(headings, columns) {
   return [`| Cells | ${headings.join(' | ')} |`, `|---|${headings.map(() => '---|').join('')}`, ...rows, ''].join('\n');
 }
 
+import { gridStudy } from '../doc/lab/gray-scott/problem.mjs';
+
 export const TABLES = {
+  'gray-scott.md': () => markdown(['Error'], [gridStudy({})]),
   'heat.md': () =>
     markdown(
       ['FTCS', 'Crank-Nicolson', 'Backward Euler'],

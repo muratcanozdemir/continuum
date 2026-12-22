@@ -689,3 +689,21 @@ lab('hamilton-jacobi', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 1) < 0.3);
 });
+
+lab('gray-scott', async ({ run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 800`);
+  await click('play');
+  assert.ok(Number(await text('covered')) > 0.02);
+  assert.ok(Number(await text('error')) < 0.1);
+  await shot('running');
+  await set('step', 8);
+  assert.match(await text('status'), /^Unstable/);
+  await set('scheme', 'semi-implicit');
+  await click('step');
+  assert.equal(await text('status'), 'Stable.');
+  await set('step', 1);
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 3);
+});

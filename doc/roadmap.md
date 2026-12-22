@@ -51,7 +51,7 @@ Reaction and diffusion
 
 - [x] [Fisher-KPP](fisher.md)
 - [x] [Allen-Cahn](allen-cahn.md)
-- [ ] Gray-Scott
+- [x] [Gray-Scott](gray-scott.md)
 - [ ] Cahn-Hilliard
 
 Equilibrium
