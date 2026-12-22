@@ -11,6 +11,7 @@ and a page that explains both. Everything runs in the browser.
 | Advection | [Advection equation](advection.md) | [Lab](lab/advection/index.html) |
 | Burgers | [Burgers equation](burgers.md) | [Lab](lab/burgers/index.html) |
 | Telegraph | [Telegraph equation](telegraph.md) | [Lab](lab/telegraph/index.html) |
+| Fisher-KPP | [Fisher-KPP equation](fisher.md) | [Lab](lab/fisher/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution

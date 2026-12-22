@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fisher-KPP equation lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Fisher-KPP equation lab</h1>
+  <p>u<sub>t</sub> = D u<sub>xx</sub> + r u(1 − u): a population that spreads and grows. <a href="../../fisher.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" role="img" aria-label="Population along the line. Drag to draw the initial population."></canvas>
+    <canvas id="rod" role="img" aria-label="The line coloured by population"></canvas>
+    <p class="legend"><span class="numerical">Numerical</span> <span class="exact">Exact</span> <span class="initial">Initial</span> · drag on the plot to draw your own start</p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Δt</dt><dd id="dt"></dd></div>
+      <div><dt>Total</dt><dd id="population"></dd></div>
+      <div><dt>Max error</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Initial population <select name="initial"></select></label>
+    <label>Ends <select name="boundary"></select></label>
+    <label>Scheme <select name="scheme"></select></label>
+    <label><span>Diffusivity D = <output id="D-value"></output></span>
+      <input name="D" type="range" min="0.0001" max="0.005" step="0.0001"></label>
+    <label><span>Growth rate r = <output id="r-value"></output></span>
+      <input name="r" type="range" min="1" max="20" step="1"></label>
+    <label><span>Time step rΔt at 200 cells = <output id="step-value"></output></span>
+      <input name="step" type="range" min="0.01" max="0.4" step="0.01"></label>
+    <label><span>Grid cells N = <output id="cells-value"></output></span>
+      <input name="cells" type="range" min="50" max="400" step="2"></label>
+    <label>Length <select name="rod"><option>1</option><option>2</option></select></label>
+    <label>Speed (time units per second) <select name="speed"><option>0.1</option><option>0.5</option><option selected>1</option><option>4</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Solve to time 1 on finer and finer grids and compare each with the exact solution.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Max error</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

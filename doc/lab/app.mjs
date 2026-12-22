@@ -22,7 +22,18 @@ const MAX_STEPS_PER_FRAME = 2000;
  * measure      (config, profile) -> convergence rows
  * redraw       optional (run), for drawings of the lab's own
  */
-export function startLab({ shapes = INITIAL, defaults, selects, options, create, limits, describe, readouts, measure, redraw = () => {} }) {
+export function startLab({
+  shapes = INITIAL,
+  defaults,
+  selects,
+  options,
+  create,
+  limits,
+  describe,
+  readouts = plainReadouts,
+  measure,
+  redraw = () => {},
+}) {
   const $ = (id) => document.getElementById(id);
   const form = $('controls');
   const profileCanvas = $('profile');
@@ -38,8 +49,10 @@ export function startLab({ shapes = INITIAL, defaults, selects, options, create,
   const number = (name) => Number(value(name));
 
   function draw() {
-    const { u, start, config } = run;
-    const reference = run.reference();
+    const { config } = run;
+    // A state need not be a line: a lab may say which one to draw.
+    const view = run.view ?? ((state) => state);
+    const [u, start, reference] = [run.u, run.start, run.reference()].map(view);
     const { low, high } = limits(config, run);
     drawProfile(profileCanvas, { start, u, reference, length: config.length, low, high });
     drawRod($('rod'), u, low, high);
@@ -63,7 +76,7 @@ export function startLab({ shapes = INITIAL, defaults, selects, options, create,
   }
 
   function reset() {
-    run = create(options(number, value, drawn));
+    run = create(options ? options(number, value, drawn) : controls(form, drawn));
     owed = 0;
     status();
     draw();
@@ -193,3 +206,24 @@ export function startLab({ shapes = INITIAL, defaults, selects, options, create,
 
 /** The [value, label] pairs of the initial conditions, the drawn one last. */
 export const initialChoices = (shapes = INITIAL) => [...Object.entries(shapes).map(([key, { label }]) => [key, label]), ['drawn', 'Drawn by you']];
+
+/** The options of a run when each control is named after what it sets. */
+function controls(form, drawn) {
+  const out = { drawn };
+  for (const element of form.elements) {
+    if (!element.name || element.name === 'speed') continue;
+    const number = Number(element.value);
+    // "rod" is the length: a control may not be called that.
+    out[element.name === 'rod' ? 'length' : element.name] = Number.isNaN(number) ? element.value : number;
+  }
+  return out;
+}
+
+/** Time, steps, the time step, and each thing the run measures. */
+function plainReadouts(run) {
+  const out = { time: run.time.toFixed(3), steps: run.steps, dt: run.dt.toPrecision(3) };
+  for (const [name, x] of Object.entries(run.measure())) {
+    out[name] = run.blownUp ? '-' : name === 'error' ? x.toExponential(2) : x.toPrecision(4);
+  }
+  return out;
+}

@@ -7,6 +7,8 @@ import { convergence as wave } from '../doc/lab/wave/convergence.mjs';
 import { convergence as advection } from '../doc/lab/advection/convergence.mjs';
 import { convergence as burgers } from '../doc/lab/burgers/convergence.mjs';
 import { convergence as telegraph } from '../doc/lab/telegraph/convergence.mjs';
+import { converge } from '../doc/lab/problem.mjs';
+import { problem as fisher } from '../doc/lab/fisher/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -51,6 +53,11 @@ export const TABLES = {
       ['leapfrog', 'average-acceleration'].map((scheme) =>
         telegraph({ scheme, profile: INITIAL.gaussian.f, motion: 'right', boundary: 'open', length: 1, speed: 0.5, a: 0.3, b: 0, time: 1 }),
       ),
+    ),
+  'fisher.md': () =>
+    markdown(
+      ['Split', 'Explicit'],
+      ['split', 'explicit'].map((scheme) => converge(fisher, { scheme }, 1, [50, 100, 200, 400])),
     ),
 };
 
