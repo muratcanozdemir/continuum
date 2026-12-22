@@ -53,10 +53,10 @@ finite differences, so agreement between the two means something.
 ## The numerical methods
 
 Cut the rod into `N` cells of width `Δx = L/N` and step time by `Δt`. The
-curvature becomes a second difference:
+curvature becomes a [second difference](differences.md):
 
 ```js
-{{#include lab/heat/solver.mjs:laplacian}}
+{{#include lab/stencil.mjs:laplacian}}
 ```
 
 With `r = α Δt / Δx²`, one family of schemes covers the three the lab offers. It
@@ -74,7 +74,7 @@ differs only in how much of the second difference is taken at the new time:
 
 A tridiagonal system is solved in `O(N)` by elimination. On a ring the two
 corners are filled as well, which the Sherman-Morrison formula handles with a
-second solve.
+second solve: see [linear solvers](linear_solvers.md).
 
 ## Stability
 

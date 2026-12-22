@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BOUNDARIES, SCHEMES, applyBoundary, stabilityLimit, step, totalHeat } from '../doc/lab/heat/solver.mjs';
-import { solveCyclic, solveTridiagonal } from '../doc/lab/tridiagonal.mjs';
 import { maxError } from '../doc/lab/measure.mjs';
 import { INITIAL, interpolate, sample } from '../doc/lab/initial.mjs';
 
@@ -14,27 +13,6 @@ function run(u, r, theta, boundary, steps) {
   for (let i = 0; i < steps; i++) u = step(u, r, theta, boundary);
   return u;
 }
-
-test('tridiagonal solvers satisfy their systems', () => {
-  const next = random(7);
-  for (const n of [3, 4, 17, 64]) {
-    const lower = Float64Array.from({ length: n }, () => -next());
-    const upper = Float64Array.from({ length: n }, () => -next());
-    const diag = Float64Array.from({ length: n }, () => 3 + next());
-    const rhs = Float64Array.from({ length: n }, () => next() - 0.5);
-    for (const corner of [0, -0.7]) {
-      const x = corner ? solveCyclic(lower, diag, upper, corner, rhs) : solveTridiagonal(lower, diag, upper, rhs);
-      for (let i = 0; i < n; i++) {
-        let sum = diag[i] * x[i];
-        if (i > 0) sum += lower[i] * x[i - 1];
-        if (i < n - 1) sum += upper[i] * x[i + 1];
-        if (i === 0) sum += corner * x[n - 1];
-        if (i === n - 1) sum += corner * x[0];
-        assert.ok(Math.abs(sum - rhs[i]) < 1e-12, `row ${i} of ${n}`);
-      }
-    }
-  }
-});
 
 test('boundary conditions are applied to a copy', () => {
   const u = Float64Array.of(1, 2, 3);

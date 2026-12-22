@@ -1,6 +1,15 @@
 # Summary
 
 [Introduction](introduction.md)
+[Roadmap](roadmap.md)
+
+# Foundations
+
+- [Differences and boundaries](differences.md)
+- [Linear solvers](linear_solvers.md)
+- [Measuring convergence](convergence.md)
+
+# Equations
 
 - [Heat equation](heat.md)
 - [Wave equation](wave.md)

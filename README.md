@@ -6,6 +6,15 @@ and a page that explains both. No dependencies; everything runs in the browser.
 
 **Read and play:** <https://muratcanozdemir.github.io/continuum/>
 
+Built as parts that fit together: foundations, then equations, then capstones
+made from both. [The roadmap](doc/roadmap.md) lists all of them.
+
+| Foundation | What it is |
+|---|---|
+| [Differences and boundaries](doc/differences.md) | the second difference under Dirichlet, Neumann and periodic ends, and its implicit solve |
+| [Linear solvers](doc/linear_solvers.md) | tridiagonal and cyclic systems in linear time |
+| [Measuring convergence](doc/convergence.md) | norms of the error and the observed order |
+
 | Equation | What it shows | Status |
 |---|---|---|
 | [Heat](doc/heat.md) | diffusion; explicit, Crank-Nicolson and backward Euler; three kinds of boundary; stability and convergence | done |

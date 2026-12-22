@@ -3,7 +3,7 @@
 // The grid has n intervals and n+1 nodes. A state is a Float64Array of n+1
 // values. With periodic boundaries the last node is a copy of the first.
 
-import { solveCyclic, solveTridiagonal } from '../tridiagonal.mjs';
+import { secondDifference, solveImplicit } from '../stencil.mjs';
 
 export const SCHEMES = { ftcs: 0, 'crank-nicolson': 0.5, 'backward-euler': 1 };
 export const BOUNDARIES = ['dirichlet', 'neumann', 'periodic'];
@@ -28,21 +28,6 @@ export function applyBoundary(state, boundary, left = 0, right = 0) {
   return u;
 }
 
-// ANCHOR: laplacian
-/**
- * The second difference u[i-1] - 2u[i] + u[i+1] at node i. An insulated end
- * mirrors its neighbour (no flux); a periodic end wraps round; a fixed end
- * never changes.
- */
-function secondDifference(u, i, boundary) {
-  const n = u.length - 1;
-  if (i > 0 && i < n) return u[i - 1] - 2 * u[i] + u[i + 1];
-  if (boundary === 'neumann') return 2 * (u[i === 0 ? 1 : n - 1] - u[i]);
-  if (boundary === 'periodic') return u[n - 1] - 2 * u[0] + u[1];
-  return 0;
-}
-// ANCHOR_END: laplacian
-
 // ANCHOR: step
 /**
  * Advances the state by one time step of the theta method:
@@ -58,25 +43,7 @@ export function step(u, r, theta, boundary) {
     if (boundary === 'periodic') rhs[n] = rhs[0];
     return rhs;
   }
-  const size = boundary === 'periodic' ? n : n + 1;
-  const lower = new Float64Array(size).fill(-theta * r);
-  const upper = new Float64Array(size).fill(-theta * r);
-  const diag = new Float64Array(size).fill(1 + 2 * theta * r);
-  if (boundary === 'periodic') {
-    const x = solveCyclic(lower, diag, upper, -theta * r, rhs.subarray(0, n));
-    const next = new Float64Array(n + 1);
-    next.set(x);
-    next[n] = x[0];
-    return next;
-  }
-  if (boundary === 'neumann') {
-    upper[0] *= 2;
-    lower[n] *= 2;
-  } else {
-    diag[0] = diag[n] = 1;
-    upper[0] = lower[n] = 0;
-  }
-  return solveTridiagonal(lower, diag, upper, rhs);
+  return solveImplicit(rhs, theta * r, boundary);
 }
 // ANCHOR_END: step
 
