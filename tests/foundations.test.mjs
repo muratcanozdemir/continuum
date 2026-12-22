@@ -5,6 +5,7 @@ import { KINDS, secondDifference, solveImplicit } from '../doc/lab/stencil.mjs';
 import { solveCyclic, solveTridiagonal } from '../doc/lab/tridiagonal.mjs';
 import { l1Error, maxError, observedOrder } from '../doc/lab/measure.mjs';
 import { createRun } from '../doc/lab/run.mjs';
+import { derivative, fft } from '../doc/lab/fft.mjs';
 import { INTEGRATORS, growth, strang } from '../doc/lab/integrators.mjs';
 
 // A small seeded generator, so that a failure can be repeated.
@@ -105,4 +106,37 @@ test('Strang splitting is second order for parts that do not commute', () => {
   const first = (u, dt) => Float64Array.of(u[0] + dt * u[1], u[1]);
   const second = (u, dt) => Float64Array.of(u[0], u[1] - dt * u[0]);
   assert.ok(Math.abs(orderOf(strang(first, second)) - 2) < 0.1);
+});
+
+test('the fast transform is the slow one, and its inverse undoes it', () => {
+  const next = random(31);
+  for (const n of [1, 2, 8, 64]) {
+    const x = Array.from({ length: n }, () => [next() - 0.5, next() - 0.5]);
+    const re = Float64Array.from(x, (v) => v[0]);
+    const im = Float64Array.from(x, (v) => v[1]);
+    fft(re, im);
+    for (let m = 0; m < n; m++) {
+      let [a, b] = [0, 0];
+      x.forEach(([p, q], j) => {
+        const angle = (-2 * Math.PI * j * m) / n;
+        a += p * Math.cos(angle) - q * Math.sin(angle);
+        b += p * Math.sin(angle) + q * Math.cos(angle);
+      });
+      assert.ok(Math.abs(re[m] - a) < 1e-10 && Math.abs(im[m] - b) < 1e-10, `${n} ${m}`);
+    }
+    fft(re, im, true);
+    assert.ok(maxError(re, x.map((v) => v[0])) < 1e-12 && maxError(im, x.map((v) => v[1])) < 1e-12);
+  }
+  assert.throws(() => fft(new Float64Array(6), new Float64Array(6)), RangeError);
+});
+
+test('spectral derivatives of every order are exact for the waves the grid holds', () => {
+  const [n, length] = [32, 3];
+  const k = (2 * Math.PI * 5) / length;
+  const x = Array.from({ length: n }, (_, i) => (i * length) / n);
+  const u = x.map((v) => Math.sin(k * v));
+  for (const order of [1, 2, 3, 4]) {
+    const exact = x.map((v) => k ** order * Math.sin(k * v + (order * Math.PI) / 2));
+    assert.ok(maxError(derivative(u, length, order), exact) < 1e-9 * k ** order, `order ${order}`);
+  }
 });

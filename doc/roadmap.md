@@ -12,7 +12,7 @@ equation, its lab.
 - [x] [Linear solvers](linear_solvers.md): tridiagonal and cyclic
 - [x] [Measuring convergence](convergence.md)
 - [x] [Time integrators](integrators.md): Runge-Kutta and operator splitting
-- [ ] Fourier series and the fast Fourier transform: spectral methods
+- [x] [Fourier series and the fast Fourier transform](fourier.md): spectral derivatives
 - [ ] Finite volumes: numerical fluxes and limiters
 - [ ] Grids in two dimensions, and drawing fields
 - [ ] Iterative solvers: Jacobi, successive over-relaxation, conjugate gradients, multigrid
