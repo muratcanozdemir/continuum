@@ -45,7 +45,7 @@ Nonlinear waves and fronts
 - [x] [Korteweg-de Vries](kdv.md)
 - [x] [Sine-Gordon](sine-gordon.md)
 - [x] [Eikonal](eikonal.md)
-- [ ] Hamilton-Jacobi
+- [x] [Hamilton-Jacobi](hamilton-jacobi.md)
 
 Reaction and diffusion
 

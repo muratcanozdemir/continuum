@@ -669,3 +669,23 @@ lab('eikonal', async ({ text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Number(await text('order')) > 0.6);
 });
+
+lab('hamilton-jacobi', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /Hopf-Lax/);
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.45`);
+  await click('play');
+  assert.ok(Number(await text('error')) < 0.01);
+  await shot('running');
+  await set('scheme', 'central');
+  assert.match(await text('status'), /kink/);
+  await set('scheme', 'godunov');
+  await set('courant', 3);
+  assert.match(await text('status'), /^Unstable/);
+  await set('courant', 0.8);
+  await set('hamiltonian', 'front');
+  await click('step');
+  await set('hamiltonian', 'quadratic');
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 1) < 0.3);
+});
