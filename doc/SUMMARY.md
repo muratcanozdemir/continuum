@@ -10,6 +10,8 @@
 - [Time integrators](integrators.md)
 - [Fourier series and the fast transform](fourier.md)
 - [Finite volumes](finite_volumes.md)
+- [Grids in two dimensions](grids.md)
+- [Iterative solvers](iterative.md)
 - [Measuring convergence](convergence.md)
 
 # Equations

@@ -14,8 +14,8 @@ equation, its lab.
 - [x] [Time integrators](integrators.md): Runge-Kutta and operator splitting
 - [x] [Fourier series and the fast Fourier transform](fourier.md): spectral derivatives
 - [x] [Finite volumes](finite_volumes.md): HLL fluxes and slope limiters
-- [ ] Grids in two dimensions, and drawing fields
-- [ ] Iterative solvers: Jacobi, successive over-relaxation, conjugate gradients, multigrid
+- [x] [Grids in two dimensions](grids.md): the Laplacian and alternating directions
+- [x] [Iterative solvers](iterative.md): over-relaxation, conjugate gradients, multigrid
 - [ ] Staggered grids
 - [ ] Finite elements
 
