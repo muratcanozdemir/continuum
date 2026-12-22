@@ -37,6 +37,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Black-Scholes](doc/black-scholes.md) | option values; three schemes; the formula and the expectation; ringing at a jump | done |
 | [Continuity](doc/continuity.md) | conservation of mass in a flow of varying speed; finite volumes with limiters; exact along the paths | done |
 | [Korteweg-de Vries](doc/kdv.md) | solitons; Zabusky-Kruskal and Fourier spectral schemes; exact one and two solitons | done |
+| [Vibrating membrane](doc/membrane.md) | a square drum head; leapfrog and an alternating-direction implicit scheme; exact modes | done |
 
 ## Development
 

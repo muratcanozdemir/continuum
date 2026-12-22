@@ -529,3 +529,34 @@ lab('kdv', async ({ run, text, click, set, until, shot }) => {
   assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 3);
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.3);
 });
+
+lab('membrane', async ({ send, run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  const picture = () => run(`document.getElementById('profile').toDataURL()`);
+  const before = await picture();
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.4`);
+  await click('play');
+  assert.notEqual(await picture(), before);
+  assert.ok(Number(await text('error')) < 0.05);
+  await shot('running');
+  const box = await run(`JSON.parse(JSON.stringify(document.getElementById('profile').getBoundingClientRect()))`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, x: box.x + 0.7 * box.width, y: box.y + 0.3 * box.height, button: 'left', buttons: 1, clickCount: 1 });
+  }
+  assert.equal(await run(`document.getElementById('controls').elements.initial.value`), 'drawn');
+  await click('step');
+  assert.equal(await text('steps'), '1');
+  await set('initial', 'gaussian');
+  await set('courant', 0.9);
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'implicit');
+  assert.match(await text('status'), /any step/);
+  await set('scheme', 'leapfrog');
+  await set('courant', 0.6);
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});
