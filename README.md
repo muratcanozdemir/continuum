@@ -21,6 +21,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Staggered grids](doc/staggered.md) | two quantities that drive each other, half a cell and half a step apart |
 | [Finite elements](doc/finite_elements.md) | hat functions on uneven nodes, assembled and solved |
 | [The method of characteristics](doc/characteristics.md) | following paths back: semi-Lagrangian steps of any length |
+| [Lattice Boltzmann](doc/lattice_boltzmann.md) | a viscous fluid from particles that collide and move on |
 | [Measuring convergence](doc/convergence.md) | norms of the error and the observed order |
 
 | Equation | What it shows | Status |
