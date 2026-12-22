@@ -273,3 +273,47 @@ lab('advection', async ({ run, text, click, set, until, shot }) => {
   assert.ok(Math.abs(Number(await text('order')) - 1) < 0.1);
   await shot('convergence');
 });
+
+lab('burgers', async ({ run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  assert.equal(await text('breaking'), '0.132');
+  const momentum = await text('momentum');
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.3`);
+  await click('play');
+  assert.equal(await text('momentum'), momentum, 'the ring keeps its total');
+  assert.ok(Number(await text('error')) < 2e-2);
+  await shot('shock');
+
+  await set('scheme', 'advective');
+  assert.match(await text('status'), /wrong speed/);
+  await set('scheme', 'maccormack');
+  assert.match(await text('status'), /false jump/);
+  await set('viscosity', 0.01);
+  assert.equal(await text('status'), 'Stable.');
+  await click('step');
+  assert.equal(await text('steps'), '1');
+
+  await set('viscosity', 0);
+  await set('boundary', 'open');
+  await set('initial', 'fan');
+  assert.equal(await text('breaking'), 'never');
+  await set('initial', 'shock');
+  assert.equal(await text('breaking'), 'at once');
+
+  await set('initial', 'gaussian');
+  await set('boundary', 'periodic');
+  await set('courant', 2);
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+
+  await set('courant', 0.8);
+  await set('initial', 'gaussian');
+  await set('scheme', 'godunov');
+  await set('until', 0.05);
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 5);
+  assert.ok(Math.abs(Number(await text('order')) - 1) < 0.15);
+  await shot('convergence');
+});

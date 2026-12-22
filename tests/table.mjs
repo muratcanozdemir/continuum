@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { convergence as heat } from '../doc/lab/heat/convergence.mjs';
 import { convergence as wave } from '../doc/lab/wave/convergence.mjs';
 import { convergence as advection } from '../doc/lab/advection/convergence.mjs';
+import { convergence as burgers } from '../doc/lab/burgers/convergence.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -34,6 +35,13 @@ export const TABLES = {
       ['Upwind', 'Lax-Friedrichs', 'Lax-Wendroff'],
       ['upwind', 'lax-friedrichs', 'lax-wendroff'].map((scheme) =>
         advection({ scheme, profile: INITIAL.gaussian.f, boundary: 'periodic', length: 1, velocity: 0.5, time: 1 }),
+      ),
+    ),
+  'burgers.md': () =>
+    markdown(
+      ['Godunov', 'Lax-Friedrichs', 'MacCormack'],
+      ['godunov', 'rusanov', 'maccormack'].map((scheme) =>
+        burgers({ scheme, profile: INITIAL.gaussian.f, boundary: 'periodic', length: 1, time: 0.06 }),
       ),
     ),
 };

@@ -11,7 +11,7 @@ and a page that explains both. No dependencies; everything runs in the browser.
 | [Heat](doc/heat.md) | diffusion; explicit, Crank-Nicolson and backward Euler; three kinds of boundary; stability and convergence | done |
 | [Wave](doc/wave.md) | finite speed, reflection, travelling and struck strings; leapfrog and two implicit schemes; energy, phase error | done |
 | [Advection](doc/advection.md) | transport, numerical diffusion and dispersion; upwind, Lax-Friedrichs, Lax-Wendroff and the unstable centred scheme; periodic and inflow | done |
-| Burgers | steepening and shocks | planned |
+| [Burgers](doc/burgers.md) | steepening, shocks and rarefactions; Godunov, Lax-Friedrichs, MacCormack and a non-conservative scheme; viscosity; Cole-Hopf exact solution | done |
 
 ## Development
 

@@ -11,6 +11,7 @@ const MAX_STEPS_PER_FRAME = 2000;
 /**
  * Starts a lab.
  *
+ * shapes       the initial conditions to choose from, if not the shared ones
  * defaults     values of the controls, by name
  * selects      for each select to fill, its [value, label] pairs
  * options      (number, value, drawn) -> the options of a run
@@ -21,7 +22,7 @@ const MAX_STEPS_PER_FRAME = 2000;
  * measure      (config, profile) -> convergence rows
  * redraw       optional (run), for drawings of the lab's own
  */
-export function startLab({ defaults, selects, options, create, limits, describe, readouts, measure, redraw = () => {} }) {
+export function startLab({ shapes = INITIAL, defaults, selects, options, create, limits, describe, readouts, measure, redraw = () => {} }) {
   const $ = (id) => document.getElementById(id);
   const form = $('controls');
   const profileCanvas = $('profile');
@@ -98,7 +99,7 @@ export function startLab({ defaults, selects, options, create, limits, describe,
 
   function refine() {
     const { config } = run;
-    const profile = config.initial === 'drawn' ? interpolate(drawn) : INITIAL[config.initial].f;
+    const profile = config.initial === 'drawn' ? interpolate(drawn) : shapes[config.initial].f;
     const rows = measure(config, profile);
     measured = rows;
     $('convergence-result').hidden = false;
@@ -139,7 +140,7 @@ export function startLab({ defaults, selects, options, create, limits, describe,
   profileCanvas.addEventListener('pointerdown', (event) => {
     setPlaying(false);
     const { initial } = run.config;
-    drawn = initial === 'drawn' ? drawn : sample(INITIAL[initial].f, DRAWN_NODES);
+    drawn = initial === 'drawn' ? drawn : sample(shapes[initial].f, DRAWN_NODES);
     form.elements.initial.value = 'drawn';
     profileCanvas.setPointerCapture(event.pointerId);
     stroke = null;
@@ -191,4 +192,4 @@ export function startLab({ defaults, selects, options, create, limits, describe,
 }
 
 /** The [value, label] pairs of the initial conditions, the drawn one last. */
-export const initialChoices = (keys = Object.keys(INITIAL)) => [...keys.map((key) => [key, INITIAL[key].label]), ['drawn', 'Drawn by you']];
+export const initialChoices = (shapes = INITIAL) => [...Object.entries(shapes).map(([key, { label }]) => [key, label]), ['drawn', 'Drawn by you']];
