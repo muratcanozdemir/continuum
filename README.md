@@ -6,6 +6,10 @@ and a page that explains both. No dependencies; everything runs in the browser.
 
 **Read and play:** <https://muratcanozdemir.github.io/continuum/>
 
+[![Nine equations started from the same bump, each plotted beside its reference](doc/images/gaussian.png)](https://muratcanozdemir.github.io/continuum/lab/gaussian/index.html)
+
+[![The Navier-Stokes lab: eddies shed behind a cylinder](doc/images/navier-stokes.png)](https://muratcanozdemir.github.io/continuum/lab/navier-stokes/index.html)
+
 A lab's settings are kept in its address, so a link can open it in a chosen state:
 for example, the [heat equation going unstable](https://muratcanozdemir.github.io/continuum/lab/heat/index.html#initial=box&r=-0.097).
 
