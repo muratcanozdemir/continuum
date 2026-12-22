@@ -395,3 +395,30 @@ lab('allen-cahn', async ({ run, text, click, set, until, shot }) => {
   assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.35);
 });
+
+lab('klein-gordon', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /packet should travel/);
+  const energy = await text('energy');
+  const curve = () => run(`document.getElementById('dispersion').toDataURL()`);
+  const drawn = await curve();
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.5`);
+  await click('play');
+  assert.equal(await text('energy'), energy);
+  await shot('running');
+  await set('m', 40);
+  assert.notEqual(await curve(), drawn);
+  await set('courant', 1.2);
+  assert.match(await text('status'), /^Unstable/);
+  await set('scheme', 'average-acceleration');
+  await set('boundary', 'short');
+  assert.equal(await run(`document.querySelector('.ring').hidden`), true);
+  await click('step');
+  assert.equal(await text('steps'), '1');
+  await set('scheme', 'leapfrog');
+  await set('boundary', 'periodic');
+  await set('initial', 'gaussian');
+  await set('courant', 0.8);
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});

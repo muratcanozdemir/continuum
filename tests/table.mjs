@@ -10,6 +10,7 @@ import { convergence as telegraph } from '../doc/lab/telegraph/convergence.mjs';
 import { converge } from '../doc/lab/problem.mjs';
 import { problem as fisher } from '../doc/lab/fisher/problem.mjs';
 import { problem as p_allen_cahn } from '../doc/lab/allen-cahn/problem.mjs';
+import { problem as p_klein_gordon } from '../doc/lab/klein-gordon/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -64,6 +65,11 @@ export const TABLES = {
     markdown(
       ['Split', 'Semi-implicit', 'Explicit'],
       ['split', 'semi-implicit', 'explicit'].map((scheme) => converge(p_allen_cahn, { scheme, step: 0.01 }, 2, [32, 64, 128, 256])),
+    ),
+  'klein-gordon.md': () =>
+    markdown(
+      ['Leapfrog', 'Average acceleration'],
+      ['leapfrog', 'average-acceleration'].map((scheme) => converge(p_klein_gordon, { scheme,  }, 1, [64, 128, 256, 512])),
     ),
 };
 

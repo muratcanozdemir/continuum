@@ -160,3 +160,29 @@ export function drawModes(canvas, rows) {
   }
   g.setLineDash([]);
 }
+
+/**
+ * Several curves against radians per node, from 0 to pi. Each series is
+ * { values, colour: a CSS variable, dash }, its values evenly spaced over that
+ * range, and `top` is the top of the axis.
+ */
+export function drawCurves(canvas, series, top) {
+  const { g, width, height, colour } = prepare(canvas);
+  const x = (s) => PAD.left + s * (width - PAD.left - PAD.right - 20) + 10;
+  const y = (v) => PAD.top + ((top - v) / top) * (height - PAD.top - PAD.bottom);
+  const xTicks = [[0, '0'], [0.25, 'π/4'], [0.5, 'π/2'], [1, 'π']];
+  frame(g, width, height, colour, xTicks, [0, 0.5, 1].map((q) => [q * top, (q * top).toPrecision(2)]), x, y);
+  for (const { values, colour: name, dash = [] } of series) {
+    g.strokeStyle = colour(name);
+    g.lineWidth = 2;
+    g.setLineDash(dash);
+    g.beginPath();
+    values.forEach((v, i) => {
+      const [px, py] = [x(i / (values.length - 1)), y(Math.min(v, top))];
+      if (i === 0) g.moveTo(px, py);
+      else g.lineTo(px, py);
+    });
+    g.stroke();
+  }
+  g.setLineDash([]);
+}

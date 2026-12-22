@@ -49,3 +49,4 @@ td, th { padding: 0.15rem 1rem 0.15rem 0; text-align: right; font-variant-numeri
 #modes { height: 14rem; max-width: 36rem; }
 .legend .gain::before { border-color: var(--numerical); }
 .legend .phase::before { border-top: 2px dashed var(--exact); }
+#dispersion { height: 14rem; max-width: 36rem; }

@@ -31,6 +31,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Telegraph](doc/telegraph.md) | a damped wave on a transmission line; distortion and the distortionless line; two schemes, three ends | done |
 | [Fisher-KPP](doc/fisher.md) | a population front; split and explicit schemes; an exact front and a finer reference | done |
 | [Allen-Cahn](doc/allen-cahn.md) | two phases and moving walls; split, semi-implicit and explicit schemes; an exact wall; free energy | done |
+| [Klein-Gordon](doc/klein-gordon.md) | dispersive waves with a mass; packet speed against crest speed; exact modes | done |
 
 ## Development
 
