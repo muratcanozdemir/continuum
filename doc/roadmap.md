@@ -13,7 +13,7 @@ equation, its lab.
 - [x] [Measuring convergence](convergence.md)
 - [x] [Time integrators](integrators.md): Runge-Kutta and operator splitting
 - [x] [Fourier series and the fast Fourier transform](fourier.md): spectral derivatives
-- [ ] Finite volumes: numerical fluxes and limiters
+- [x] [Finite volumes](finite_volumes.md): HLL fluxes and slope limiters
 - [ ] Grids in two dimensions, and drawing fields
 - [ ] Iterative solvers: Jacobi, successive over-relaxation, conjugate gradients, multigrid
 - [ ] Staggered grids

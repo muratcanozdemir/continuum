@@ -5,6 +5,7 @@ import { KINDS, secondDifference, solveImplicit } from '../doc/lab/stencil.mjs';
 import { solveCyclic, solveTridiagonal } from '../doc/lab/tridiagonal.mjs';
 import { l1Error, maxError, observedOrder } from '../doc/lab/measure.mjs';
 import { createRun } from '../doc/lab/run.mjs';
+import { advance, fastestWave, hll } from '../doc/lab/finitevolume.mjs';
 import { derivative, fft } from '../doc/lab/fft.mjs';
 import { INTEGRATORS, growth, strang } from '../doc/lab/integrators.mjs';
 
@@ -139,4 +140,47 @@ test('spectral derivatives of every order are exact for the waves the grid holds
     const exact = x.map((v) => k ** order * Math.sin(k * v + (order * Math.PI) / 2));
     assert.ok(maxError(derivative(u, length, order), exact) < 1e-9 * k ** order, `order ${order}`);
   }
+});
+
+const transport = (a) => ({ flux: ([u]) => [a * u], speeds: () => [a, a] });
+
+function carry(limiter, n, a) {
+  let q = [Float64Array.from({ length: n }, (_, i) => Math.sin((2 * Math.PI * (i + 0.5)) / n))];
+  const steps = 2 * n;
+  for (let i = 0; i < steps; i++) q = advance(transport(a), q, 1 / steps, { dx: 1 / n, boundary: 'periodic', limiter });
+  return q[0];
+}
+
+test('slopes raise finite volumes from first order towards second', () => {
+  for (const [limiter, least, most] of [['none', 0.9, 1.1], ['minmod', 1.6, 2.2], ['monotonized-central', 1.8, 2.3]]) {
+    for (const a of [1, -1]) {
+      const rows = [64, 128].map((n) => {
+        const exact = Float64Array.from({ length: n }, (_, i) => Math.sin((2 * Math.PI * (i + 0.5)) / n));
+        return { dx: 1 / n, error: l1Error(carry(limiter, n, a), exact, 1) };
+      });
+      const order = observedOrder(rows);
+      assert.ok(order > least && order < most, `${limiter} ${a}: ${order}`);
+    }
+  }
+});
+
+test('walls keep what is inside, a ring keeps everything, open ends let it go', () => {
+  // Sound: density and momentum, with waves at speed 1 both ways.
+  const sound = { flux: ([r, m]) => [m, r], speeds: () => [-1, 1] };
+  const bump = Float64Array.from({ length: 40 }, (_, i) => Math.exp(-(((i - 10) / 4) ** 2)));
+  const total = (u) => u.reduce((a, b) => a + b, 0);
+  const after = (boundary) => {
+    let q = [bump, new Float64Array(40)];
+    for (let i = 0; i < 200; i++) q = advance(sound, q, 0.5 / 40, { dx: 1 / 40, boundary, odd: [false, true] });
+    return q;
+  };
+  for (const boundary of ['wall', 'periodic']) assert.ok(Math.abs(total(after(boundary)[0]) - total(bump)) < 1e-10, boundary);
+  assert.ok(total(after('open')[0]) < 0.1 * total(bump));
+  assert.equal(fastestWave(sound, [bump, bump]), 1);
+});
+
+test('the flux between equal states is the law, and it follows the wind', () => {
+  assert.deepEqual(hll(transport(2), [3], [3]), [6]);
+  assert.deepEqual(hll(transport(2), [3], [5]), [6]);
+  assert.deepEqual(hll(transport(-2), [3], [5]), [-10]);
 });
