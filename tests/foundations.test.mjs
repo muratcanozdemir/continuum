@@ -5,6 +5,8 @@ import { KINDS, secondDifference, solveImplicit } from '../doc/lab/stencil.mjs';
 import { solveCyclic, solveTridiagonal } from '../doc/lab/tridiagonal.mjs';
 import { l1Error, maxError, observedOrder } from '../doc/lab/measure.mjs';
 import { createRun } from '../doc/lab/run.mjs';
+import { adiStep, field, laplacian } from '../doc/lab/grid2d.mjs';
+import { bestOmega, conjugateGradient, multigrid, relax, residual } from '../doc/lab/iterative.mjs';
 import { advance, fastestWave, hll } from '../doc/lab/finitevolume.mjs';
 import { derivative, fft } from '../doc/lab/fft.mjs';
 import { INTEGRATORS, growth, strang } from '../doc/lab/integrators.mjs';
@@ -183,4 +185,55 @@ test('the flux between equal states is the law, and it follows the wind', () => 
   assert.deepEqual(hll(transport(2), [3], [3]), [6]);
   assert.deepEqual(hll(transport(2), [3], [5]), [6]);
   assert.deepEqual(hll(transport(-2), [3], [5]), [-10]);
+});
+
+// sin(pi x) sin(2 pi y) is zero on the sides, and its Laplacian is -5 pi^2 of it.
+const mode = (x, y) => Math.sin(Math.PI * x) * Math.sin(2 * Math.PI * y);
+
+test('the five-point Laplacian and alternating directions are second order', () => {
+  const lap = (n) => {
+    const out = laplacian(field(n, n, mode), 1 / n, 1 / n, 'dirichlet');
+    const exact = field(n, n, (x, y) => -5 * Math.PI ** 2 * mode(x, y));
+    return maxError(out.data, exact.data);
+  };
+  const heat = (n) => {
+    let u = field(n, n, mode);
+    for (let i = 0; i < n; i++) u = adiStep(u, (0.05 / n) * n * n, (0.05 / n) * n * n, 'dirichlet');
+    return maxError(u.data, field(n, n, (x, y) => mode(x, y) * Math.exp(-5 * Math.PI ** 2 * 0.05)).data);
+  };
+  for (const error of [lap, heat]) {
+    const order = observedOrder([32, 64].map((n) => ({ dx: 1 / n, error: error(n) })));
+    assert.ok(Math.abs(order - 2) < 0.1, `${order}`);
+  }
+});
+
+test('alternating directions keep a uniform field and the sides', () => {
+  const flat = field(8, 6, () => 3);
+  for (const kind of ['neumann', 'periodic', 'dirichlet']) {
+    assert.ok(maxError(adiStep(flat, 4, 9, kind).data, flat.data) < 1e-12, kind);
+  }
+  assert.equal(adiStep(field(8, 8, (x) => x), 1, 1, 'dirichlet').data[8], 1);
+});
+
+test('every solver reaches the same field, and the discrete answer to second order', () => {
+  const exactFor = (n) => field(n, n, mode);
+  const f = (n) => field(n, n, (x, y) => 5 * Math.PI ** 2 * mode(x, y));
+  const solved = {
+    relaxation: (u, rhs, h) => {
+      for (let i = 0; i < 6 * u.nx; i++) relax(u, rhs, h, bestOmega(u.nx));
+    },
+    'conjugate gradients': (u, rhs, h) => conjugateGradient(u, rhs, h),
+    multigrid: (u, rhs, h) => {
+      for (let i = 0; i < 12; i++) multigrid(u, rhs, h);
+    },
+  };
+  for (const [name, solve] of Object.entries(solved)) {
+    const rows = [16, 32].map((n) => {
+      const u = field(n, n);
+      solve(u, f(n), 1 / n);
+      assert.ok(Math.max(...residual(u, f(n), 1 / n).data.map(Math.abs)) < 1e-7, name);
+      return { dx: 1 / n, error: maxError(u.data, exactFor(n).data) };
+    });
+    assert.ok(Math.abs(observedOrder(rows) - 2) < 0.1, name);
+  }
 });

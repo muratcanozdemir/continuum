@@ -16,6 +16,8 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Time integrators](doc/integrators.md) | Euler, Heun, Runge-Kutta 4, Strang splitting and where each is stable |
 | [Fourier](doc/fourier.md) | the fast transform and spectral derivatives |
 | [Finite volumes](doc/finite_volumes.md) | conservation laws with HLL fluxes, slope limiters and three boundaries |
+| [Grids in two dimensions](doc/grids.md) | fields, the five-point Laplacian, alternating-direction implicit steps |
+| [Iterative solvers](doc/iterative.md) | over-relaxation, conjugate gradients and multigrid |
 | [Measuring convergence](doc/convergence.md) | norms of the error and the observed order |
 
 | Equation | What it shows | Status |
