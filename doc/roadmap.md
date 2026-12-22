@@ -44,7 +44,7 @@ Nonlinear waves and fronts
 - [x] [Burgers](burgers.md)
 - [x] [Korteweg-de Vries](kdv.md)
 - [x] [Sine-Gordon](sine-gordon.md)
-- [ ] Eikonal
+- [x] [Eikonal](eikonal.md)
 - [ ] Hamilton-Jacobi
 
 Reaction and diffusion

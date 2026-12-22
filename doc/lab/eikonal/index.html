@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eikonal equation lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Eikonal equation lab</h1>
+  <p>|∇T| = 1/c: when a front from the sources first arrives. <a href="../../eikonal.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" class="plane" role="img" aria-label="Arrival times in bands, seen from above"></canvas>
+    <p class="legend">Exact solution</p>
+    <canvas id="rod" class="plane-small" role="img" aria-label="The exact solution"></canvas>
+    <p class="legend">Above: the front as computed. Each band is a sixteenth of a time unit later; dark is solid.</p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Nodes not reached</dt><dd id="unreached"></dd></div>
+      <div><dt>Max error</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Case <select name="initial"></select></label>
+    <label>Method <select name="scheme"></select></label>
+    <label>Cells a side <select name="cells"><option>16</option><option>32</option><option selected>64</option><option>128</option></select></label>
+    <label>Steps per second <select name="speed"><option>5</option><option selected>25</option><option>200</option><option>2000</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Solve on finer and finer grids and compare each with the exact solution.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Max error</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

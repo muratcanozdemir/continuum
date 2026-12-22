@@ -651,3 +651,21 @@ lab('monge-ampere', async ({ text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('eikonal', async ({ text, click, set, until, shot }) => {
+  assert.match(await text('status'), /Press Play/);
+  await click('play');
+  await until(`Number(document.getElementById('steps').textContent) > 20`);
+  await click('play');
+  await shot('running');
+  await set('speed', '200');
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('The front has been')`);
+  await click('play');
+  assert.ok(Number(await text('error')) < 0.1);
+  await set('scheme', 'sweeping');
+  await click('step');
+  await set('initial', 'gradient');
+  await click('refine');
+  assert.ok(Number(await text('order')) > 0.6);
+});
