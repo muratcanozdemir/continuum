@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirac equation lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Dirac equation lab</h1>
+  <p>iψ<sub>t</sub> = (−iσ<sub>x</sub>∂<sub>x</sub> + mσ<sub>z</sub> + V)ψ: an electron at any speed. <a href="../../dirac.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" role="img" aria-label="Probability density along the line, the step shaded"></canvas>
+    <canvas id="rod" role="img" aria-label="The line coloured by probability"></canvas>
+    <p class="legend"><span class="numerical">Numerical</span> <span class="exact">Exact</span> <span class="initial">Initial</span> · drag on the plot to draw your own start</p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Total probability</dt><dd id="norm"></dd></div>
+      <div><dt>Mean position</dt><dd id="mean"></dd></div>
+      <div><dt>Past x = 0</dt><dd id="beyond"></dd></div>
+      <div><dt>Max error in ψ</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Case <select name="initial"></select></label>
+    <label>Scheme <select name="scheme"></select></label>
+    <label><span>Mass m = <output id="mass-value"></output></span>
+      <input name="mass" type="range" min="0" max="2" step="0.25"></label>
+    <label><span>Wavenumber k = <output id="k-value"></output></span>
+      <input name="k" type="range" min="0.5" max="4" step="0.25"></label>
+    <label><span>Step height = <output id="height-value"></output></span>
+      <input name="height" type="range" min="0" max="10" step="0.25"></label>
+    <label>Grid points <select name="cells"><option>256</option><option>512</option><option selected>1024</option><option>2048</option></select></label>
+    <label>Time step <select name="step"><option>0.01</option><option selected>0.05</option><option>0.2</option></select></label>
+    <label>Domain length <select name="rod"><option selected>80</option><option>160</option></select></label>
+    <label>Speed (time units per second) <select name="speed"><option>1</option><option selected>4</option><option>16</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Solve a free packet with differences on finer and finer grids and compare each with the exact solution.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Max error in ψ</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

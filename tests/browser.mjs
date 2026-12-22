@@ -811,3 +811,20 @@ lab('schrodinger', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('dirac', async ({ run, text, click, set, until, shot }) => {
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 10`);
+  await click('play');
+  assert.match(await text('beyond'), /theory/);
+  await shot('running');
+  await set('initial', 'zitter');
+  await click('step');
+  assert.match(await text('mean'), /theory/);
+  await set('scheme', 'central');
+  assert.match(await text('status'), /false/);
+  await set('initial', 'fine');
+  await click('step');
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});

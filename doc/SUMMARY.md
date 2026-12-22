@@ -45,3 +45,4 @@
 - [Navier-Stokes and Euler equations](navier-stokes.md)
 - [Maxwell's equations](maxwell.md)
 - [Schrödinger equation](schrodinger.md)
+- [Dirac equation](dirac.md)

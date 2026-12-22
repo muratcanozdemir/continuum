@@ -25,6 +25,7 @@ import { problem as p_monge_ampere } from '../doc/lab/monge-ampere/problem.mjs';
 import { problem as p_eikonal } from '../doc/lab/eikonal/problem.mjs';
 import { problem as p_hamilton_jacobi } from '../doc/lab/hamilton-jacobi/problem.mjs';
 import { problem as p_schrodinger } from '../doc/lab/schrodinger/problem.mjs';
+import { problem as p_dirac } from '../doc/lab/dirac/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -174,6 +175,11 @@ export const TABLES = {
     markdown(
       ['Crank-Nicolson'],
       ['crank-nicolson'].map((scheme) => converge(p_schrodinger, { scheme, initial: 'free', step: 0.005 }, 5, [256, 512, 1024, 2048])),
+    ),
+  'dirac.md': () =>
+    markdown(
+      ['Central', 'Wilson'],
+      ['central', 'wilson'].map((scheme) => converge(p_dirac, { scheme, initial: 'packet' }, 5, [256, 512, 1024, 2048])),
     ),
 };
 
