@@ -56,7 +56,7 @@ Reaction and diffusion
 
 Equilibrium
 
-- [ ] Laplace
+- [x] [Laplace](laplace.md)
 - [ ] Poisson
 - [ ] Helmholtz
 - [ ] Biharmonic

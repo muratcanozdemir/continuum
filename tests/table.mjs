@@ -17,6 +17,7 @@ import { problem as p_black_scholes } from '../doc/lab/black-scholes/problem.mjs
 import { problem as p_continuity } from '../doc/lab/continuity/problem.mjs';
 import { problem as p_kdv } from '../doc/lab/kdv/problem.mjs';
 import { problem as p_membrane } from '../doc/lab/membrane/problem.mjs';
+import { problem as p_laplace } from '../doc/lab/laplace/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -106,6 +107,11 @@ export const TABLES = {
     markdown(
       ['Leapfrog', 'Implicit'],
       ['leapfrog', 'implicit'].map((scheme) => converge(p_membrane, { scheme,  }, 1, [16, 32, 64, 128])),
+    ),
+  'laplace.md': () =>
+    markdown(
+      ['Max error'],
+      ['multigrid'].map((scheme) => converge(p_laplace, { scheme, initial: 'sine' }, 30, [16, 32, 64, 128])),
     ),
 };
 

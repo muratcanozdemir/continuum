@@ -32,3 +32,4 @@
 - [Continuity equation](continuity.md)
 - [Korteweg-de Vries equation](kdv.md)
 - [Vibrating membrane](membrane.md)
+- [Laplace's equation](laplace.md)
