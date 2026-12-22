@@ -68,7 +68,7 @@ Equilibrium
 - [x] [Navier-Stokes, with Euler: flow round an obstacle](navier-stokes.md)
 - [x] [Maxwell, with the electromagnetic wave equation: fields on a staggered grid](maxwell.md)
 - [x] [Schrödinger: a packet meeting a barrier](schrodinger.md)
-- [ ] Dirac
+- [x] [Dirac](dirac.md)
 - [ ] Elasticity, moving and static: a loaded plate, from finite elements
 - [ ] Einstein: geodesics in a curved spacetime, which is where a browser can start
 - [ ] One Gaussian, many equations: the same start under each, side by side

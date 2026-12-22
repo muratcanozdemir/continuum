@@ -16,7 +16,7 @@ This is a **capstone**: [Fourier](fourier.md) transforms,
 
 The energy of a particle is its motion plus its potential `V`. Make energy
 `i ∂t` and momentum `-i ∂x`, and that sentence becomes the equation. It assumes
-speeds far below that of light; Dirac's equation drops that. It looks like the
+speeds far below that of light; [Dirac](dirac.md) drops that. It looks like the
 [heat equation](heat.md) with an imaginary time, and behaves like a wave: packets
 spread, reflect, interfere and pass through walls that would stop a ball.
 
