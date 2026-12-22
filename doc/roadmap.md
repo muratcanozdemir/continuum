@@ -31,7 +31,7 @@ Waves
 
 - [x] [Wave](wave.md), on a string
 - [ ] Wave, on a membrane
-- [ ] Telegraph
+- [x] [Telegraph](telegraph.md)
 - [ ] Klein-Gordon
 
 Transport

@@ -28,6 +28,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Wave](doc/wave.md) | finite speed, reflection, travelling and struck strings; leapfrog and two implicit schemes; energy, phase error | done |
 | [Advection](doc/advection.md) | transport, numerical diffusion and dispersion; upwind, Lax-Friedrichs, Lax-Wendroff and the unstable centred scheme; periodic and inflow | done |
 | [Burgers](doc/burgers.md) | steepening, shocks and rarefactions; Godunov, Lax-Friedrichs, MacCormack and a non-conservative scheme; viscosity; Cole-Hopf exact solution | done |
+| [Telegraph](doc/telegraph.md) | a damped wave on a transmission line; distortion and the distortionless line; two schemes, three ends | done |
 
 ## Development
 
