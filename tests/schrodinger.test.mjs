@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { freePacket, packetTransmission, transmission, wellPacket } from '../doc/lab/schrodinger/exact.mjs';
 import { CASES, problem } from '../doc/lab/schrodinger/problem.mjs';
-import { SCHEMES } from '../doc/lab/schrodinger/solver.mjs';
+import { BOUNDARIES, SCHEMES } from '../doc/lab/schrodinger/solver.mjs';
 import { converge, simulate } from '../doc/lab/problem.mjs';
 import { observedOrder } from '../doc/lab/measure.mjs';
 
@@ -42,6 +42,31 @@ test('the unitary schemes keep the probability in every case', () => {
       near(norm, 1, 1e-10, `${initial} ${scheme}`);
       assert.ok(run.stable && error < 0.05 && Number.isFinite(mean), `${initial} ${scheme} ${error}`);
     }
+  }
+});
+
+test('ring and walls: every scheme follows the images of the free packet', () => {
+  // By time 25 the packet has met the end at x = 40.
+  for (const boundary of BOUNDARIES) {
+    const config = { initial: 'free', boundary };
+    assert.ok(converge(problem, config, 25, [1024])[0].error < 1e-9, `${boundary} split-step`);
+    const orders = converge(problem, { ...config, scheme: 'crank-nicolson', step: 0.005 }, 25, [1024, 2048, 4096]);
+    near(observedOrder(orders), 2, 0.2, `${boundary} Crank-Nicolson`);
+    const run = simulate(problem, { ...config, scheme: 'crank-nicolson', step: 0.05 });
+    run.advance(500);
+    near(run.measure().norm, 1, 1e-10, `${boundary} norm`);
+    // Explicit Euler is no better between walls.
+    const bad = simulate(problem, { ...config, scheme: 'explicit', cells: 512, step: 0.01 });
+    bad.advance(3000);
+    assert.ok(bad.blownUp || bad.measure().norm > 2, boundary);
+  }
+});
+
+test('the walls hold psi at zero', () => {
+  for (const scheme of SCHEMES) {
+    const run = simulate(problem, { initial: 'barrier', boundary: 'walls', scheme, step: 0.005 });
+    run.advance(10);
+    assert.ok(Math.abs(run.u[0]) < 1e-12 && Math.abs(run.u[1024]) < 1e-12, scheme);
   }
 });
 

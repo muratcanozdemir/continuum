@@ -34,6 +34,13 @@ In a parabolic well, it swings without spreading:
 {{#include lab/schrodinger/exact.mjs:well}}
 ```
 
+The line is either joined in a ring or closed by walls, where `ψ = 0`. Both have
+exact free packets too, made of copies of the one on the whole line:
+
+```js
+{{#include lab/schrodinger/exact.mjs:images}}
+```
+
 A barrier has no formula in time, but what finally gets through is known:
 
 ```js
@@ -62,6 +69,12 @@ assert.ok(run.measure().beyond > 0.4);
 {{#include lab/schrodinger/solver.mjs:crank-nicolson}}
 ```
 
+Split-step needs a ring, so between walls it is given one twice as long:
+
+```js
+{{#include lab/schrodinger/solver.mjs:walls}}
+```
+
 And the obvious method, which does not work:
 
 ```js
@@ -88,3 +101,5 @@ Split-step has no error there beyond rounding.
 2. Raise the barrier above the energy `k²/2`: some still gets through.
 3. In the **well**, nothing spreads.
 4. Choose **explicit Euler** and watch the total probability.
+5. With **nothing in the way**, wait: on a ring the packet comes back from the
+   other side, and between walls it turns round and interferes with itself.

@@ -9,6 +9,7 @@ startLab({
   selects: {
     initial: Object.entries(CASES).map(([key, { label }]) => [key, label]),
     scheme: [['split-step', 'Split-step Fourier'], ['crank-nicolson', 'Crank-Nicolson'], ['explicit', 'Explicit Euler']],
+    boundary: [['ring', 'Joined in a ring'], ['walls', 'Walls']],
   },
   // There is nothing to draw: the shapes are the cases.
   shapes: CASES,
