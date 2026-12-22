@@ -57,7 +57,7 @@ Reaction and diffusion
 Equilibrium
 
 - [x] [Laplace](laplace.md)
-- [ ] Poisson
+- [x] [Poisson](poisson.md)
 - [ ] Helmholtz
 - [ ] Biharmonic
 - [ ] Monge-Ampère
