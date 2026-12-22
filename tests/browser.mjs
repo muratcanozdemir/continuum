@@ -880,3 +880,23 @@ lab('geodesics', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('gaussian', async ({ run, text, click, set, until, shot }) => {
+  assert.equal(await run(`document.querySelectorAll('#panels canvas').length`), 9);
+  await click('play');
+  await until(`Number(document.getElementById('clock-value').textContent) > 0.3`);
+  await click('play');
+  await set('clock', 1);
+  assert.ok(Number(await text('error-heat')) < 1e-3);
+  await shot('running');
+  // Going back starts the runs again.
+  await set('clock', 0.5);
+  assert.equal(await text('clock-value'), '0.50');
+  await set('width', 0.1);
+  assert.equal(await text('clock-value'), '0.00');
+  await set('clock', 1);
+  await click('play');
+  await until(`document.getElementById('clock-value').textContent !== '1.00'`);
+  await click('reset');
+  assert.equal(await text('clock-value'), '0.00');
+});

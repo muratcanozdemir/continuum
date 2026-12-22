@@ -54,6 +54,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Dirac](doc/dirac.md) | Klein’s paradox, trembling motion and fermion doubling; exact Fourier stepping and two difference schemes | done |
 | [Elasticity](doc/elasticity.md) | a loaded beam and two kinds of wave with finite elements; locking; beam theory and exact modes | done |
 | [Geodesics](doc/geodesics.md) | orbits that precess, light that bends and a horizon; exact angles; Euler, leapfrog and Runge-Kutta | done |
+| [One Gaussian, many equations](doc/gaussian.md) | nine of the labs run side by side from one start, each beside its reference | done |
 
 ## Development
 

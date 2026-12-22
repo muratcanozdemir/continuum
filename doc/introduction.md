@@ -36,6 +36,7 @@ and a page that explains both. Everything runs in the browser.
 | Dirac | [Dirac equation](dirac.md) | [Lab](lab/dirac/index.html) |
 | Elasticity | [Elasticity](elasticity.md) | [Lab](lab/elasticity/index.html) |
 | Geodesics | [Geodesics](geodesics.md) | [Lab](lab/geodesics/index.html) |
+| One Gaussian, manys | [One Gaussian, many equations](gaussian.md) | [Lab](lab/gaussian/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution
