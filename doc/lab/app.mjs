@@ -222,11 +222,14 @@ export function startLab({
     reset();
   });
   $('refine').addEventListener('click', refine);
-  window.addEventListener('resize', () => {
+  // The canvases take their colours when drawn, so a change of theme redraws.
+  const repaint = () => {
     draw();
     redraw(run);
     if (measured) drawConvergence($('convergence'), measured);
-  });
+  };
+  window.addEventListener('resize', repaint);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
 
   reset();
   document.body.dataset.ready = 'true';

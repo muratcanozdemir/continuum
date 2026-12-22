@@ -91,7 +91,9 @@ $('play').addEventListener('click', () => {
   setPlaying(!playing);
 });
 $('reset').addEventListener('click', reset);
+// The canvases take their colours when drawn, so a change of theme redraws.
 window.addEventListener('resize', () => show(clock));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => show(clock));
 
 reset();
 document.body.dataset.ready = 'true';

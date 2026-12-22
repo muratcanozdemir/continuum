@@ -144,6 +144,13 @@ lab('heat', async ({ send, run, text, click, set, until, shot }) => {
   await click('reset');
   assert.equal(await text('steps'), '0');
 
+  // A change of theme redraws the canvases in the new colours.
+  const picture = () => run(`document.getElementById('profile').toDataURL()`);
+  const light = await picture();
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+  await until(`document.getElementById('profile').toDataURL() !== ${JSON.stringify(light)}`);
+  await send('Emulation.setEmulatedMedia', { features: [] });
+
   // Break stability, as the page invites the reader to.
   await set('initial', 'box');
   await set('r', Math.log10(0.8));
