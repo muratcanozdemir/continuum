@@ -5,6 +5,7 @@ import { KINDS, secondDifference, solveImplicit } from '../doc/lab/stencil.mjs';
 import { solveCyclic, solveTridiagonal } from '../doc/lab/tridiagonal.mjs';
 import { l1Error, maxError, observedOrder } from '../doc/lab/measure.mjs';
 import { createRun } from '../doc/lab/run.mjs';
+import { INTEGRATORS, growth, strang } from '../doc/lab/integrators.mjs';
 
 // A small seeded generator, so that a failure can be repeated.
 function random(seed) {
@@ -67,4 +68,41 @@ test('a run counts its steps and stops once it has blown up', () => {
   const run = createRun(Float64Array.of(1), (u) => u.map((v) => v * 1000), 0.5);
   run.advance(10);
   assert.deepEqual([run.steps, run.time, run.blownUp], [2, 1, true]);
+});
+
+const ORDERS = { euler: 1, heun: 2, rk4: 4 };
+
+// du/dt = (v, -u) from (1, 0): a turn round the circle.
+const turn = (u) => Float64Array.of(u[1], -u[0]);
+
+function orderOf(step) {
+  const rows = [40, 80].map((n) => {
+    let u = Float64Array.of(1, 0);
+    for (let i = 0; i < n; i++) u = step(u, 2 / n);
+    return { dx: 2 / n, error: maxError(u, Float64Array.of(Math.cos(2), -Math.sin(2))) };
+  });
+  return observedOrder(rows);
+}
+
+test('each integrator has its order', () => {
+  for (const [name, order] of Object.entries(ORDERS)) {
+    const found = orderOf((u, dt) => INTEGRATORS[name](turn, u, dt));
+    assert.ok(Math.abs(found - order) < 0.1, `${name}: ${found}`);
+  }
+});
+
+test('the growth factor is what a step does', () => {
+  const [x, y] = [-0.7, 1.3];
+  const f = ([a, b]) => Float64Array.of(x * a - y * b, x * b + y * a);
+  for (const name of Object.keys(ORDERS)) {
+    const u = INTEGRATORS[name](f, Float64Array.of(1, 0), 1);
+    assert.ok(maxError(u, Float64Array.from(growth(name, [x, y]))) < 1e-14, name);
+  }
+});
+
+test('Strang splitting is second order for parts that do not commute', () => {
+  // The two halves of the turn, each solved exactly.
+  const first = (u, dt) => Float64Array.of(u[0] + dt * u[1], u[1]);
+  const second = (u, dt) => Float64Array.of(u[0], u[1] - dt * u[0]);
+  assert.ok(Math.abs(orderOf(strang(first, second)) - 2) < 0.1);
 });

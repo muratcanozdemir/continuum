@@ -7,6 +7,7 @@
 
 - [Differences and boundaries](differences.md)
 - [Linear solvers](linear_solvers.md)
+- [Time integrators](integrators.md)
 - [Measuring convergence](convergence.md)
 
 # Equations
