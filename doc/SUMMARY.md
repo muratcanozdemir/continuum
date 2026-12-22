@@ -34,3 +34,4 @@
 - [Vibrating membrane](membrane.md)
 - [Laplace's equation](laplace.md)
 - [Poisson's equation](poisson.md)
+- [Helmholtz equation](helmholtz.md)

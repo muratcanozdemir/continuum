@@ -19,6 +19,7 @@ import { problem as p_kdv } from '../doc/lab/kdv/problem.mjs';
 import { problem as p_membrane } from '../doc/lab/membrane/problem.mjs';
 import { problem as p_laplace } from '../doc/lab/laplace/problem.mjs';
 import { problem as p_poisson } from '../doc/lab/poisson/problem.mjs';
+import { problem as p_helmholtz } from '../doc/lab/helmholtz/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -118,6 +119,11 @@ export const TABLES = {
     markdown(
       ['Max error'],
       ['multigrid'].map((scheme) => converge(p_poisson, { scheme, initial: 'gaussian' }, 30, [16, 32, 64, 128])),
+    ),
+  'helmholtz.md': () =>
+    markdown(
+      ['Max error'],
+      ['direct'].map((scheme) => converge(p_helmholtz, { scheme, k: 12 }, 1, [16, 32, 64, 128])),
     ),
 };
 

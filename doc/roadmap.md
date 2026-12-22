@@ -58,7 +58,7 @@ Equilibrium
 
 - [x] [Laplace](laplace.md)
 - [x] [Poisson](poisson.md)
-- [ ] Helmholtz
+- [x] [Helmholtz](helmholtz.md)
 - [ ] Biharmonic
 - [ ] Monge-Ampère
 
