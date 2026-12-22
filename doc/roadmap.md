@@ -11,7 +11,7 @@ equation, its lab.
 - [x] [Differences and boundaries](differences.md)
 - [x] [Linear solvers](linear_solvers.md): tridiagonal and cyclic
 - [x] [Measuring convergence](convergence.md)
-- [ ] Time integrators: theta schemes, Runge-Kutta, operator splitting
+- [x] [Time integrators](integrators.md): Runge-Kutta and operator splitting
 - [ ] Fourier series and the fast Fourier transform: spectral methods
 - [ ] Finite volumes: numerical fluxes and limiters
 - [ ] Grids in two dimensions, and drawing fields
