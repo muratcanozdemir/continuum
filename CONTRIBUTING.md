@@ -12,9 +12,11 @@ at the foundations and use or extend what is there.
 2. **An exact or independent reference** that shares no code with the solver.
 3. **Tests** in `tests/`: what the scheme conserves, where it is stable and where
    it is not, and its observed order of convergence.
-4. **The lab page**, exposing initial conditions, boundary conditions, domain,
-   parameters, time evolution, the reference beside the numerical solution,
-   stability and convergence. Extend `tests/browser.mjs` to drive it.
+4. **The lab page**, exposing initial conditions, domain, parameters, time
+   evolution, the reference beside the numerical solution, stability and
+   convergence. Boundary conditions are a control where the choice teaches
+   something; where the problem or its cases fix them, the page says what they
+   are. Extend `tests/browser.mjs` to drive it.
 5. **The book page** in `doc/<name>.md`, with an entry in `doc/SUMMARY.md`:
    definition, assumptions, derivation, interpretation and method. Include code
    from the lab with `{{#include lab/file.mjs:anchor}}`, marked in the source by
