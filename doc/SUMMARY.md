@@ -38,3 +38,4 @@
 - [Biharmonic equation](biharmonic.md)
 - [Monge-Ampère equation](monge-ampere.md)
 - [Eikonal equation](eikonal.md)
+- [Hamilton-Jacobi equation](hamilton-jacobi.md)

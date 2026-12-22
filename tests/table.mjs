@@ -23,6 +23,7 @@ import { problem as p_helmholtz } from '../doc/lab/helmholtz/problem.mjs';
 import { problem as p_biharmonic } from '../doc/lab/biharmonic/problem.mjs';
 import { problem as p_monge_ampere } from '../doc/lab/monge-ampere/problem.mjs';
 import { problem as p_eikonal } from '../doc/lab/eikonal/problem.mjs';
+import { problem as p_hamilton_jacobi } from '../doc/lab/hamilton-jacobi/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -142,6 +143,11 @@ export const TABLES = {
     markdown(
       ['One source', 'Two sources', 'Gradient', 'Wall'],
       ['point', 'two', 'gradient', 'wall'].map((scheme) => converge(p_eikonal, { initial: scheme }, 129, [16, 32, 64, 128])),
+    ),
+  'hamilton-jacobi.md': () =>
+    markdown(
+      ['Godunov', 'Lax-Friedrichs', 'ENO'],
+      ['godunov', 'lax-friedrichs', 'eno2'].map((scheme) => converge(p_hamilton_jacobi, { scheme,  }, 0.5, [50, 100, 200, 400])),
     ),
 };
 
