@@ -33,6 +33,7 @@ row in the README. It comes before the first equation that needs it.
 Each equation has a folder in `doc/lab/` with its page, its solver, its exact
 solution, a simulation and a convergence study. What they share is beside the
 folders: `app.mjs` runs a lab's page, `plot.mjs` draws, `run.mjs` steps a run,
-`measure.mjs` compares, `tridiagonal.mjs` solves, and `initial.mjs` has the
+`measure.mjs` compares, `problem.mjs` runs and
+refines a problem described on a grid, `tridiagonal.mjs` solves, and `initial.mjs` has the
 starting shapes. Add the new lab to `doc/lab/index.html`, and its table to
 `tests/table.mjs`.

@@ -23,3 +23,4 @@
 - [Advection equation](advection.md)
 - [Burgers equation](burgers.md)
 - [Telegraph equation](telegraph.md)
+- [Fisher-KPP equation](fisher.md)

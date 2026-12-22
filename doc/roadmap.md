@@ -49,7 +49,7 @@ Nonlinear waves and fronts
 
 Reaction and diffusion
 
-- [ ] Fisher-KPP
+- [x] [Fisher-KPP](fisher.md)
 - [ ] Allen-Cahn
 - [ ] Gray-Scott
 - [ ] Cahn-Hilliard
