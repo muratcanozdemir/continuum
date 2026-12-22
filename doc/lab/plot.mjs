@@ -53,7 +53,7 @@ export function profileScale(canvas, low, high) {
   };
 }
 
-export function drawProfile(canvas, { start, u, reference, length, origin = 0, low, high }) {
+export function drawProfile(canvas, { start, u, reference, length, origin = 0, low, high, band }) {
   const { g, width, height, colour } = prepare(canvas);
   const scale = profileScale(canvas, low, high);
   const quarter = [0, 0.25, 0.5, 0.75, 1];
@@ -86,6 +86,13 @@ export function drawProfile(canvas, { start, u, reference, length, origin = 0, l
   g.beginPath();
   g.rect(PAD.left, 0, width - PAD.left, height - PAD.bottom);
   g.clip();
+  // A stretch of the line with something in it, as fractions of the length.
+  if (band) {
+    g.fillStyle = colour('--initial');
+    g.globalAlpha = 0.25;
+    g.fillRect(scale.x(band[0]), PAD.top, scale.x(band[1]) - scale.x(band[0]), height - PAD.top - PAD.bottom);
+    g.globalAlpha = 1;
+  }
   line(start, '--initial', [], 1);
   line(u, '--numerical', [], 2.5);
   line(reference, '--exact', [6, 4], 1.5);

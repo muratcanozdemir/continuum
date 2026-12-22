@@ -10,6 +10,7 @@
 //     origin?  -> the position of the first node, if not 0
 //     stationary?  true where a step is an iteration towards reference()
 //     columns?  -> values in a row of a field that is not square
+//     band?     -> [from, to] to shade behind the line, as fractions of it
 //   }
 
 import { maxError } from './measure.mjs';
@@ -34,6 +35,7 @@ export function simulate(problem, config) {
     view: p.view,
     origin: p.origin,
     columns: p.columns,
+    band: p.band,
     problem: p,
     reference,
     measure: () => ({ error: maxError(run.u, reference()), ...p.measures?.(run.u) }),

@@ -50,6 +50,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Shallow waters](doc/shallow-water.md) | dam breaks and bores; HLL finite volumes against the exact Riemann solution; what goes wrong without momentum | done |
 | [Navier-Stokes and Eulers](doc/navier-stokes.md) | flow past a cylinder, a lid-driven box and fading vortices; projection on a staggered grid | done |
 | [Maxwell'ss](doc/maxwell.md) | glass, slits and a lens on Yee’s grid; energy and divergence kept exactly; Fresnel and cavity modes | done |
+| [Schrödinger](doc/schrodinger.md) | packets, tunnelling and a well; split-step, Crank-Nicolson and an unstable explicit scheme; exact packets and transmission | done |
 
 ## Development
 

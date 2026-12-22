@@ -67,7 +67,7 @@ Equilibrium
 - [x] [Shallow water: a channel, from finite volumes](shallow-water.md)
 - [x] [Navier-Stokes, with Euler: flow round an obstacle](navier-stokes.md)
 - [x] [Maxwell, with the electromagnetic wave equation: fields on a staggered grid](maxwell.md)
-- [ ] Schrödinger: a packet meeting a barrier
+- [x] [Schrödinger: a packet meeting a barrier](schrodinger.md)
 - [ ] Dirac
 - [ ] Elasticity, moving and static: a loaded plate, from finite elements
 - [ ] Einstein: geodesics in a curved spacetime, which is where a browser can start

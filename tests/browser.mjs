@@ -793,3 +793,21 @@ lab('maxwell', async ({ text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('schrodinger', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /stays 1/);
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 5`);
+  await click('play');
+  assert.ok(Math.abs(Number(await text('norm')) - 1) < 1e-4);
+  assert.match(await text('beyond'), /theory/);
+  await shot('running');
+  await set('initial', 'well');
+  await click('step');
+  await set('scheme', 'explicit');
+  assert.match(await text('status'), /^Unstable/);
+  await set('scheme', 'split-step');
+  await set('initial', 'free');
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});
