@@ -39,3 +39,4 @@
 - [Monge-Ampère equation](monge-ampere.md)
 - [Eikonal equation](eikonal.md)
 - [Hamilton-Jacobi equation](hamilton-jacobi.md)
+- [Gray-Scott equations](gray-scott.md)
