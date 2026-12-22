@@ -12,6 +12,8 @@
 - [Finite volumes](finite_volumes.md)
 - [Grids in two dimensions](grids.md)
 - [Iterative solvers](iterative.md)
+- [Staggered grids](staggered.md)
+- [Finite elements](finite_elements.md)
 - [Measuring convergence](convergence.md)
 
 # Equations

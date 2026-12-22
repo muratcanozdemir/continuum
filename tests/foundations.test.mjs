@@ -5,6 +5,8 @@ import { KINDS, secondDifference, solveImplicit } from '../doc/lab/stencil.mjs';
 import { solveCyclic, solveTridiagonal } from '../doc/lab/tridiagonal.mjs';
 import { l1Error, maxError, observedOrder } from '../doc/lab/measure.mjs';
 import { createRun } from '../doc/lab/run.mjs';
+import * as staggered from '../doc/lab/staggered.mjs';
+import { solve as elements } from '../doc/lab/fem.mjs';
 import { adiStep, field, laplacian } from '../doc/lab/grid2d.mjs';
 import { bestOmega, conjugateGradient, multigrid, relax, residual } from '../doc/lab/iterative.mjs';
 import { advance, fastestWave, hll } from '../doc/lab/finitevolume.mjs';
@@ -236,4 +238,33 @@ test('every solver reaches the same field, and the discrete answer to second ord
     });
     assert.ok(Math.abs(observedOrder(rows) - 2) < 0.1, name);
   }
+});
+
+test('the staggered grid is second order and exact at C = 1', () => {
+  const error = (n, courant) => {
+    const k = 2 * Math.PI;
+    const dt = courant / n;
+    let u = Float64Array.from({ length: n }, (_, i) => Math.sin((k * i) / n));
+    // v starts half a step before u: the travelling wave v = u.
+    let v = Float64Array.from({ length: n }, (_, i) => Math.sin(k * ((i + 0.5) / n + dt / 2)));
+    const steps = Math.round(0.5 / dt);
+    for (let i = 0; i < steps; i++) [u, v] = staggered.step(u, v, courant);
+    return maxError(u, Float64Array.from({ length: n }, (_, i) => Math.sin(k * (i / n - steps * dt))));
+  };
+  assert.ok(error(40, 1) < 1e-12);
+  const order = observedOrder([40, 80].map((n) => ({ dx: 1 / n, error: error(n, 0.5) })));
+  assert.ok(Math.abs(order - 2) < 0.1, `${order}`);
+});
+
+test('finite elements converge at second order with a varying coefficient', () => {
+  // u = sin(pi x), a = 1 + x.
+  const f = (x) => Math.PI ** 2 * (1 + x) * Math.sin(Math.PI * x) - Math.PI * Math.cos(Math.PI * x);
+  const rows = [20, 40].map((n) => {
+    // Unevenly spaced nodes.
+    const nodes = Array.from({ length: n + 1 }, (_, i) => (i / n) ** 1.3);
+    const u = elements(nodes, { a: (x) => 1 + x, f });
+    return { dx: 1 / n, error: maxError(u, nodes.map((x) => Math.sin(Math.PI * x))) };
+  });
+  assert.ok(Math.abs(observedOrder(rows) - 2) < 0.15);
+  assert.deepEqual([...elements([0, 0.5, 1], { left: 1, right: 3 })], [1, 2, 3]);
 });
