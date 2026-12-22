@@ -30,3 +30,4 @@
 - [Fokker-Planck equation](fokker-planck.md)
 - [Black-Scholes equation](black-scholes.md)
 - [Continuity equation](continuity.md)
+- [Korteweg-de Vries equation](kdv.md)

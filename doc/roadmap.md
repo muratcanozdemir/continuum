@@ -42,7 +42,7 @@ Transport
 Nonlinear waves and fronts
 
 - [x] [Burgers](burgers.md)
-- [ ] Korteweg-de Vries
+- [x] [Korteweg-de Vries](kdv.md)
 - [x] [Sine-Gordon](sine-gordon.md)
 - [ ] Eikonal
 - [ ] Hamilton-Jacobi

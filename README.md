@@ -36,6 +36,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Fokker-Planck](doc/fokker-planck.md) | probability drifting and spreading; Chang-Cooper finite volumes; exact Ornstein-Uhlenbeck solution | done |
 | [Black-Scholes](doc/black-scholes.md) | option values; three schemes; the formula and the expectation; ringing at a jump | done |
 | [Continuity](doc/continuity.md) | conservation of mass in a flow of varying speed; finite volumes with limiters; exact along the paths | done |
+| [Korteweg-de Vries](doc/kdv.md) | solitons; Zabusky-Kruskal and Fourier spectral schemes; exact one and two solitons | done |
 
 ## Development
 
