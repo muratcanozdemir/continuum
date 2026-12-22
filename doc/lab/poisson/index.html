@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poisson's equation lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Poisson's equation lab</h1>
+  <p>−(u<sub>xx</sub> + u<sub>yy</sub>) = f: a plate with sources and cold edges. <a href="../../poisson.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" class="plane" role="img" aria-label="The solution so far, seen from above. Drag to paint a source."></canvas>
+    <p class="legend">Exact solution</p>
+    <canvas id="rod" class="plane-small" role="img" aria-label="The exact solution"></canvas>
+    <p class="legend">Above: the iteration. Drag on it to paint a source. Blue is low, red is high.</p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Sweeps</dt><dd id="steps"></dd></div>
+      <div><dt>Residual</dt><dd id="residual"></dd></div>
+      <div><dt>Max error</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Source <select name="initial"></select></label>
+    <label>Method <select name="scheme"></select></label>
+    <label>Cells a side <select name="cells"><option>16</option><option selected>32</option><option>64</option><option>128</option></select></label>
+    <label>Sweeps per second <select name="speed"><option>5</option><option selected>25</option><option>200</option><option>2000</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Solve with multigrid on finer and finer grids and compare each with the exact solution.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Max error</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

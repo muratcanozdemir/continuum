@@ -21,6 +21,7 @@ and a page that explains both. Everything runs in the browser.
 | Korteweg-de Vries | [Korteweg-de Vries equation](kdv.md) | [Lab](lab/kdv/index.html) |
 | Vibrating membrane | [Vibrating membrane](membrane.md) | [Lab](lab/membrane/index.html) |
 | Laplace's | [Laplace's equation](laplace.md) | [Lab](lab/laplace/index.html) |
+| Poisson's | [Poisson's equation](poisson.md) | [Lab](lab/poisson/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution
