@@ -21,6 +21,7 @@ import { problem as p_laplace } from '../doc/lab/laplace/problem.mjs';
 import { problem as p_poisson } from '../doc/lab/poisson/problem.mjs';
 import { problem as p_helmholtz } from '../doc/lab/helmholtz/problem.mjs';
 import { problem as p_biharmonic } from '../doc/lab/biharmonic/problem.mjs';
+import { problem as p_monge_ampere } from '../doc/lab/monge-ampere/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -130,6 +131,11 @@ export const TABLES = {
     markdown(
       ['Max error'],
       ['preconditioned'].map((scheme) => converge(p_biharmonic, { scheme, initial: 'wave' }, 80, [8, 16, 32, 64])),
+    ),
+  'monge-ampere.md': () =>
+    markdown(
+      ['Smooth', 'Sphere'],
+      ['exponential', 'sphere'].map((scheme) => converge(p_monge_ampere, { initial: scheme }, 800, [8, 16, 32])),
     ),
 };
 

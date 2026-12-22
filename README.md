@@ -42,6 +42,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Poisson's](doc/poisson.md) | sources inside; the sweeps of the Laplace lab; exact sine modes; paint your own source | done |
 | [Helmholtz](doc/helmholtz.md) | driven vibration and resonance; sweeps that diverge, conjugate gradients and a direct solve; exact sine modes | done |
 | [Biharmonic](doc/biharmonic.md) | a clamped or simply supported plate; sweeps and conjugate gradients, preconditioned or not; textbook deflections | done |
+| [Monge-Ampère](doc/monge-ampere.md) | a fully nonlinear equation; convex and concave solutions; a stencil sweep and repeated Poisson solves | done |
 
 ## Development
 

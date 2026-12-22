@@ -36,3 +36,4 @@
 - [Poisson's equation](poisson.md)
 - [Helmholtz equation](helmholtz.md)
 - [Biharmonic equation](biharmonic.md)
+- [Monge-Ampère equation](monge-ampere.md)

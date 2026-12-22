@@ -60,7 +60,7 @@ Equilibrium
 - [x] [Poisson](poisson.md)
 - [x] [Helmholtz](helmholtz.md)
 - [x] [Biharmonic](biharmonic.md)
-- [ ] Monge-Ampère
+- [x] [Monge-Ampère](monge-ampere.md)
 
 ## Capstones
 
