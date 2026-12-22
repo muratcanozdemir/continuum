@@ -24,6 +24,16 @@ test('both schemes are second order', () => {
   }
 });
 
+test('free edges: both schemes still agree with the cosine modes, and the edges move', () => {
+  for (const scheme of SCHEMES) {
+    const config = { scheme, boundary: 'neumann' };
+    near(observedOrder(converge(problem, config, 1, [32, 64, 128])), 2, 0.25, scheme);
+    const run = simulate(problem, { ...config, cells: 32 });
+    run.advance(60);
+    assert.ok(Math.abs(run.u[16]) > 1e-3 && run.measure().error < 0.2, `${scheme} ${run.u[16]} ${run.measure().error}`);
+  }
+});
+
 test('leapfrog is unstable past 1 over root 2, and the implicit scheme never', () => {
   assert.equal(isStable(Math.SQRT1_2, 'leapfrog'), true);
   const bad = simulate(problem, { courant: 0.8, cells: 32 });

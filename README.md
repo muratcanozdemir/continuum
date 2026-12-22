@@ -6,6 +6,13 @@ and a page that explains both. No dependencies; everything runs in the browser.
 
 **Read and play:** <https://muratcanozdemir.github.io/continuum/>
 
+[![Nine equations started from the same bump, each plotted beside its reference](doc/images/gaussian.png)](https://muratcanozdemir.github.io/continuum/lab/gaussian/index.html)
+
+[![The Navier-Stokes lab: eddies shed behind a cylinder](doc/images/navier-stokes.png)](https://muratcanozdemir.github.io/continuum/lab/navier-stokes/index.html)
+
+A lab's settings are kept in its address, so a link can open it in a chosen state:
+for example, the [heat equation going unstable](https://muratcanozdemir.github.io/continuum/lab/heat/index.html#initial=box&r=-0.097).
+
 Built as parts that fit together: foundations, then equations, then capstones
 made from both. [The roadmap](doc/roadmap.md) lists all of them.
 
@@ -24,39 +31,71 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Lattice Boltzmann](doc/lattice_boltzmann.md) | a viscous fluid from particles that collide and move on |
 | [Measuring convergence](doc/convergence.md) | norms of the error and the observed order |
 
-| Equation | What it shows | Status |
-|---|---|---|
-| [Heat](doc/heat.md) | diffusion; explicit, Crank-Nicolson and backward Euler; three kinds of boundary; stability and convergence | done |
-| [Wave](doc/wave.md) | finite speed, reflection, travelling and struck strings; leapfrog and two implicit schemes; energy, phase error | done |
-| [Advection](doc/advection.md) | transport, numerical diffusion and dispersion; upwind, Lax-Friedrichs, Lax-Wendroff and the unstable centred scheme; periodic and inflow | done |
-| [Burgers](doc/burgers.md) | steepening, shocks and rarefactions; Godunov, Lax-Friedrichs, MacCormack and a non-conservative scheme; viscosity; Cole-Hopf exact solution | done |
-| [Telegraph](doc/telegraph.md) | a damped wave on a transmission line; distortion and the distortionless line; two schemes, three ends | done |
-| [Fisher-KPP](doc/fisher.md) | a population front; split and explicit schemes; an exact front and a finer reference | done |
-| [Allen-Cahn](doc/allen-cahn.md) | two phases and moving walls; split, semi-implicit and explicit schemes; an exact wall; free energy | done |
-| [Klein-Gordon](doc/klein-gordon.md) | dispersive waves with a mass; packet speed against crest speed; exact modes | done |
-| [Sine-Gordon](doc/sine-gordon.md) | kinks, breathers and collisions; leapfrog and a semi-implicit scheme; four exact solutions | done |
-| [Fokker-Planck](doc/fokker-planck.md) | probability drifting and spreading; Chang-Cooper finite volumes; exact Ornstein-Uhlenbeck solution | done |
-| [Black-Scholes](doc/black-scholes.md) | option values; three schemes; the formula and the expectation; ringing at a jump | done |
-| [Continuity](doc/continuity.md) | conservation of mass in a flow of varying speed; finite volumes with limiters; exact along the paths | done |
-| [Korteweg-de Vries](doc/kdv.md) | solitons; Zabusky-Kruskal and Fourier spectral schemes; exact one and two solitons | done |
-| [Vibrating membrane](doc/membrane.md) | a square drum head; leapfrog and an alternating-direction implicit scheme; exact modes | done |
-| [Laplace's](doc/laplace.md) | steady temperature; Jacobi, Gauss-Seidel, SOR, conjugate gradients and multigrid, sweep by sweep; exact harmonic functions | done |
-| [Poisson's](doc/poisson.md) | sources inside; the sweeps of the Laplace lab; exact sine modes; paint your own source | done |
-| [Helmholtz](doc/helmholtz.md) | driven vibration and resonance; sweeps that diverge, conjugate gradients and a direct solve; exact sine modes | done |
-| [Biharmonic](doc/biharmonic.md) | a clamped or simply supported plate; sweeps and conjugate gradients, preconditioned or not; textbook deflections | done |
-| [Monge-Ampère](doc/monge-ampere.md) | a fully nonlinear equation; convex and concave solutions; a stencil sweep and repeated Poisson solves | done |
-| [Eikonal](doc/eikonal.md) | arrival times of fronts; fast marching and fast sweeping; bending rays and diffraction through a gap | done |
-| [Hamilton-Jacobi](doc/hamilton-jacobi.md) | corners from smooth starts; Godunov, Lax-Friedrichs, ENO and central schemes; the Hopf-Lax formula | done |
-| [Gray-Scotts](doc/gray-scott.md) | spots, stripes and mazes; explicit and semi-implicit schemes; uniform states and decay rates as checks | done |
-| [Cahn-Hilliard](doc/cahn-hilliard.md) | two substances separating and coarsening; a Fourier spectral scheme; total kept, energy falling | done |
-| [Shallow waters](doc/shallow-water.md) | dam breaks and bores; HLL finite volumes against the exact Riemann solution; what goes wrong without momentum | done |
-| [Navier-Stokes and Eulers](doc/navier-stokes.md) | flow past a cylinder, a lid-driven box and fading vortices; projection on a staggered grid | done |
-| [Maxwell'ss](doc/maxwell.md) | glass, slits and a lens on Yee’s grid; energy and divergence kept exactly; Fresnel and cavity modes | done |
-| [Schrödinger](doc/schrodinger.md) | packets, tunnelling and a well; split-step, Crank-Nicolson and an unstable explicit scheme; exact packets and transmission | done |
-| [Dirac](doc/dirac.md) | Klein’s paradox, trembling motion and fermion doubling; exact Fourier stepping and two difference schemes | done |
-| [Elasticity](doc/elasticity.md) | a loaded beam and two kinds of wave with finite elements; locking; beam theory and exact modes | done |
-| [Geodesics](doc/geodesics.md) | orbits that precess, light that bends and a horizon; exact angles; Euler, leapfrog and Runge-Kutta | done |
-| [One Gaussian, many equations](doc/gaussian.md) | nine of the labs run side by side from one start, each beside its reference | done |
+### Diffusion
+
+| Equation | What it shows |
+|---|---|
+| [Heat](doc/heat.md) | diffusion; explicit, Crank-Nicolson and backward Euler; three kinds of boundary; stability and convergence |
+| [Fokker-Planck](doc/fokker-planck.md) | probability drifting and spreading; Chang-Cooper finite volumes; exact Ornstein-Uhlenbeck solution |
+| [Black-Scholes](doc/black-scholes.md) | option values; three schemes; the formula and the expectation; ringing at a jump |
+
+### Waves
+
+| Equation | What it shows |
+|---|---|
+| [Wave](doc/wave.md) | finite speed, reflection, travelling and struck strings; leapfrog and two implicit schemes; energy, phase error |
+| [Vibrating membrane](doc/membrane.md) | a square drum head; leapfrog and an alternating-direction implicit scheme; exact modes |
+| [Telegraph](doc/telegraph.md) | a damped wave on a transmission line; distortion and the distortionless line; two schemes, three ends |
+| [Klein-Gordon](doc/klein-gordon.md) | dispersive waves with a mass; packet speed against crest speed; exact modes |
+
+### Transport
+
+| Equation | What it shows |
+|---|---|
+| [Advection](doc/advection.md) | transport, numerical diffusion and dispersion; upwind, Lax-Friedrichs, Lax-Wendroff and the unstable centred scheme; periodic and inflow |
+| [Continuity](doc/continuity.md) | conservation of mass in a flow of varying speed; finite volumes with limiters; exact along the paths |
+
+### Nonlinear waves and fronts
+
+| Equation | What it shows |
+|---|---|
+| [Burgers](doc/burgers.md) | steepening, shocks and rarefactions; Godunov, Lax-Friedrichs, MacCormack and a non-conservative scheme; viscosity; Cole-Hopf exact solution |
+| [Korteweg-de Vries](doc/kdv.md) | solitons; Zabusky-Kruskal and Fourier spectral schemes; exact one and two solitons |
+| [Sine-Gordon](doc/sine-gordon.md) | kinks, breathers and collisions; leapfrog and a semi-implicit scheme; four exact solutions |
+| [Eikonal](doc/eikonal.md) | arrival times of fronts; fast marching and fast sweeping; bending rays and diffraction through a gap |
+| [Hamilton-Jacobi](doc/hamilton-jacobi.md) | corners from smooth starts; Godunov, Lax-Friedrichs, ENO and central schemes; the Hopf-Lax formula |
+
+### Reaction and diffusion
+
+| Equation | What it shows |
+|---|---|
+| [Fisher-KPP](doc/fisher.md) | a population front; split and explicit schemes; an exact front and a finer reference |
+| [Allen-Cahn](doc/allen-cahn.md) | two phases and moving walls; split, semi-implicit and explicit schemes; an exact wall; free energy |
+| [Gray-Scott](doc/gray-scott.md) | spots, stripes and mazes; explicit and semi-implicit schemes; uniform states and decay rates as checks |
+| [Cahn-Hilliard](doc/cahn-hilliard.md) | two substances separating and coarsening; a Fourier spectral scheme; total kept, energy falling |
+
+### Equilibrium
+
+| Equation | What it shows |
+|---|---|
+| [Laplace's](doc/laplace.md) | steady temperature; Jacobi, Gauss-Seidel, SOR, conjugate gradients and multigrid, sweep by sweep; exact harmonic functions |
+| [Poisson's](doc/poisson.md) | sources inside; the sweeps of the Laplace lab; exact sine modes; paint your own source |
+| [Helmholtz](doc/helmholtz.md) | driven vibration and resonance; sweeps that diverge, conjugate gradients and a direct solve; exact sine modes |
+| [Biharmonic](doc/biharmonic.md) | a clamped or simply supported plate; sweeps and conjugate gradients, preconditioned or not; textbook deflections |
+| [Monge-Ampère](doc/monge-ampere.md) | a fully nonlinear equation; convex and concave solutions; a stencil sweep and repeated Poisson solves |
+
+### Capstones
+
+| Equation | What it shows |
+|---|---|
+| [Shallow water](doc/shallow-water.md) | dam breaks and bores; HLL finite volumes against the exact Riemann solution; what goes wrong without momentum |
+| [Navier-Stokes and Euler](doc/navier-stokes.md) | flow past a cylinder, a lid-driven box and fading vortices; projection on a staggered grid |
+| [Maxwell](doc/maxwell.md) | glass, slits and a lens on Yee’s grid; energy and divergence kept exactly; Fresnel and cavity modes |
+| [Schrödinger](doc/schrodinger.md) | packets, tunnelling and a well; split-step, Crank-Nicolson and an unstable explicit scheme; exact packets and transmission |
+| [Dirac](doc/dirac.md) | Klein’s paradox, trembling motion and fermion doubling; exact Fourier stepping and two difference schemes |
+| [Elasticity](doc/elasticity.md) | a loaded beam and two kinds of wave with finite elements; locking; beam theory and exact modes |
+| [Geodesics](doc/geodesics.md) | orbits that precess, light that bends and a horizon; exact angles; Euler, leapfrog and Runge-Kutta |
+| [One Gaussian, many equations](doc/gaussian.md) | nine of the labs run side by side from one start, each beside its reference |
 
 ## Development
 

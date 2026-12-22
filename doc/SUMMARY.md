@@ -18,31 +18,49 @@
 - [Lattice Boltzmann](lattice_boltzmann.md)
 - [Measuring convergence](convergence.md)
 
-# Equations
+# Diffusion
 
 - [Heat equation](heat.md)
-- [Wave equation](wave.md)
-- [Advection equation](advection.md)
-- [Burgers equation](burgers.md)
-- [Telegraph equation](telegraph.md)
-- [Fisher-KPP equation](fisher.md)
-- [Allen-Cahn equation](allen-cahn.md)
-- [Klein-Gordon equation](klein-gordon.md)
-- [Sine-Gordon equation](sine-gordon.md)
 - [Fokker-Planck equation](fokker-planck.md)
 - [Black-Scholes equation](black-scholes.md)
-- [Continuity equation](continuity.md)
-- [Korteweg-de Vries equation](kdv.md)
+
+# Waves
+
+- [Wave equation](wave.md)
 - [Vibrating membrane](membrane.md)
+- [Telegraph equation](telegraph.md)
+- [Klein-Gordon equation](klein-gordon.md)
+
+# Transport
+
+- [Advection equation](advection.md)
+- [Continuity equation](continuity.md)
+
+# Nonlinear waves and fronts
+
+- [Burgers equation](burgers.md)
+- [Korteweg-de Vries equation](kdv.md)
+- [Sine-Gordon equation](sine-gordon.md)
+- [Eikonal equation](eikonal.md)
+- [Hamilton-Jacobi equation](hamilton-jacobi.md)
+
+# Reaction and diffusion
+
+- [Fisher-KPP equation](fisher.md)
+- [Allen-Cahn equation](allen-cahn.md)
+- [Gray-Scott equations](gray-scott.md)
+- [Cahn-Hilliard equation](cahn-hilliard.md)
+
+# Equilibrium
+
 - [Laplace's equation](laplace.md)
 - [Poisson's equation](poisson.md)
 - [Helmholtz equation](helmholtz.md)
 - [Biharmonic equation](biharmonic.md)
 - [Monge-Ampère equation](monge-ampere.md)
-- [Eikonal equation](eikonal.md)
-- [Hamilton-Jacobi equation](hamilton-jacobi.md)
-- [Gray-Scott equations](gray-scott.md)
-- [Cahn-Hilliard equation](cahn-hilliard.md)
+
+# Capstones
+
 - [Shallow water equations](shallow-water.md)
 - [Navier-Stokes and Euler equations](navier-stokes.md)
 - [Maxwell's equations](maxwell.md)

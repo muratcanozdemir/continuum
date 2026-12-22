@@ -1,6 +1,7 @@
 // Nine panels and one clock.
 
 import { drawProfile } from '../plot.mjs';
+import { keepInAddress } from '../url.mjs';
 import { DEFAULTS, start } from './panels.mjs';
 
 const PER_SECOND = 0.12; // of the shared clock, while playing
@@ -77,21 +78,39 @@ function reset() {
   clock = 0;
   build();
   show(0);
+  address.remember();
 }
 
 form.elements.width.value = DEFAULTS.width;
+const address = keepInAddress(form);
+
+/** Starts again as the address says. */
+function open() {
+  setPlaying(false);
+  address.restore();
+  const at = Number(form.elements.clock.value);
+  clock = 0;
+  build();
+  show(at);
+}
+window.addEventListener('hashchange', open);
 form.addEventListener('submit', (event) => event.preventDefault());
 form.addEventListener('input', (event) => {
   setPlaying(false);
   if (event.target.name === 'width') reset();
-  else show(Number(event.target.value));
+  else {
+    show(Number(event.target.value));
+    address.remember();
+  }
 });
 $('play').addEventListener('click', () => {
   if (!playing && clock === 1) reset();
   setPlaying(!playing);
 });
 $('reset').addEventListener('click', reset);
+// The canvases take their colours when drawn, so a change of theme redraws.
 window.addEventListener('resize', () => show(clock));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => show(clock));
 
-reset();
+open();
 document.body.dataset.ready = 'true';

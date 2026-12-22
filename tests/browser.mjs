@@ -118,6 +118,10 @@ function lab(name, drive) {
     if (process.env.SITE) {
       assert.equal(await run(`fetch('../../${name}.html').then((r) => r.status)`), 200, 'the link to the book page');
     }
+    assert.equal(await run(`document.querySelector('nav a[href="../index.html"]').textContent`), 'All labs');
+    for (const href of await run(`[...document.querySelectorAll('nav a')].map((a) => a.href)`)) {
+      assert.equal((await fetch(href)).status, 200, href);
+    }
     await drive({ send, run, text, click, set, until, shot: (what) => shot(`${name}-${what}`) });
     await size(360, 800);
     await run(`window.dispatchEvent(new Event('resize'))`);
@@ -144,6 +148,13 @@ lab('heat', async ({ send, run, text, click, set, until, shot }) => {
   await click('reset');
   assert.equal(await text('steps'), '0');
 
+  // A change of theme redraws the canvases in the new colours.
+  const picture = () => run(`document.getElementById('profile').toDataURL()`);
+  const light = await picture();
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+  await until(`document.getElementById('profile').toDataURL() !== ${JSON.stringify(light)}`);
+  await send('Emulation.setEmulatedMedia', { features: [] });
+
   // Break stability, as the page invites the reader to.
   await set('initial', 'box');
   await set('r', Math.log10(0.8));
@@ -162,6 +173,28 @@ lab('heat', async ({ send, run, text, click, set, until, shot }) => {
   assert.equal(await hidden(), true);
   await set('boundary', 'dirichlet');
   assert.equal(await hidden(), false);
+
+  // The address holds what differs from the start, and a link restores it.
+  const hash = () => run(`location.hash`);
+  assert.match(await hash(), /initial=box/);
+  const reload = async (to) => {
+    await run(`document.body.dataset.ready = ''`);
+    await send('Page.navigate', { url: 'about:blank' });
+    await send('Page.navigate', { url: to });
+    await until(`document.body?.dataset.ready === 'true'`);
+  };
+  const page = await run(`location.origin + location.pathname`);
+  await reload(`${page}#scheme=crank-nicolson&cells=20`);
+  const chosen = (name) => run(`document.getElementById('controls').elements['${name}'].value`);
+  assert.equal(await chosen('scheme'), 'crank-nicolson');
+  assert.equal(await chosen('cells'), '20');
+  // What a control does not offer is left as it was.
+  await reload(`${page}#scheme=nonsense&cells=x&initial=drawn`);
+  assert.equal(await chosen('scheme'), 'ftcs');
+  assert.equal(await text('status'), 'Stable.');
+  // Another link on the same page changes the settings without loading it again.
+  await run(`location.hash = 'initial=box'`);
+  await until(`document.getElementById('controls').elements.initial.value === 'box'`);
 
   // Drag across the plot to draw a start.
   const box = await run(`JSON.parse(JSON.stringify(document.getElementById('profile').getBoundingClientRect()))`);
@@ -899,4 +932,7 @@ lab('gaussian', async ({ run, text, click, set, until, shot }) => {
   await until(`document.getElementById('clock-value').textContent !== '1.00'`);
   await click('reset');
   assert.equal(await text('clock-value'), '0.00');
+  await run(`location.hash = 'clock=0.5&width=0.05'`);
+  await until(`document.getElementById('clock-value').textContent === '0.50'`);
+  assert.equal(await text('width-value'), '0.05');
 });

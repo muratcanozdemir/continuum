@@ -88,3 +88,49 @@ test('every module of the labs is loaded by a page or by another module', () => 
     if (name !== 'index.html') assert.ok(loaded.has(join(lab, name)), name);
   }
 });
+
+/** [title, page] for every page that SUMMARY.md lists. */
+const summary = () => new Map([...read('SUMMARY.md').matchAll(/\[([^\]]+)\]\(([^)]+)\.md\)/g)].map(([, title, page]) => [page, title]));
+
+/** A short name is the start of the page's title, ending where a word does. */
+const names = (short, title) => title === short || [' ', "'"].some((after) => title.startsWith(short + after));
+
+test('the tables of the front pages name each page as the summary does', () => {
+  const titles = summary();
+  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+  for (const [, short, page] of readme.matchAll(/^\| \[([^\]]+)\]\(doc\/([\w-]+)\.md\)/gm)) {
+    // A foundation's row may use a shorter title of its own.
+    if (titles.get(page)?.includes('equation')) assert.ok(names(short, titles.get(page)), `README.md: ${short}`);
+  }
+  for (const [, short, title, page] of read('introduction.md').matchAll(/^\| ([^|]+?) \| \[([^\]]+)\]\(([\w-]+)\.md\)/gm)) {
+    assert.equal(title, titles.get(page), `introduction.md: ${page}`);
+    assert.ok(names(short, title), `introduction.md: ${short}`);
+  }
+});
+
+test('every list of labs follows the catalogue', async () => {
+  const { FAMILIES } = await import('../doc/lab/catalogue.mjs');
+  const labs = FAMILIES.flatMap((family) => family.labs);
+  const folders = readdirSync(lab, { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  assert.deepEqual(labs.map(([slug]) => slug).sort(), folders.map((entry) => entry.name).sort());
+
+  const slugs = labs.map(([slug]) => slug);
+  const found = (text, pattern) => [...text.matchAll(pattern)].map(([, slug]) => slug);
+  assert.deepEqual(found(source('index.html'), /href="([\w-]+)\/index\.html"/g), slugs, 'the list of labs');
+  assert.deepEqual(found(readFileSync(join(root, 'README.md'), 'utf8'), /^\| \[[^\]]+\]\(doc\/([\w-]+)\.md\)/gm).slice(-slugs.length), slugs, 'README.md');
+  assert.deepEqual(found(read('introduction.md'), /\(lab\/([\w-]+)\/index\.html\)/g), slugs, 'introduction.md');
+
+  const titles = summary();
+  for (const [slug, title] of labs) {
+    assert.equal(titles.get(slug), title, slug);
+    assert.ok(source(join(slug, 'index.html')).includes('src="../nav.mjs"'), `${slug} has no way to the others`);
+  }
+});
+
+test('a lab offers drawing only where it can be done', () => {
+  for (const entry of readdirSync(lab, { withFileTypes: true })) {
+    const script = join(entry.name, 'ui.mjs');
+    if (!entry.isDirectory() || !existsSync(join(lab, script)) || !source(script).includes('drawable: false')) continue;
+    assert.ok(!/drag on|Drag to/i.test(source(join(entry.name, 'index.html'))), `${entry.name} cannot be drawn on`);
+  }
+});

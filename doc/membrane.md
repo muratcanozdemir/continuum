@@ -3,11 +3,12 @@
 **[Open the lab](lab/membrane/index.html)**
 
 ```text
-u_tt = c² (u_xx + u_yy)          on the unit square, u = 0 on its edges
+u_tt = c² (u_xx + u_yy)          on the unit square
 ```
 
 `u(x, y, t)` is the displacement of a stretched sheet, a drum head, and `c` the
-speed of waves on it.
+speed of waves on it. The edges are held, `u = 0`, or free to ride up and down with
+no slope across them.
 
 ## Where it comes from
 
@@ -19,7 +20,8 @@ small slopes, uniform tension and no damping.
 
 The square has standing patterns `sin(mπx) sin(nπy)`, swinging at
 `c π √(m² + n²)`. Unlike a string's, these frequencies are not whole multiples of
-the lowest, which is why a drum does not sound like a note. Any start is a sum of
+the lowest, which is why a drum does not sound like a note. With free edges the
+patterns are `cos(mπx) cos(nπy)`, the flat one among them. Any start is a sum of
 them, and that sum is the exact solution:
 
 ```js
@@ -61,3 +63,4 @@ The maximum error at time 1, for a bump with `c = 0.5` and `C = 0.6`:
 2. Choose **one mode** and see its lines of rest stay still.
 3. Drag on the upper picture to draw a start. The lower one is the exact solution.
 4. Raise `C` above 0.707.
+5. Free the edges: what comes back is no longer turned over.

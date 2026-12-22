@@ -12,10 +12,12 @@ startLab({
   selects: {
     initial: initialChoices(PLANE_SHAPES),
     scheme: [['leapfrog', 'Leapfrog'], ['implicit', 'Implicit, one direction at a time']],
+    boundary: [['dirichlet', 'Held at zero'], ['neumann', 'Free']],
   },
   options: (number, value, drawn) => ({
     initial: value('initial'),
     scheme: value('scheme'),
+    boundary: value('boundary'),
     speed: number('wavespeed'),
     cells: number('cells'),
     courant: number('courant'),

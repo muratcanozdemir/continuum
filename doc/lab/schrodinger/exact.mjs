@@ -15,6 +15,28 @@ export function freePacket(x0, k, sigma) {
 }
 // ANCHOR_END: free
 
+// ANCHOR: images
+/** On a ring of this length: the packet on the line, with every turn added up. */
+export const onRing = (wave, length) => (x, t) => added(wave, t, (m) => [[x + m * length, 1]]);
+
+/** Between walls at -length/2 and length/2: each wall turns an image over. */
+export const inWalls = (wave, length) => (x, t) =>
+  added(wave, t, (m) => [[x + 2 * m * length, 1], [-length - x + 2 * m * length, -1]]);
+
+/** The sum of the images, far enough each way for the times the lab reaches. */
+function added(wave, t, images) {
+  let [re, im] = [0, 0];
+  for (let m = -4; m <= 4; m++) {
+    for (const [y, sign] of images(m)) {
+      const [a, b] = wave(y, t);
+      re += sign * a;
+      im += sign * b;
+    }
+  }
+  return [re, im];
+}
+// ANCHOR_END: images
+
 // ANCHOR: well
 /**
  * In V = w^2 x^2 / 2 a packet of the ground state's width swings to and fro
