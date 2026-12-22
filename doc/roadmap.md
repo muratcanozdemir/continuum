@@ -65,7 +65,7 @@ Equilibrium
 ## Capstones
 
 - [x] [Shallow water: a channel, from finite volumes](shallow-water.md)
-- [ ] Navier-Stokes, with Euler: flow round an obstacle
+- [x] [Navier-Stokes, with Euler: flow round an obstacle](navier-stokes.md)
 - [ ] Maxwell, with the electromagnetic wave equation: fields on a staggered grid
 - [ ] Schrödinger: a packet meeting a barrier
 - [ ] Dirac

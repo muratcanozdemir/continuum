@@ -61,8 +61,8 @@ export function startLab({
     const [u, start, reference] = [run.u, run.start, run.reference()].map(view);
     const { low, high } = limits(config, run);
     if (plane) {
-      drawField(profileCanvas, u, low, high);
-      drawField($('rod'), reference, low, high);
+      drawField(profileCanvas, u, low, high, run.columns);
+      drawField($('rod'), reference, low, high, run.columns);
     } else {
       drawProfile(profileCanvas, { start, u, reference, length: config.length, origin: run.origin, low, high });
       drawRod($('rod'), u, low, high);

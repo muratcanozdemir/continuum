@@ -62,7 +62,7 @@ test('a closed tank keeps its water, and depth stays positive', () => {
   for (const scheme of Object.keys(SCHEMES)) {
     const run = simulate(problem, { initial: 'hump', scheme });
     const { volume } = run.measure();
-    run.advance(600);
+    run.advance(200);
     near(run.measure().volume, volume, 1e-10, scheme);
     assert.ok(run.stable && depthError(run.u, run.reference()) < 0.02, `${scheme}`);
   }

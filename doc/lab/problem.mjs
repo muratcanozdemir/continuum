@@ -9,6 +9,7 @@
 //     view?(u) -> the line to draw, where the state is not itself one
 //     origin?  -> the position of the first node, if not 0
 //     stationary?  true where a step is an iteration towards reference()
+//     columns?  -> values in a row of a field that is not square
 //   }
 
 import { maxError } from './measure.mjs';
@@ -32,6 +33,7 @@ export function simulate(problem, config) {
     stable: p.stable,
     view: p.view,
     origin: p.origin,
+    columns: p.columns,
     problem: p,
     reference,
     measure: () => ({ error: maxError(run.u, reference()), ...p.measures?.(run.u) }),

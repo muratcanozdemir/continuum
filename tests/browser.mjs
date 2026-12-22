@@ -749,3 +749,25 @@ lab('shallow-water', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Number(await text('order')) > 0.7);
 });
+
+lab('navier-stokes', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /shed/);
+  await click('play');
+  await set('speed', '2');
+  await until(`Number(document.getElementById('time').textContent) > 1.5`);
+  await click('play');
+  assert.ok(Number(await text('divergence')) < 0.05);
+  await shot('running');
+  await set('reynolds', 0);
+  assert.match(await text('status'), /grid has some/);
+  await set('reynolds', 100);
+  await set('initial', 'cavity');
+  await click('step');
+  assert.match(await text('centre'), /published -0.20581/);
+  await set('show', 'vorticity');
+  await set('initial', 'vortex');
+  await click('step');
+  assert.ok(Number(await text('error')) < 0.05);
+  await click('refine');
+  assert.ok(Number(await text('order')) > 1.8);
+});

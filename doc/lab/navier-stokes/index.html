@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navier-Stokes and Euler equations lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Navier-Stokes and Euler equations lab</h1>
+  <p>u<sub>t</sub> + (u·∇)u = −∇p + ν∇²u, ∇·u = 0: a fluid going round things. <a href="../../navier-stokes.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" class="plane" role="img" aria-label="The flow, seen from above"></canvas>
+    <p class="legend">Reference: inviscid theory past the cylinder, the exact vortices, nothing for the box</p>
+    <canvas id="rod" class="plane-small" role="img" aria-label="The reference"></canvas>
+    <p class="legend">Above: the computed flow. Below: the reference.</p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Largest divergence</dt><dd id="divergence"></dd></div>
+      <div><dt>Sideways speed behind cylinder</dt><dd id="probe"></dd></div>
+      <div><dt>u at the box centre</dt><dd id="centre"></dd></div>
+      <div><dt>Max error</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Flow <select name="initial"></select></label>
+    <label>Reynolds number <select name="reynolds"><option>0</option><option>20</option><option>100</option><option selected>150</option><option>400</option><option>1000</option></select></label>
+    <label>Show <select name="show"></select></label>
+    <label>Cells across <select name="cells"><option>24</option><option selected>32</option><option>48</option></select></label>
+    <label>Speed (time units per second) <select name="speed"><option>0.25</option><option selected>0.5</option><option>2</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Solve the fading vortices to time 0.5 on finer and finer grids and compare each with the exact solution.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Max error</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

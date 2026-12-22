@@ -42,3 +42,4 @@
 - [Gray-Scott equations](gray-scott.md)
 - [Cahn-Hilliard equation](cahn-hilliard.md)
 - [Shallow water equations](shallow-water.md)
+- [Navier-Stokes and Euler equations](navier-stokes.md)

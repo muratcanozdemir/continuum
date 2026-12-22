@@ -48,6 +48,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Gray-Scotts](doc/gray-scott.md) | spots, stripes and mazes; explicit and semi-implicit schemes; uniform states and decay rates as checks | done |
 | [Cahn-Hilliard](doc/cahn-hilliard.md) | two substances separating and coarsening; a Fourier spectral scheme; total kept, energy falling | done |
 | [Shallow waters](doc/shallow-water.md) | dam breaks and bores; HLL finite volumes against the exact Riemann solution; what goes wrong without momentum | done |
+| [Navier-Stokes and Eulers](doc/navier-stokes.md) | flow past a cylinder, a lid-driven box and fading vortices; projection on a staggered grid | done |
 
 ## Development
 
