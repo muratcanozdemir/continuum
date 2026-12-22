@@ -126,3 +126,11 @@ test('every list of labs follows the catalogue', async () => {
     assert.ok(source(join(slug, 'index.html')).includes('src="../nav.mjs"'), `${slug} has no way to the others`);
   }
 });
+
+test('a lab offers drawing only where it can be done', () => {
+  for (const entry of readdirSync(lab, { withFileTypes: true })) {
+    const script = join(entry.name, 'ui.mjs');
+    if (!entry.isDirectory() || !existsSync(join(lab, script)) || !source(script).includes('drawable: false')) continue;
+    assert.ok(!/drag on|Drag to/i.test(source(join(entry.name, 'index.html'))), `${entry.name} cannot be drawn on`);
+  }
+});
