@@ -726,3 +726,26 @@ lab('cahn-hilliard', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 3);
 });
+
+lab('shallow-water', async ({ run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 2`);
+  await click('play');
+  assert.ok(Number(await text('error')) < 0.01);
+  await shot('running');
+  await set('scheme', 'primitive');
+  assert.match(await text('status'), /momentum/);
+  await set('scheme', 'monotonized-central');
+  await set('courant', 3);
+  assert.match(await text('status'), /^Unstable/);
+  await set('courant', 0.9);
+  for (const initial of ['dry', 'parting', 'meeting', 'hump']) {
+    await set('initial', initial);
+    await click('step');
+    assert.equal(await text('steps'), '1', initial);
+  }
+  await set('initial', 'dam');
+  await click('refine');
+  assert.ok(Number(await text('order')) > 0.7);
+});

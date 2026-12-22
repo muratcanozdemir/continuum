@@ -47,6 +47,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Hamilton-Jacobi](doc/hamilton-jacobi.md) | corners from smooth starts; Godunov, Lax-Friedrichs, ENO and central schemes; the Hopf-Lax formula | done |
 | [Gray-Scotts](doc/gray-scott.md) | spots, stripes and mazes; explicit and semi-implicit schemes; uniform states and decay rates as checks | done |
 | [Cahn-Hilliard](doc/cahn-hilliard.md) | two substances separating and coarsening; a Fourier spectral scheme; total kept, energy falling | done |
+| [Shallow waters](doc/shallow-water.md) | dam breaks and bores; HLL finite volumes against the exact Riemann solution; what goes wrong without momentum | done |
 
 ## Development
 

@@ -37,7 +37,14 @@ import { gridStudy } from '../doc/lab/gray-scott/problem.mjs';
 
 import { gridStudy as separation } from '../doc/lab/cahn-hilliard/problem.mjs';
 
+import { study as channel } from '../doc/lab/shallow-water/problem.mjs';
+
 export const TABLES = {
+  'shallow-water.md': () =>
+    markdown(
+      ['Dam, limited', 'Dam, first order', 'Dam, depth and velocity', 'Raised patch'],
+      [['dam', 'monotonized-central'], ['dam', 'first-order'], ['dam', 'primitive'], ['hump', 'monotonized-central']].map(([initial, scheme]) => channel({ initial, scheme })),
+    ),
   'cahn-hilliard.md': () => markdown(['Error'], [separation({})]),
   'gray-scott.md': () => markdown(['Error'], [gridStudy({})]),
   'heat.md': () =>
