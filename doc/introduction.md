@@ -27,16 +27,16 @@ and a page that explains both. Everything runs in the browser.
 | Monge-Ampère | [Monge-Ampère equation](monge-ampere.md) | [Lab](lab/monge-ampere/index.html) |
 | Eikonal | [Eikonal equation](eikonal.md) | [Lab](lab/eikonal/index.html) |
 | Hamilton-Jacobi | [Hamilton-Jacobi equation](hamilton-jacobi.md) | [Lab](lab/hamilton-jacobi/index.html) |
-| Gray-Scotts | [Gray-Scott equations](gray-scott.md) | [Lab](lab/gray-scott/index.html) |
+| Gray-Scott | [Gray-Scott equations](gray-scott.md) | [Lab](lab/gray-scott/index.html) |
 | Cahn-Hilliard | [Cahn-Hilliard equation](cahn-hilliard.md) | [Lab](lab/cahn-hilliard/index.html) |
-| Shallow waters | [Shallow water equations](shallow-water.md) | [Lab](lab/shallow-water/index.html) |
-| Navier-Stokes and Eulers | [Navier-Stokes and Euler equations](navier-stokes.md) | [Lab](lab/navier-stokes/index.html) |
-| Maxwell'ss | [Maxwell's equations](maxwell.md) | [Lab](lab/maxwell/index.html) |
+| Shallow water | [Shallow water equations](shallow-water.md) | [Lab](lab/shallow-water/index.html) |
+| Navier-Stokes and Euler | [Navier-Stokes and Euler equations](navier-stokes.md) | [Lab](lab/navier-stokes/index.html) |
+| Maxwell | [Maxwell's equations](maxwell.md) | [Lab](lab/maxwell/index.html) |
 | Schrödinger | [Schrödinger equation](schrodinger.md) | [Lab](lab/schrodinger/index.html) |
 | Dirac | [Dirac equation](dirac.md) | [Lab](lab/dirac/index.html) |
 | Elasticity | [Elasticity](elasticity.md) | [Lab](lab/elasticity/index.html) |
 | Geodesics | [Geodesics](geodesics.md) | [Lab](lab/geodesics/index.html) |
-| One Gaussian, manys | [One Gaussian, many equations](gaussian.md) | [Lab](lab/gaussian/index.html) |
+| One Gaussian, many equations | [One Gaussian, many equations](gaussian.md) | [Lab](lab/gaussian/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution

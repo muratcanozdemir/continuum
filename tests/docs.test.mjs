@@ -88,3 +88,22 @@ test('every module of the labs is loaded by a page or by another module', () => 
     if (name !== 'index.html') assert.ok(loaded.has(join(lab, name)), name);
   }
 });
+
+/** [title, page] for every page that SUMMARY.md lists. */
+const summary = () => new Map([...read('SUMMARY.md').matchAll(/\[([^\]]+)\]\(([^)]+)\.md\)/g)].map(([, title, page]) => [page, title]));
+
+/** A short name is the start of the page's title, ending where a word does. */
+const names = (short, title) => title === short || [' ', "'"].some((after) => title.startsWith(short + after));
+
+test('the tables of the front pages name each page as the summary does', () => {
+  const titles = summary();
+  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+  for (const [, short, page] of readme.matchAll(/^\| \[([^\]]+)\]\(doc\/([\w-]+)\.md\)/gm)) {
+    // A foundation's row may use a shorter title of its own.
+    if (titles.get(page)?.includes('equation')) assert.ok(names(short, titles.get(page)), `README.md: ${short}`);
+  }
+  for (const [, short, title, page] of read('introduction.md').matchAll(/^\| ([^|]+?) \| \[([^\]]+)\]\(([\w-]+)\.md\)/gm)) {
+    assert.equal(title, titles.get(page), `introduction.md: ${page}`);
+    assert.ok(names(short, title), `introduction.md: ${short}`);
+  }
+});
