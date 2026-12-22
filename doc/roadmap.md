@@ -30,7 +30,7 @@ Diffusion
 Waves
 
 - [x] [Wave](wave.md), on a string
-- [ ] Wave, on a membrane
+- [x] [Wave, on a membrane](membrane.md)
 - [x] [Telegraph](telegraph.md)
 - [x] [Klein-Gordon](klein-gordon.md)
 

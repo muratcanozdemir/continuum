@@ -3,7 +3,8 @@
 
 import { INITIAL, interpolate, sample } from './initial.mjs';
 import { observedOrder } from './measure.mjs';
-import { drawConvergence, drawProfile, drawRod, profileScale } from './plot.mjs';
+import { drawConvergence, drawField, drawProfile, drawRod, profileScale } from './plot.mjs';
+import { DRAWN, brush, samplePlane } from './plane.mjs';
 
 const DRAWN_NODES = 128;
 const MAX_STEPS_PER_FRAME = 2000;
@@ -21,6 +22,7 @@ const MAX_STEPS_PER_FRAME = 2000;
  * readouts     run -> { id of an element: text }
  * measure      (config, profile) -> convergence rows
  * redraw       optional (run), for drawings of the lab's own
+ * plane        true where the state is a field over the unit square
  */
 export function startLab({
   shapes = INITIAL,
@@ -33,6 +35,8 @@ export function startLab({
   readouts = plainReadouts,
   measure,
   redraw = () => {},
+  // A lab over a square draws fields, not lines, and paints with a brush.
+  plane = false,
 }) {
   const $ = (id) => document.getElementById(id);
   const form = $('controls');
@@ -54,8 +58,13 @@ export function startLab({
     const view = run.view ?? ((state) => state);
     const [u, start, reference] = [run.u, run.start, run.reference()].map(view);
     const { low, high } = limits(config, run);
-    drawProfile(profileCanvas, { start, u, reference, length: config.length, origin: run.origin, low, high });
-    drawRod($('rod'), u, low, high);
+    if (plane) {
+      drawField(profileCanvas, u, low, high);
+      drawField($('rod'), reference, low, high);
+    } else {
+      drawProfile(profileCanvas, { start, u, reference, length: config.length, origin: run.origin, low, high });
+      drawRod($('rod'), u, low, high);
+    }
     for (const [id, text] of Object.entries(readouts(run))) $(id).textContent = text;
   }
 
@@ -134,6 +143,13 @@ export function startLab({
 
   function paint(event) {
     const box = profileCanvas.getBoundingClientRect();
+    if (plane) {
+      brush(drawn, (event.clientX - box.left) / box.width, 1 - (event.clientY - box.top) / box.height);
+      stroke = true;
+      forget();
+      reset();
+      return;
+    }
     const { low, high } = limits(run.config, run);
     const scale = profileScale(profileCanvas, low, high);
     const i = Math.round(scale.position(event.clientX - box.left) * DRAWN_NODES);
@@ -153,7 +169,8 @@ export function startLab({
   profileCanvas.addEventListener('pointerdown', (event) => {
     setPlaying(false);
     const { initial } = run.config;
-    drawn = initial === 'drawn' ? drawn : sample(shapes[initial].f, DRAWN_NODES);
+    // On a square a drawing starts from nothing.
+    drawn = initial === 'drawn' ? drawn : plane ? samplePlane(() => 0, DRAWN) : sample(shapes[initial].f, DRAWN_NODES);
     form.elements.initial.value = 'drawn';
     profileCanvas.setPointerCapture(event.pointerId);
     stroke = null;
@@ -175,7 +192,7 @@ export function startLab({
   form.addEventListener('submit', (event) => event.preventDefault());
   form.addEventListener('input', (event) => {
     if (event.target.name === 'speed') return;
-    if (value('initial') === 'drawn' && drawn === null) drawn = new Float64Array(DRAWN_NODES + 1);
+    if (value('initial') === 'drawn' && drawn === null) drawn = new Float64Array(plane ? (DRAWN + 1) ** 2 : DRAWN_NODES + 1);
     forget();
     reset();
   });

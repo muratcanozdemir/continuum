@@ -31,3 +31,4 @@
 - [Black-Scholes equation](black-scholes.md)
 - [Continuity equation](continuity.md)
 - [Korteweg-de Vries equation](kdv.md)
+- [Vibrating membrane](membrane.md)

@@ -19,6 +19,7 @@ and a page that explains both. Everything runs in the browser.
 | Black-Scholes | [Black-Scholes equation](black-scholes.md) | [Lab](lab/black-scholes/index.html) |
 | Continuity | [Continuity equation](continuity.md) | [Lab](lab/continuity/index.html) |
 | Korteweg-de Vries | [Korteweg-de Vries equation](kdv.md) | [Lab](lab/kdv/index.html) |
+| Vibrating membrane | [Vibrating membrane](membrane.md) | [Lab](lab/membrane/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution

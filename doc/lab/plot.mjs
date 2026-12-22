@@ -186,3 +186,21 @@ export function drawCurves(canvas, series, top) {
   }
   g.setLineDash([]);
 }
+
+/** A field of (n+1)^2 values as colours, from cold at low to hot at high, y upwards. */
+export function drawField(canvas, values, low, high) {
+  const { g, width, height } = prepare(canvas);
+  const side = Math.round(Math.sqrt(values.length));
+  const image = new ImageData(side, side);
+  const stops = [[33, 60, 180], [30, 170, 190], [70, 180, 80], [240, 205, 50], [200, 40, 40]];
+  for (let k = 0; k < values.length; k++) {
+    const heat = Math.min(Math.max((values[k] - low) / (high - low), 0), 1) * (stops.length - 1);
+    const s = Math.min(Math.floor(heat), stops.length - 2);
+    const pixel = 4 * ((side - 1 - Math.floor(k / side)) * side + (k % side));
+    for (let c = 0; c < 3; c++) image.data[pixel + c] = stops[s][c] + (stops[s + 1][c] - stops[s][c]) * (heat - s);
+    image.data[pixel + 3] = 255;
+  }
+  const sheet = new OffscreenCanvas(side, side);
+  sheet.getContext('2d').putImageData(image, 0, 0);
+  g.drawImage(sheet, 0, 0, width, height);
+}
