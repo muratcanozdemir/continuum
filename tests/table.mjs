@@ -15,6 +15,7 @@ import { problem as p_sine_gordon } from '../doc/lab/sine-gordon/problem.mjs';
 import { problem as p_fokker_planck } from '../doc/lab/fokker-planck/problem.mjs';
 import { problem as p_black_scholes } from '../doc/lab/black-scholes/problem.mjs';
 import { problem as p_continuity } from '../doc/lab/continuity/problem.mjs';
+import { problem as p_kdv } from '../doc/lab/kdv/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -94,6 +95,11 @@ export const TABLES = {
     markdown(
       ['Upwind', 'Minmod', 'Monotonized central'],
       ['upwind', 'minmod', 'monotonized-central'].map((scheme) => converge(p_continuity, { scheme }, 1, [256, 512, 1024, 2048])),
+    ),
+  'kdv.md': () =>
+    markdown(
+      ['Spectral', 'Zabusky-Kruskal'],
+      ['spectral', 'zabusky-kruskal'].map((scheme) => converge(p_kdv, { scheme,  }, 1, [128, 256, 512])),
     ),
 };
 
