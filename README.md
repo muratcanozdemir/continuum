@@ -46,6 +46,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Eikonal](doc/eikonal.md) | arrival times of fronts; fast marching and fast sweeping; bending rays and diffraction through a gap | done |
 | [Hamilton-Jacobi](doc/hamilton-jacobi.md) | corners from smooth starts; Godunov, Lax-Friedrichs, ENO and central schemes; the Hopf-Lax formula | done |
 | [Gray-Scotts](doc/gray-scott.md) | spots, stripes and mazes; explicit and semi-implicit schemes; uniform states and decay rates as checks | done |
+| [Cahn-Hilliard](doc/cahn-hilliard.md) | two substances separating and coarsening; a Fourier spectral scheme; total kept, energy falling | done |
 
 ## Development
 

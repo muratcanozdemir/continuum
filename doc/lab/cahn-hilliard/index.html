@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cahn-Hilliard equation lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Cahn-Hilliard equation lab</h1>
+  <p>c<sub>t</sub> = ∇²(c³ − c − ε²∇²c): two substances coming apart. <a href="../../cahn-hilliard.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" class="plane" role="img" aria-label="The mixture, seen from above. Drag to paint one substance."></canvas>
+    <p class="legend">Reference</p>
+    <canvas id="rod" class="plane-small" role="img" aria-label="The reference"></canvas>
+    <p class="legend">Above: the mixture, red and blue the two substances. Below: the same with steps a quarter as long.</p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Δt</dt><dd id="dt"></dd></div>
+      <div><dt>Mean</dt><dd id="mass"></dd></div>
+      <div><dt>Energy</dt><dd id="energy"></dd></div>
+      <div><dt>Max difference</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Start <select name="initial"></select></label>
+    <label>Scheme <select name="scheme"></select></label>
+    <label><span>Mean = <output id="mean-value"></output></span>
+      <input name="mean" type="range" min="-0.6" max="0.6" step="0.1"></label>
+    <label><span>Boundary width ε = <output id="eps-value"></output></span>
+      <input name="eps" type="range" min="0.01" max="0.05" step="0.005"></label>
+    <label>Time step <select name="step"><option>0.000001</option><option selected>0.0001</option><option>0.001</option></select></label>
+    <label>Nodes a side <select name="cells"><option>32</option><option selected>64</option><option>128</option></select></label>
+    <label>Speed (time units per second) <select name="speed"><option>0.002</option><option selected>0.01</option><option>0.05</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Run the same start on finer grids and compare each with a grid of 128.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Max error</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

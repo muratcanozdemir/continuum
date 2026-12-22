@@ -40,3 +40,4 @@
 - [Eikonal equation](eikonal.md)
 - [Hamilton-Jacobi equation](hamilton-jacobi.md)
 - [Gray-Scott equations](gray-scott.md)
+- [Cahn-Hilliard equation](cahn-hilliard.md)

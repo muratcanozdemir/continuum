@@ -52,7 +52,7 @@ Reaction and diffusion
 - [x] [Fisher-KPP](fisher.md)
 - [x] [Allen-Cahn](allen-cahn.md)
 - [x] [Gray-Scott](gray-scott.md)
-- [ ] Cahn-Hilliard
+- [x] [Cahn-Hilliard](cahn-hilliard.md)
 
 Equilibrium
 

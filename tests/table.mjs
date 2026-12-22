@@ -35,7 +35,10 @@ function markdown(headings, columns) {
 
 import { gridStudy } from '../doc/lab/gray-scott/problem.mjs';
 
+import { gridStudy as separation } from '../doc/lab/cahn-hilliard/problem.mjs';
+
 export const TABLES = {
+  'cahn-hilliard.md': () => markdown(['Error'], [separation({})]),
   'gray-scott.md': () => markdown(['Error'], [gridStudy({})]),
   'heat.md': () =>
     markdown(
