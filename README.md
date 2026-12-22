@@ -53,6 +53,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Schrödinger](doc/schrodinger.md) | packets, tunnelling and a well; split-step, Crank-Nicolson and an unstable explicit scheme; exact packets and transmission | done |
 | [Dirac](doc/dirac.md) | Klein’s paradox, trembling motion and fermion doubling; exact Fourier stepping and two difference schemes | done |
 | [Elasticity](doc/elasticity.md) | a loaded beam and two kinds of wave with finite elements; locking; beam theory and exact modes | done |
+| [Geodesics](doc/geodesics.md) | orbits that precess, light that bends and a horizon; exact angles; Euler, leapfrog and Runge-Kutta | done |
 
 ## Development
 

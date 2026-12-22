@@ -47,3 +47,4 @@
 - [Schrödinger equation](schrodinger.md)
 - [Dirac equation](dirac.md)
 - [Elasticity](elasticity.md)
+- [Geodesics](geodesics.md)

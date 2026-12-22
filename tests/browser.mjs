@@ -854,3 +854,29 @@ lab('elasticity', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('geodesics', async ({ run, text, click, set, until, shot }) => {
+  await set('speed', '400');
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 1000`);
+  await click('play');
+  assert.match(await text('turned'), /^2\.6.*exact 2\.6496/);
+  await shot('running');
+  await set('initial', 'light');
+  await set('speed', '100');
+  await click('play');
+  await until(`/^1\\.7/.test(document.getElementById('turned').textContent)`);
+  await click('play');
+  await shot('light');
+  await set('impact', 4);
+  assert.match(await text('status'), /caught/);
+  await set('initial', 'circle');
+  await set('radius', 5);
+  assert.match(await text('status'), /no circle/);
+  await set('scheme', 'euler');
+  assert.match(await text('status'), /Euler/);
+  await set('scheme', 'leapfrog');
+  await click('step');
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});

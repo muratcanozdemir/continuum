@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geodesics lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Geodesics lab</h1>
+  <p>Free fall around a black hole: orbits, light and the horizon. <a href="../../geodesics.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" class="plane" role="img" aria-label="The paths around the mass"></canvas>
+    <canvas id="rod" hidden></canvas>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Own time</dt><dd id="time"></dd></div>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Distance r</dt><dd id="radius"></dd></div>
+      <div><dt>Time far away</dt><dd id="far"></dd></div>
+      <div><dt>Extra angle</dt><dd id="turned"></dd></div>
+      <div><dt>Energy drift</dt><dd id="drift"></dd></div>
+      <div><dt>Distance from the fine path</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Case <select name="initial"></select></label>
+    <label>Scheme <select name="scheme"></select></label>
+    <label data-case="precess"><span>Closest approach = <output id="periapsis-value"></output></span>
+      <input name="periapsis" type="range" min="5" max="20" step="0.5"></label>
+    <label data-case="precess"><span>Farthest point = <output id="apoapsis-value"></output></span>
+      <input name="apoapsis" type="range" min="20" max="40" step="1"></label>
+    <label data-case="light"><span>Impact parameter b = <output id="impact-value"></output></span>
+      <input name="impact" type="range" min="3" max="12" step="0.1"></label>
+    <label data-case="circle"><span>Radius of the circle = <output id="radius-value"></output></span>
+      <input name="radius" type="range" min="4" max="12" step="0.25"></label>
+    <label>Time step <select name="step"><option>0.05</option><option selected>0.25</option><option>1</option><option>4</option></select></label>
+    <label>Speed (time units per second) <select name="speed"><option>10</option><option selected>100</option><option>400</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Follow one whole orbit with more and more steps and compare where it ends with the exact place.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Steps per orbit</th><th>Time step</th><th>Distance</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>
