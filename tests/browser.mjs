@@ -485,3 +485,25 @@ lab('black-scholes', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('continuity', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /^Stable/);
+  const mass = await text('mass');
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.4`);
+  await click('play');
+  assert.equal(await text('mass'), mass);
+  assert.ok(Number(await text('error')) < 0.1);
+  await shot('running');
+  await set('courant', 2.5);
+  await set('initial', 'box');
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('courant', 0.5);
+  await set('scheme', 'upwind');
+  await set('initial', 'gaussian');
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
+  assert.ok(Math.abs(Number(await text('order')) - 1) < 0.25);
+});
