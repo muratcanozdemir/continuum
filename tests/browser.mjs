@@ -600,3 +600,20 @@ lab('poisson', async ({ send, run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('helmholtz', async ({ text, click, set, until, shot }) => {
+  await click('step');
+  assert.match(await text('status'), /Press Play|Solved/);
+  assert.ok(Number(await text('residual')) < 1e-6);
+  await shot('running');
+  await set('k', 9);
+  assert.match(await text('status'), /resonance at 8\.89/);
+  await set('scheme', 'gauss-seidel');
+  await set('speed', '200');
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'direct');
+  await set('k', 12);
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});
