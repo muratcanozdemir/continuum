@@ -15,9 +15,9 @@ browser: ## build the book and drive the lab in headless Chrome
 	SITE=book node --test tests/browser.mjs
 
 check: ## every module parses
-	@for f in doc/lab/*.mjs tests/*.mjs; do node --check $$f || exit 1; done
+	@for f in $$(find doc/lab tests -name '*.mjs'); do node --check $$f || exit 1; done
 
-table: ## rewrite the convergence table in doc/heat.md from the code
+table: ## rewrite the convergence tables in the pages from the code
 	node tests/table.mjs
 
 book: ## build the site into book/

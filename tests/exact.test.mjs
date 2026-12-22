@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exactSolution } from '../doc/lab/exact.mjs';
-import { convergence, observedOrder } from '../doc/lab/convergence.mjs';
+import { exactSolution } from '../doc/lab/heat/exact.mjs';
+import { convergence } from '../doc/lab/heat/convergence.mjs';
+import { observedOrder } from '../doc/lab/measure.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 const near = (a, b, tolerance, what) => assert.ok(Math.abs(a - b) < tolerance, `${what}: ${a} against ${b}`);

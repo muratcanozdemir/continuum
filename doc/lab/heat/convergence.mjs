@@ -1,10 +1,9 @@
 // How fast the error falls as the grid is refined.
 
-import { SCHEMES, applyBoundary, maxError, step } from './heat.mjs';
+import { SCHEMES, applyBoundary, step } from './solver.mjs';
 import { exactSolution } from './exact.mjs';
-import { sample } from './initial.mjs';
-
-export const GRIDS = [16, 32, 64, 128, 256];
+import { sample } from '../initial.mjs';
+import { GRIDS, maxError } from '../measure.mjs';
 
 // ANCHOR: refine
 /**
@@ -26,12 +25,3 @@ export function convergence({ scheme, initial, boundary, length, alpha, time, le
   });
 }
 // ANCHOR_END: refine
-
-/**
- * The observed order, from the two finest grids. Coarse grids are left out
- * because there the space and time errors have not yet separated.
- */
-export function observedOrder(rows) {
-  const [coarse, fine] = rows.slice(-2);
-  return Math.log(coarse.error / fine.error) / Math.log(coarse.dx / fine.dx);
-}

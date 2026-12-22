@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createSimulation } from '../doc/lab/simulation.mjs';
-import { BOUNDARIES, SCHEMES } from '../doc/lab/heat.mjs';
+import { createSimulation } from '../doc/lab/heat/simulation.mjs';
+import { BOUNDARIES, SCHEMES } from '../doc/lab/heat/solver.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 test('every choice on the page runs and stays close to the exact solution', () => {

@@ -3,6 +3,8 @@
 // The grid has n intervals and n+1 nodes. A state is a Float64Array of n+1
 // values. With periodic boundaries the last node is a copy of the first.
 
+import { solveCyclic, solveTridiagonal } from '../tridiagonal.mjs';
+
 export const SCHEMES = { ftcs: 0, 'crank-nicolson': 0.5, 'backward-euler': 1 };
 export const BOUNDARIES = ['dirichlet', 'neumann', 'periodic'];
 
@@ -12,42 +14,6 @@ export function stabilityLimit(theta) {
   return theta < 0.5 ? 1 / (2 * (1 - 2 * theta)) : Infinity;
 }
 // ANCHOR_END: stability
-
-/** Solves a tridiagonal system (Thomas algorithm). lower[0] and upper[n-1] are ignored. */
-export function solveTridiagonal(lower, diag, upper, rhs) {
-  const n = rhs.length;
-  const c = new Float64Array(n);
-  const x = new Float64Array(n);
-  let pivot = diag[0];
-  x[0] = rhs[0] / pivot;
-  for (let i = 1; i < n; i++) {
-    c[i - 1] = upper[i - 1] / pivot;
-    pivot = diag[i] - lower[i] * c[i - 1];
-    x[i] = (rhs[i] - lower[i] * x[i - 1]) / pivot;
-  }
-  for (let i = n - 2; i >= 0; i--) x[i] -= c[i] * x[i + 1];
-  return x;
-}
-
-/**
- * Solves a tridiagonal system whose two corners are both `corner`, as periodic
- * boundaries give, with the Sherman-Morrison formula.
- */
-export function solveCyclic(lower, diag, upper, corner, rhs) {
-  const n = rhs.length;
-  const gamma = -diag[0];
-  const d = Float64Array.from(diag);
-  d[0] -= gamma;
-  d[n - 1] -= (corner * corner) / gamma;
-  const u = new Float64Array(n);
-  u[0] = gamma;
-  u[n - 1] = corner;
-  const y = solveTridiagonal(lower, d, upper, rhs);
-  const z = solveTridiagonal(lower, d, upper, u);
-  const v = corner / gamma;
-  const factor = (y[0] + v * y[n - 1]) / (1 + z[0] + v * z[n - 1]);
-  return y.map((value, i) => value - factor * z[i]);
-}
 
 /** Returns a copy of the state with the boundary condition applied. */
 export function applyBoundary(state, boundary, left = 0, right = 0) {
@@ -120,11 +86,4 @@ export function totalHeat(u, length) {
   let sum = (u[0] + u[n]) / 2;
   for (let i = 1; i < n; i++) sum += u[i];
   return (sum * length) / n;
-}
-
-/** The largest absolute difference between two states. */
-export function maxError(a, b) {
-  let worst = 0;
-  for (let i = 0; i < a.length; i++) worst = Math.max(worst, Math.abs(a[i] - b[i]));
-  return worst;
 }

@@ -6,7 +6,8 @@ and a page that explains both. Everything runs in the browser.
 
 | Equation | Read | Play |
 |---|---|---|
-| Heat | [Heat equation](heat.md) | [Lab](lab/index.html) |
+| Heat | [Heat equation](heat.md) | [Lab](lab/heat/index.html) |
+| Wave | [Wave equation](wave.md) | [Lab](lab/wave/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution

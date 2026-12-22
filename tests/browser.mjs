@@ -75,50 +75,61 @@ async function launch() {
   return { send, errors, close };
 }
 
-test('the lab works in a browser', { timeout: 60_000 }, async (t) => {
-  const server = await serve();
-  const browser = await launch();
-  t.after(async () => {
-    await browser.close();
-    server.close();
-  });
-  const { send } = browser;
-  const run = async (expression) => {
-    const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-    assert.equal(exceptionDetails, undefined, exceptionDetails?.exception?.description);
-    return result.value;
-  };
-  const text = (id) => run(`document.getElementById('${id}').textContent`);
-  const click = (id) => run(`document.getElementById('${id}').click()`);
-  const set = (name, value) =>
-    run(`(() => { const e = document.getElementById('controls').elements['${name}']; e.value = '${value}';
-      e.dispatchEvent(new Event('input', { bubbles: true })); })()`);
-  const until = async (expression) => {
-    for (let i = 0; i < 200; i++) {
-      if (await run(expression)) return;
-      await new Promise((done) => setTimeout(done, 50));
-    }
-    assert.fail(`never true: ${expression}`);
-  };
-  const shot = async (name) => {
-    if (!process.env.SHOTS) return;
-    const { data } = await send('Page.captureScreenshot', { captureBeyondViewport: true });
-    await writeFile(join(process.env.SHOTS, `${name}.png`), Buffer.from(data, 'base64'));
-  };
-  const size = (width, height) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
+/** Opens one lab, hands `drive` the means to work it, then checks the phone width and the console. */
+function lab(name, drive) {
+  test(`the ${name} lab works in a browser`, { timeout: 60_000 }, async (t) => {
+    const server = await serve();
+    const browser = await launch();
+    t.after(async () => {
+      await browser.close();
+      server.close();
+    });
+    const { send } = browser;
+    const run = async (expression) => {
+      const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+      assert.equal(exceptionDetails, undefined, exceptionDetails?.exception?.description);
+      return result.value;
+    };
+    const text = (id) => run(`document.getElementById('${id}').textContent`);
+    const click = (id) => run(`document.getElementById('${id}').click()`);
+    const set = (name, value) =>
+      run(`(() => { const e = document.getElementById('controls').elements['${name}']; e.value = '${value}';
+        e.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    const until = async (expression) => {
+      for (let i = 0; i < 200; i++) {
+        if (await run(expression)) return;
+        await new Promise((done) => setTimeout(done, 50));
+      }
+      assert.fail(`never true: ${expression} ${JSON.stringify(browser.errors)}`);
+    };
+    const shot = async (name) => {
+      if (!process.env.SHOTS) return;
+      const { data } = await send('Page.captureScreenshot', { captureBeyondViewport: true });
+      await writeFile(join(process.env.SHOTS, `${name}.png`), Buffer.from(data, 'base64'));
+    };
+    const size = (width, height) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
 
-  await send('Runtime.enable');
-  await send('Log.enable');
-  await send('Page.enable');
-  await size(1100, 900);
-  await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/lab/index.html` });
-  await until(`document.body?.dataset.ready === 'true'`);
+    await send('Runtime.enable');
+    await send('Log.enable');
+    await send('Page.enable');
+    await size(1100, 900);
+    await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/lab/${name}/index.html` });
+    await until(`document.body?.dataset.ready === 'true'`);
+    if (process.env.SITE) {
+      assert.equal(await run(`fetch('../../${name}.html').then((r) => r.status)`), 200, 'the link to the book page');
+    }
+    await drive({ send, run, text, click, set, until, shot: (what) => shot(`${name}-${what}`) });
+    await size(360, 800);
+    await run(`window.dispatchEvent(new Event('resize'))`);
+    assert.ok(await run(`document.documentElement.scrollWidth <= 360`), 'no sideways scroll on a phone');
+    await shot(`${name}-phone`);
+    assert.deepEqual(browser.errors, []);
+  });
+}
+
+lab('heat', async ({ send, run, text, click, set, until, shot }) => {
   assert.equal(await text('time'), '0.000');
   assert.equal(await text('status'), 'Stable.');
-
-  if (process.env.SITE) {
-    assert.equal(await run(`fetch('../heat.html').then((r) => r.status)`), 200, 'the link to the book page');
-  }
 
   await click('step');
   assert.equal(await text('steps'), '1');
@@ -174,11 +185,43 @@ test('the lab works in a browser', { timeout: 60_000 }, async (t) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.1);
   await shot('convergence');
+});
 
-  await size(360, 800);
-  await run(`window.dispatchEvent(new Event('resize'))`);
-  assert.ok(await run(`document.documentElement.scrollWidth <= 360`), 'no sideways scroll on a phone');
-  await shot('phone');
+lab('wave', async ({ run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  const energy = await text('energy');
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.6`);
+  await click('play');
+  assert.equal(await text('energy'), energy, 'energy is kept');
+  assert.ok(Number(await text('error')) < 1e-2);
+  await shot('running');
 
-  assert.deepEqual(browser.errors, []);
+  await set('courant', 0);
+  assert.match(await text('status'), /exactly/);
+  await click('step');
+  assert.ok(Number(await text('error')) < 1e-8);
+
+  await set('courant', Math.log10(1.05));
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'average-acceleration');
+  await set('courant', Math.log10(5));
+  assert.match(await text('status'), /lag/);
+
+  for (const motion of ['right', 'left', 'struck']) {
+    await set('motion', motion);
+    await set('boundary', 'free');
+    await click('step');
+    assert.equal(await text('steps'), '1', motion);
+  }
+  await set('motion', 'released');
+  await set('boundary', 'fixed');
+  await set('scheme', 'leapfrog');
+  await set('courant', Math.log10(0.8));
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 5);
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.1);
+  await shot('convergence');
 });

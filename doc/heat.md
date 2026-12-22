@@ -1,6 +1,6 @@
 # Heat equation
 
-**[Open the lab](lab/index.html)**
+**[Open the lab](lab/heat/index.html)**
 
 ```text
 u_t = α u_xx          0 ≤ x ≤ L,  t > 0
@@ -47,7 +47,7 @@ including one you draw, and sums up to 400 modes. It shares no code with the
 finite differences, so agreement between the two means something.
 
 ```js
-{{#include lab/exact.mjs:series}}
+{{#include lab/heat/exact.mjs:series}}
 ```
 
 ## The numerical methods
@@ -56,7 +56,7 @@ Cut the rod into `N` cells of width `Δx = L/N` and step time by `Δt`. The
 curvature becomes a second difference:
 
 ```js
-{{#include lab/heat.mjs:laplacian}}
+{{#include lab/heat/solver.mjs:laplacian}}
 ```
 
 With `r = α Δt / Δx²`, one family of schemes covers the three the lab offers. It
@@ -69,7 +69,7 @@ differs only in how much of the second difference is taken at the new time:
 | Backward Euler | 1 | a tridiagonal solve | `O(Δt + Δx²)` | always |
 
 ```js
-{{#include lab/heat.mjs:step}}
+{{#include lab/heat/solver.mjs:step}}
 ```
 
 A tridiagonal system is solved in `O(N)` by elimination. On a ring the two
@@ -89,7 +89,7 @@ alternates from node to node, `s = 1`. For FTCS, `g = 1 - 4r` there, which is
 below -1 once `r > 1/2`.
 
 ```js
-{{#include lab/heat.mjs:stability}}
+{{#include lab/heat/solver.mjs:stability}}
 ```
 
 So halving `Δx` in the explicit scheme forces `Δt` down fourfold. The implicit
@@ -99,7 +99,7 @@ step and ring.
 
 ```js
 import assert from 'node:assert/strict';
-import { step } from './lab/heat.mjs';
+import { step } from './lab/heat/solver.mjs';
 
 const zigzag = Float64Array.of(0, 1, -1, 1, -1, 1, 0);
 const largest = (u) => Math.max(...u.map(Math.abs));
@@ -130,10 +130,10 @@ and `L = 1`. FTCS keeps `r = 0.4`; the implicit schemes keep `Δt = 0.8 Δx`.
 Halving `Δx` quarters the error of the first two: second order. Backward Euler
 tends to first order, because its error in time comes to dominate. The lab's
 **Measure** button draws this for whatever is set, using
-[this code](lab/convergence.mjs):
+[this code](lab/heat/convergence.mjs):
 
 ```js
-{{#include lab/convergence.mjs:refine}}
+{{#include lab/heat/convergence.mjs:refine}}
 ```
 
 A start with jumps, such as the hot block, converges more slowly and less

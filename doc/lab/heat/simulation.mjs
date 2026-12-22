@@ -1,9 +1,11 @@
 // The state of one run of the lab, with no page attached, so that it can be
 // tested on its own.
 
-import { SCHEMES, applyBoundary, maxError, stabilityLimit, step, totalHeat } from './heat.mjs';
+import { SCHEMES, applyBoundary, stabilityLimit, step, totalHeat } from './solver.mjs';
 import { exactSolution } from './exact.mjs';
-import { INITIAL, interpolate, sample } from './initial.mjs';
+import { INITIAL, interpolate, sample } from '../initial.mjs';
+import { maxError } from '../measure.mjs';
+import { createRun } from '../run.mjs';
 
 export const DEFAULTS = {
   initial: 'gaussian',
@@ -17,9 +19,6 @@ export const DEFAULTS = {
   right: 0,
 };
 
-// Past this size the run has blown up and more steps say nothing.
-export const BLOW_UP = 1e6;
-
 /** Creates a run. `drawn` holds the node values when initial is "drawn". */
 export function createSimulation(options = {}) {
   const config = { ...DEFAULTS, ...options };
@@ -30,42 +29,20 @@ export function createSimulation(options = {}) {
   const dx = length / cells;
   const dt = (r * dx * dx) / alpha;
   const start = applyBoundary(sample(profile, cells), boundary, left, right);
-  let u = start;
-  let steps = 0;
-  let blownUp = false;
+  const run = createRun(start, (u) => step(u, r, theta, boundary), dt);
 
-  return {
+  return Object.assign(run, {
     config,
     dx,
-    dt,
     start,
     stable: r <= stabilityLimit(theta),
-    get u() {
-      return u;
-    },
-    get steps() {
-      return steps;
-    },
-    get time() {
-      return steps * dt;
-    },
-    get blownUp() {
-      return blownUp;
-    },
-    advance(count = 1) {
-      for (let i = 0; i < count && !blownUp; i++) {
-        u = step(u, r, theta, boundary);
-        steps++;
-        blownUp = !u.every((v) => Math.abs(v) < BLOW_UP);
-      }
-    },
     /** The exact solution at the current time on the grid's nodes. */
     reference() {
-      if (steps === 0) return start;
-      return Float64Array.from(u, (_, i) => exact(i * dx, steps * dt));
+      if (run.steps === 0) return start;
+      return Float64Array.from(start, (_, i) => exact(i * dx, run.time));
     },
     measure() {
-      return { heat: totalHeat(u, length), error: maxError(u, this.reference()) };
+      return { heat: totalHeat(run.u, length), error: maxError(run.u, this.reference()) };
     },
-  };
+  });
 }
