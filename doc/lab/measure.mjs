@@ -18,3 +18,11 @@ export function observedOrder(rows) {
   const [coarse, fine] = rows.slice(-2);
   return Math.log(coarse.error / fine.error) / Math.log(coarse.dx / fine.dx);
 }
+
+/** The integral of the absolute difference between two states (trapezoidal rule). */
+export function l1Error(a, b, length) {
+  const n = a.length - 1;
+  let sum = (Math.abs(a[0] - b[0]) + Math.abs(a[n] - b[n])) / 2;
+  for (let i = 1; i < n; i++) sum += Math.abs(a[i] - b[i]);
+  return (sum * length) / n;
+}
