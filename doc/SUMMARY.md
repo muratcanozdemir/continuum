@@ -43,3 +43,4 @@
 - [Cahn-Hilliard equation](cahn-hilliard.md)
 - [Shallow water equations](shallow-water.md)
 - [Navier-Stokes and Euler equations](navier-stokes.md)
+- [Maxwell's equations](maxwell.md)

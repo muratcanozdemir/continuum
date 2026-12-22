@@ -771,3 +771,25 @@ lab('navier-stokes', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Number(await text('order')) > 1.8);
 });
+
+lab('maxwell', async ({ text, click, set, until, shot }) => {
+  assert.match(await text('status'), /^Stable/);
+  const energy = await text('energy');
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.45`);
+  await click('play');
+  assert.equal(await text('energy'), energy);
+  assert.ok(Number(await text('error')) < 0.1);
+  await shot('running');
+  await set('courant', 0.8);
+  assert.match(await text('status'), /^Unstable/);
+  await set('courant', 0.6);
+  for (const initial of ['slits', 'lens', 'pulse']) {
+    await set('initial', initial);
+    await click('step');
+    assert.equal(await text('steps'), '1', initial);
+  }
+  await set('initial', 'mode');
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});
