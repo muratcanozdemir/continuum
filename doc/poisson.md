@@ -3,7 +3,7 @@
 **[Open the lab](lab/poisson/index.html)**
 
 ```text
--(u_xx + u_yy) = f          on the unit square, u = 0 on its edges
+-(u_xx + u_yy) = f          on the unit square, u given on its edges
 ```
 
 ## Where it comes from
@@ -24,6 +24,13 @@ own number, and add up:
 
 ```js
 {{#include lab/poisson/problem.mjs:modes}}
+```
+
+With the edges cold that is all. Edges held at other values add the solution of
+[Laplace's equation](laplace.md) that takes those values, with no source:
+
+```js
+{{#include lab/poisson/problem.mjs:edges}}
 ```
 
 ## The numerical methods
@@ -72,3 +79,4 @@ The maximum error for a bump of source:
 2. Drag on the upper picture to paint your own source.
 3. Two sources of opposite sign: where is `u` zero?
 4. Race the methods.
+5. Heat one side of the plate, and see the sources ride on top of what it does.

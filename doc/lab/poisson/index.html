@@ -10,7 +10,7 @@
 <body>
 <header>
   <h1>Poisson's equation lab</h1>
-  <p>−(u<sub>xx</sub> + u<sub>yy</sub>) = f: a plate with sources and cold edges. <a href="../../poisson.html">How it works</a></p>
+  <p>−(u<sub>xx</sub> + u<sub>yy</sub>) = f: a plate with sources inside and temperatures held on its edges. <a href="../../poisson.html">How it works</a></p>
 </header>
 <noscript>The lab needs JavaScript.</noscript>
 <main>
@@ -33,6 +33,7 @@
   </section>
   <form id="controls">
     <label>Source <select name="initial"></select></label>
+    <label>Edges <select name="boundary"></select></label>
     <label>Method <select name="scheme"></select></label>
     <label>Cells a side <select name="cells"><option>16</option><option selected>32</option><option>64</option><option>128</option></select></label>
     <label>Sweeps per second <select name="speed"><option>5</option><option selected>25</option><option>200</option><option>2000</option></select></label>

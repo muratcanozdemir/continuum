@@ -31,6 +31,15 @@ test('the error is second order', () => {
   near(observedOrder(converge(problem, { initial: 'gaussian', scheme: 'multigrid' }, 30, [16, 32, 64])), 2, 0.2, 'bump');
 });
 
+test('held edges add the Laplace solution, and the grid reaches it', () => {
+  for (const boundary of ['sine', 'top', 'waves', 'saddle']) {
+    const run = simulate(problem, { boundary, scheme: 'multigrid' });
+    run.advance(30);
+    assert.ok(run.measure().residual < 1e-6 && run.measure().error < 0.05, `${boundary} ${run.measure().error}`);
+  }
+  near(observedOrder(converge(problem, { initial: 'gaussian', boundary: 'sine', scheme: 'multigrid' }, 30, [16, 32, 64])), 2, 0.2, 'hot side');
+});
+
 test('a painted source is solved', () => {
   const drawn = brush(samplePlane(() => 0, 64), 0.5, 0.5);
   const run = simulate(problem, { initial: 'drawn', drawn, scheme: 'multigrid' });
