@@ -39,7 +39,10 @@ import { gridStudy as separation } from '../doc/lab/cahn-hilliard/problem.mjs';
 
 import { study as channel } from '../doc/lab/shallow-water/problem.mjs';
 
+import { study as vortices } from '../doc/lab/navier-stokes/problem.mjs';
+
 export const TABLES = {
+  'navier-stokes.md': () => markdown(['Error'], [vortices({})]),
   'shallow-water.md': () =>
     markdown(
       ['Dam, limited', 'Dam, first order', 'Dam, depth and velocity', 'Raised patch'],

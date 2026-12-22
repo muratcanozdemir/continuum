@@ -187,22 +187,22 @@ export function drawCurves(canvas, series, top) {
   g.setLineDash([]);
 }
 
-/** A field of (n+1)^2 values as colours, from cold at low to hot at high, y upwards. */
-export function drawField(canvas, values, low, high) {
+/** A field of values, `columns` to a row (a square if not said), as colours, from cold at low to hot at high, y upwards. */
+export function drawField(canvas, values, low, high, columns = Math.round(Math.sqrt(values.length))) {
   const { g, width, height } = prepare(canvas);
-  const side = Math.round(Math.sqrt(values.length));
-  const image = new ImageData(side, side);
+  const rows = values.length / columns;
+  const image = new ImageData(columns, rows);
   const stops = [[33, 60, 180], [30, 170, 190], [70, 180, 80], [240, 205, 50], [200, 40, 40]];
   for (let k = 0; k < values.length; k++) {
     const heat = Math.min(Math.max((values[k] - low) / (high - low), 0), 1) * (stops.length - 1);
     const s = Math.min(Math.floor(heat) || 0, stops.length - 2);
-    const pixel = 4 * ((side - 1 - Math.floor(k / side)) * side + (k % side));
+    const pixel = 4 * ((rows - 1 - Math.floor(k / columns)) * columns + (k % columns));
     // Not a number is something solid.
     const solid = Number.isNaN(values[k]);
     for (let c = 0; c < 3; c++) image.data[pixel + c] = solid ? 40 : stops[s][c] + (stops[s + 1][c] - stops[s][c]) * (heat - s);
     image.data[pixel + 3] = 255;
   }
-  const sheet = new OffscreenCanvas(side, side);
+  const sheet = new OffscreenCanvas(columns, rows);
   sheet.getContext('2d').putImageData(image, 0, 0);
   g.drawImage(sheet, 0, 0, width, height);
 }
