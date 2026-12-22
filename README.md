@@ -43,6 +43,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Helmholtz](doc/helmholtz.md) | driven vibration and resonance; sweeps that diverge, conjugate gradients and a direct solve; exact sine modes | done |
 | [Biharmonic](doc/biharmonic.md) | a clamped or simply supported plate; sweeps and conjugate gradients, preconditioned or not; textbook deflections | done |
 | [Monge-Ampère](doc/monge-ampere.md) | a fully nonlinear equation; convex and concave solutions; a stencil sweep and repeated Poisson solves | done |
+| [Eikonal](doc/eikonal.md) | arrival times of fronts; fast marching and fast sweeping; bending rays and diffraction through a gap | done |
 
 ## Development
 

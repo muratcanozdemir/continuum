@@ -25,6 +25,7 @@ and a page that explains both. Everything runs in the browser.
 | Helmholtz | [Helmholtz equation](helmholtz.md) | [Lab](lab/helmholtz/index.html) |
 | Biharmonic | [Biharmonic equation](biharmonic.md) | [Lab](lab/biharmonic/index.html) |
 | Monge-Ampère | [Monge-Ampère equation](monge-ampere.md) | [Lab](lab/monge-ampere/index.html) |
+| Eikonal | [Eikonal equation](eikonal.md) | [Lab](lab/eikonal/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution

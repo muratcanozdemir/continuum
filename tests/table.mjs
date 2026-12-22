@@ -22,6 +22,7 @@ import { problem as p_poisson } from '../doc/lab/poisson/problem.mjs';
 import { problem as p_helmholtz } from '../doc/lab/helmholtz/problem.mjs';
 import { problem as p_biharmonic } from '../doc/lab/biharmonic/problem.mjs';
 import { problem as p_monge_ampere } from '../doc/lab/monge-ampere/problem.mjs';
+import { problem as p_eikonal } from '../doc/lab/eikonal/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -136,6 +137,11 @@ export const TABLES = {
     markdown(
       ['Smooth', 'Sphere'],
       ['exponential', 'sphere'].map((scheme) => converge(p_monge_ampere, { initial: scheme }, 800, [8, 16, 32])),
+    ),
+  'eikonal.md': () =>
+    markdown(
+      ['One source', 'Two sources', 'Gradient', 'Wall'],
+      ['point', 'two', 'gradient', 'wall'].map((scheme) => converge(p_eikonal, { initial: scheme }, 129, [16, 32, 64, 128])),
     ),
 };
 
