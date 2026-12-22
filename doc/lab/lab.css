@@ -55,3 +55,10 @@ td, th { padding: 0.15rem 1rem 0.15rem 0; text-align: right; font-variant-numeri
 #rod.plane-small { height: auto; aspect-ratio: 1; max-width: 16rem; }
 /* A reference drawn the same size as what it is compared with. */
 #rod.body { height: auto; aspect-ratio: 1; max-width: 32rem; }
+/* Many small plots on one clock. */
+#controls.row { display: flex; flex-flow: row wrap; align-items: end; gap: 1.5rem; }
+#panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+#panels figure { margin: 0; }
+#panels h2 { font-size: 1rem; margin: 0.5rem 0 0; }
+#panels canvas { height: 11rem; }
+#panels figcaption { color: var(--muted); font-size: 0.85rem; }

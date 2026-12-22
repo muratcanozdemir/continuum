@@ -71,4 +71,4 @@ Equilibrium
 - [x] [Dirac](dirac.md)
 - [x] [Elasticity, moving and static: a loaded plate, from finite elements](elasticity.md)
 - [x] [Einstein: geodesics in a curved spacetime, which is where a browser can start](geodesics.md)
-- [ ] One Gaussian, many equations: the same start under each, side by side
+- [x] [One Gaussian, many equations: the same start under each, side by side](gaussian.md)

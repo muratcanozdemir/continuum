@@ -49,7 +49,16 @@ import { study as solids } from '../doc/lab/elasticity/problem.mjs';
 
 import { study as paths } from '../doc/lab/geodesics/problem.mjs';
 
+import { study as together } from '../doc/lab/gaussian/panels.mjs';
+
 export const TABLES = {
+  'gaussian.md': () =>
+    [
+      '| Equation | 128 cells | 256 cells |',
+      '|---|---|---|',
+      ...together().map(({ title, errors }) => `| ${title} | ${errors.map((e) => (e < 1e-9 ? 'rounding' : e.toExponential(2))).join(' | ')} |`),
+      '',
+    ].join('\n'),
   'geodesics.md': () =>
     markdown(['Runge-Kutta', 'Leapfrog', 'Euler'], ['rk4', 'leapfrog', 'euler'].map((scheme) => paths({ scheme })), 'Steps per orbit'),
   'elasticity.md': () => markdown(['Full', 'Selective'], ['full', 'selective'].map((scheme) => solids({ scheme }))),

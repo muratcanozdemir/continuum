@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Gaussian lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>One Gaussian, many equations</h1>
+  <p>The same bump, started under nine laws at once. <a href="../../gaussian.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<form id="controls" class="row">
+  <div class="buttons">
+    <button type="button" id="play">Play</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <label><span>Shared clock = <output id="clock-value"></output></span>
+    <input name="clock" type="range" min="0" max="1" step="0.01" value="0"></label>
+  <label><span>Width of the Gaussian = <output id="width-value"></output></span>
+    <input name="width" type="range" min="0.03" max="0.12" step="0.01"></label>
+</form>
+<p class="legend">Thin: the start. Thick: computed. Dashed: the reference. Each law runs at its own pace.</p>
+<div id="panels"></div>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

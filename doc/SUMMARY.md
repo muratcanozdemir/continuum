@@ -48,3 +48,4 @@
 - [Dirac equation](dirac.md)
 - [Elasticity](elasticity.md)
 - [Geodesics](geodesics.md)
+- [One Gaussian, many equations](gaussian.md)
