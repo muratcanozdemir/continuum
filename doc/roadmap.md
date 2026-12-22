@@ -37,7 +37,7 @@ Waves
 Transport
 
 - [x] [Advection](advection.md)
-- [ ] Continuity
+- [x] [Continuity](continuity.md)
 
 Nonlinear waves and fronts
 
