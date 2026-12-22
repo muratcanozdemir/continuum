@@ -637,3 +637,17 @@ lab('biharmonic', async ({ text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('monge-ampere', async ({ text, click, set, until, shot }) => {
+  await set('speed', '200');
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Solved')`);
+  await click('play');
+  assert.ok(Number(await text('error')) < 1e-3);
+  await shot('running');
+  await set('branch', 'concave');
+  assert.match(await text('status'), /concave/);
+  await set('branch', 'convex');
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});
