@@ -53,7 +53,7 @@ export function profileScale(canvas, low, high) {
   };
 }
 
-export function drawProfile(canvas, { start, u, reference, length, low, high }) {
+export function drawProfile(canvas, { start, u, reference, length, origin = 0, low, high }) {
   const { g, width, height, colour } = prepare(canvas);
   const scale = profileScale(canvas, low, high);
   const quarter = [0, 0.25, 0.5, 0.75, 1];
@@ -62,7 +62,7 @@ export function drawProfile(canvas, { start, u, reference, length, low, high }) 
     width,
     height,
     colour,
-    quarter.map((s) => [s, +(s * length).toFixed(2)]),
+    quarter.map((s) => [s, +(origin + s * length).toFixed(2)]),
     quarter.map((q) => low + q * (high - low)).map((v) => [v, v.toFixed(2)]),
     scale.x,
     scale.y,

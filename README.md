@@ -33,6 +33,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Allen-Cahn](doc/allen-cahn.md) | two phases and moving walls; split, semi-implicit and explicit schemes; an exact wall; free energy | done |
 | [Klein-Gordon](doc/klein-gordon.md) | dispersive waves with a mass; packet speed against crest speed; exact modes | done |
 | [Sine-Gordon](doc/sine-gordon.md) | kinks, breathers and collisions; leapfrog and a semi-implicit scheme; four exact solutions | done |
+| [Fokker-Planck](doc/fokker-planck.md) | probability drifting and spreading; Chang-Cooper finite volumes; exact Ornstein-Uhlenbeck solution | done |
 
 ## Development
 

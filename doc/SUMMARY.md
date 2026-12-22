@@ -27,3 +27,4 @@
 - [Allen-Cahn equation](allen-cahn.md)
 - [Klein-Gordon equation](klein-gordon.md)
 - [Sine-Gordon equation](sine-gordon.md)
+- [Fokker-Planck equation](fokker-planck.md)

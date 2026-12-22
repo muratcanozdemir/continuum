@@ -56,6 +56,7 @@ export function problem(config, n = DEFAULTS.cells) {
 
   const last = { previous: start, u: first(dt), h: dt };
   return {
+    origin: -length / 2,
     dx,
     dt,
     start,
