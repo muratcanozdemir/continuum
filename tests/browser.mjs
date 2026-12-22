@@ -1,0 +1,184 @@
+// Drives the lab in headless Chrome over the DevTools protocol, using only what
+// Node provides. Run with: node --test tests/browser.mjs
+// CHROME names the browser; SHOTS, if set, is a directory for screenshots.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { extname, join, resolve, sep } from 'node:path';
+
+// SITE is the built book in CI; without it the sources are served.
+const root = resolve(import.meta.dirname, '..', process.env.SITE ?? 'doc');
+const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.css': 'text/css' };
+
+function serve() {
+  const server = createServer(async (request, response) => {
+    const path = join(root, new URL(request.url, 'http://x').pathname);
+    try {
+      if (!path.startsWith(root + sep)) throw new Error('outside');
+      const body = await readFile(path);
+      response.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream' });
+      response.end(body);
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)));
+}
+
+async function launch() {
+  const profile = await mkdtemp(join(tmpdir(), 'lab-'));
+  const chrome = spawn(process.env.CHROME ?? 'google-chrome', [
+    '--headless=new',
+    '--remote-debugging-port=0',
+    `--user-data-dir=${profile}`,
+    '--no-first-run',
+    'about:blank',
+  ]);
+  const port = await new Promise((done, fail) => {
+    let text = '';
+    chrome.on('error', fail);
+    chrome.on('exit', (code) => fail(new Error(`Chrome exited ${code}: ${text}`)));
+    chrome.stderr.on('data', (chunk) => {
+      text += chunk;
+      const match = text.match(/DevTools listening on ws:\/\/[^:]+:(\d+)/);
+      if (match) done(match[1]);
+    });
+  });
+  const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+  const socket = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl);
+  await new Promise((done) => socket.addEventListener('open', done, { once: true }));
+  let id = 0;
+  const waiting = new Map();
+  const errors = [];
+  socket.addEventListener('message', ({ data }) => {
+    const message = JSON.parse(data);
+    if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails);
+    if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') errors.push(message.params.args);
+    if (message.method === 'Log.entryAdded' && message.params.entry.level === 'error') errors.push(message.params.entry);
+    waiting.get(message.id)?.(message);
+  });
+  const send = (method, params = {}) =>
+    new Promise((done, fail) => {
+      waiting.set(++id, (m) => (m.error ? fail(new Error(m.error.message)) : done(m.result)));
+      socket.send(JSON.stringify({ id, method, params }));
+    });
+  const close = async () => {
+    socket.close();
+    const gone = new Promise((done) => chrome.once('exit', done));
+    chrome.kill();
+    await gone;
+    await rm(profile, { recursive: true, force: true, maxRetries: 5 });
+  };
+  return { send, errors, close };
+}
+
+test('the lab works in a browser', { timeout: 60_000 }, async (t) => {
+  const server = await serve();
+  const browser = await launch();
+  t.after(async () => {
+    await browser.close();
+    server.close();
+  });
+  const { send } = browser;
+  const run = async (expression) => {
+    const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    assert.equal(exceptionDetails, undefined, exceptionDetails?.exception?.description);
+    return result.value;
+  };
+  const text = (id) => run(`document.getElementById('${id}').textContent`);
+  const click = (id) => run(`document.getElementById('${id}').click()`);
+  const set = (name, value) =>
+    run(`(() => { const e = document.getElementById('controls').elements['${name}']; e.value = '${value}';
+      e.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  const until = async (expression) => {
+    for (let i = 0; i < 200; i++) {
+      if (await run(expression)) return;
+      await new Promise((done) => setTimeout(done, 50));
+    }
+    assert.fail(`never true: ${expression}`);
+  };
+  const shot = async (name) => {
+    if (!process.env.SHOTS) return;
+    const { data } = await send('Page.captureScreenshot', { captureBeyondViewport: true });
+    await writeFile(join(process.env.SHOTS, `${name}.png`), Buffer.from(data, 'base64'));
+  };
+  const size = (width, height) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
+
+  await send('Runtime.enable');
+  await send('Log.enable');
+  await send('Page.enable');
+  await size(1100, 900);
+  await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/lab/index.html` });
+  await until(`document.body?.dataset.ready === 'true'`);
+  assert.equal(await text('time'), '0.000');
+  assert.equal(await text('status'), 'Stable.');
+
+  if (process.env.SITE) {
+    assert.equal(await run(`fetch('../heat.html').then((r) => r.status)`), 200, 'the link to the book page');
+  }
+
+  await click('step');
+  assert.equal(await text('steps'), '1');
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.5`);
+  await click('play');
+  const paused = await text('steps');
+  await new Promise((done) => setTimeout(done, 200));
+  assert.equal(await text('steps'), paused, 'paused means no more steps');
+  assert.ok(Number(await text('error')) < 1e-2);
+  await shot('running');
+  await click('reset');
+  assert.equal(await text('steps'), '0');
+
+  // Break stability, as the page invites the reader to.
+  await set('initial', 'box');
+  await set('r', Math.log10(0.8));
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  assert.equal(await text('play'), 'Play');
+  await shot('blown-up');
+  await set('scheme', 'crank-nicolson');
+  await set('r', Math.log10(10));
+  assert.match(await text('status'), /rings/);
+
+  // The end temperatures show only for fixed ends.
+  const hidden = () => run(`document.querySelector('.ends').hidden`);
+  await set('boundary', 'periodic');
+  assert.equal(await hidden(), true);
+  await set('boundary', 'dirichlet');
+  assert.equal(await hidden(), false);
+
+  // Drag across the plot to draw a start.
+  const box = await run(`JSON.parse(JSON.stringify(document.getElementById('profile').getBoundingClientRect()))`);
+  const mouse = (type, fx, fy) =>
+    send('Input.dispatchMouseEvent', { type, x: box.x + fx * box.width, y: box.y + fy * box.height, button: 'left', buttons: 1, clickCount: 1 });
+  await set('initial', 'gaussian');
+  const before = await run(`document.getElementById('profile').toDataURL()`);
+  await mouse('mousePressed', 0.15, 0.2);
+  await mouse('mouseMoved', 0.4, 0.2);
+  await mouse('mouseReleased', 0.4, 0.2);
+  assert.equal(await run(`document.getElementById('controls').elements.initial.value`), 'drawn');
+  assert.notEqual(await run(`document.getElementById('profile').toDataURL()`), before);
+  await click('step');
+  assert.equal(await text('steps'), '1');
+
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 5);
+  await set('initial', 'gaussian');
+  await set('scheme', 'ftcs');
+  await set('r', Math.log10(0.4));
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.1);
+  await shot('convergence');
+
+  await size(360, 800);
+  await run(`window.dispatchEvent(new Event('resize'))`);
+  assert.ok(await run(`document.documentElement.scrollWidth <= 360`), 'no sideways scroll on a phone');
+  await shot('phone');
+
+  assert.deepEqual(browser.errors, []);
+});

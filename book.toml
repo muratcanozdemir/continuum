@@ -1,0 +1,11 @@
+[book]
+title = "Continuum"
+description = "Interactive demonstrations of partial differential equations and the numerical methods that solve them"
+authors = ["Murat Can Ozdemir"]
+language = "en"
+src = "doc"
+
+[output.html]
+site-url = "/continuum/"
+git-repository-url = "https://github.com/muratcanozdemir/continuum"
+edit-url-template = "https://github.com/muratcanozdemir/continuum/edit/main/{path}"

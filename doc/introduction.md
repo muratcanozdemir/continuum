@@ -1,0 +1,13 @@
+# Continuum
+
+Interactive demonstrations of partial differential equations, each with the
+numerical method that solves it, an exact solution to check the method against,
+and a page that explains both. Everything runs in the browser.
+
+| Equation | Read | Play |
+|---|---|---|
+| Heat | [Heat equation](heat.md) | [Lab](lab/index.html) |
+
+For every equation the aim is to expose the initial and boundary conditions, the
+domain, the physical parameters, the evolution in time, the analytical solution
+beside the numerical one, and the method's stability and convergence.
