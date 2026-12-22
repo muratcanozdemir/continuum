@@ -11,6 +11,7 @@
 //     stationary?  true where a step is an iteration towards reference()
 //     columns?  -> values in a row of a field that is not square
 //     band?     -> [from, to] to shade behind the line, as fractions of it
+//     mesh?(u)  -> {x, y, box}: where the nodes of a moving body now are
 //   }
 
 import { maxError } from './measure.mjs';
@@ -36,6 +37,7 @@ export function simulate(problem, config) {
     origin: p.origin,
     columns: p.columns,
     band: p.band,
+    mesh: p.mesh,
     problem: p,
     reference,
     measure: () => ({ error: maxError(run.u, reference()), ...p.measures?.(run.u) }),

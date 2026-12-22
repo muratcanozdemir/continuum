@@ -194,22 +194,50 @@ export function drawCurves(canvas, series, top) {
   g.setLineDash([]);
 }
 
+const STOPS = [[33, 60, 180], [30, 170, 190], [70, 180, 80], [240, 205, 50], [200, 40, 40]];
+
 /** A field of values, `columns` to a row (a square if not said), as colours, from cold at low to hot at high, y upwards. */
 export function drawField(canvas, values, low, high, columns = Math.round(Math.sqrt(values.length))) {
   const { g, width, height } = prepare(canvas);
   const rows = values.length / columns;
   const image = new ImageData(columns, rows);
-  const stops = [[33, 60, 180], [30, 170, 190], [70, 180, 80], [240, 205, 50], [200, 40, 40]];
   for (let k = 0; k < values.length; k++) {
-    const heat = Math.min(Math.max((values[k] - low) / (high - low), 0), 1) * (stops.length - 1);
-    const s = Math.min(Math.floor(heat) || 0, stops.length - 2);
+    const heat = Math.min(Math.max((values[k] - low) / (high - low), 0), 1) * (STOPS.length - 1);
+    const s = Math.min(Math.floor(heat) || 0, STOPS.length - 2);
     const pixel = 4 * ((rows - 1 - Math.floor(k / columns)) * columns + (k % columns));
     // Not a number is something solid.
     const solid = Number.isNaN(values[k]);
-    for (let c = 0; c < 3; c++) image.data[pixel + c] = solid ? 40 : stops[s][c] + (stops[s + 1][c] - stops[s][c]) * (heat - s);
+    for (let c = 0; c < 3; c++) image.data[pixel + c] = solid ? 40 : STOPS[s][c] + (STOPS[s + 1][c] - STOPS[s][c]) * (heat - s);
     image.data[pixel + 3] = 255;
   }
   const sheet = new OffscreenCanvas(columns, rows);
   sheet.getContext('2d').putImageData(image, 0, 0);
   g.drawImage(sheet, 0, 0, width, height);
+}
+
+/**
+ * A grid of quadrilaterals whose nodes are at (x, y), `columns` nodes to a row,
+ * each filled with the colour of its corners' mean value. `box` is the part of
+ * the plane to show: [left, right, bottom, top].
+ */
+export function drawMesh(canvas, { x, y, values, columns, box, low, high }) {
+  const { g, width, height, colour } = prepare(canvas);
+  const [left, right, bottom, top] = box;
+  const px = (c) => ((x[c] - left) / (right - left)) * width;
+  const py = (c) => ((top - y[c]) / (top - bottom)) * height;
+  g.lineWidth = 0.5;
+  g.strokeStyle = colour('--initial');
+  for (let c = 0; c + columns + 1 < x.length; c++) {
+    if (c % columns === columns - 1) continue;
+    const corners = [c, c + 1, c + columns + 1, c + columns];
+    const mean = corners.reduce((sum, k) => sum + values[k], 0) / 4;
+    const heat = Math.min(Math.max((mean - low) / (high - low), 0), 1) * (STOPS.length - 1);
+    const s = Math.min(Math.floor(heat) || 0, STOPS.length - 2);
+    g.fillStyle = `rgb(${[0, 1, 2].map((q) => Math.round(STOPS[s][q] + (STOPS[s + 1][q] - STOPS[s][q]) * (heat - s))).join()})`;
+    g.beginPath();
+    corners.forEach((k, i) => (i === 0 ? g.moveTo(px(k), py(k)) : g.lineTo(px(k), py(k))));
+    g.closePath();
+    g.fill();
+    g.stroke();
+  }
 }

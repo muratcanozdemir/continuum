@@ -46,3 +46,4 @@
 - [Maxwell's equations](maxwell.md)
 - [Schrödinger equation](schrodinger.md)
 - [Dirac equation](dirac.md)
+- [Elasticity](elasticity.md)

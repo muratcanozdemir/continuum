@@ -3,7 +3,7 @@
 
 import { INITIAL, interpolate, sample } from './initial.mjs';
 import { observedOrder } from './measure.mjs';
-import { drawConvergence, drawField, drawProfile, drawRod, profileScale } from './plot.mjs';
+import { drawConvergence, drawField, drawMesh, drawProfile, drawRod, profileScale } from './plot.mjs';
 import { DRAWN, brush, samplePlane } from './plane.mjs';
 
 const DRAWN_NODES = 128;
@@ -60,7 +60,12 @@ export function startLab({
     const view = run.view ?? ((state) => state);
     const [u, start, reference] = [run.u, run.start, run.reference()].map(view);
     const { low, high } = limits(config, run);
-    if (plane) {
+    if (run.mesh) {
+      // A body that moves is drawn where it now is.
+      for (const [id, state, values] of [['profile', run.u, u], ['rod', run.reference(), reference]]) {
+        drawMesh(id === 'rod' ? $('rod') : profileCanvas, { ...run.mesh(state), values, columns: run.columns, low, high });
+      }
+    } else if (plane) {
       drawField(profileCanvas, u, low, high, run.columns);
       drawField($('rod'), reference, low, high, run.columns);
     } else {

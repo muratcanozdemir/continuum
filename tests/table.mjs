@@ -45,7 +45,10 @@ import { study as vortices } from '../doc/lab/navier-stokes/problem.mjs';
 
 import { study as fields } from '../doc/lab/maxwell/problem.mjs';
 
+import { study as solids } from '../doc/lab/elasticity/problem.mjs';
+
 export const TABLES = {
+  'elasticity.md': () => markdown(['Full', 'Selective'], ['full', 'selective'].map((scheme) => solids({ scheme }))),
   'maxwell.md': () =>
     markdown(['Mode', 'Pulse', 'Glass'], ['mode', 'pulse', 'glass'].map((initial) => fields({ initial }, 0.5, [64, 128, 256]))),
   'navier-stokes.md': () => markdown(['Error'], [vortices({})]),
