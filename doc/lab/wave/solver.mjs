@@ -4,7 +4,7 @@
 // so a step needs the two states before it. With periodic boundaries the last
 // node is a copy of the first.
 
-import { solveCyclic, solveTridiagonal } from '../tridiagonal.mjs';
+import { secondDifference, solveImplicit } from '../stencil.mjs';
 
 export const SCHEMES = { leapfrog: 0, 'average-acceleration': 0.25, implicit: 0.5 };
 export const BOUNDARIES = ['fixed', 'free', 'periodic'];
@@ -16,43 +16,16 @@ export function stabilityLimit(theta) {
 }
 // ANCHOR_END: stability
 
-/** The second difference at node i. A free end mirrors its neighbour; a fixed end never moves. */
-function secondDifference(u, i, boundary) {
-  const n = u.length - 1;
-  if (i > 0 && i < n) return u[i - 1] - 2 * u[i] + u[i + 1];
-  if (boundary === 'free') return 2 * (u[i === 0 ? 1 : n - 1] - u[i]);
-  if (boundary === 'periodic') return u[n - 1] - 2 * u[0] + u[1];
-  return 0;
-}
+// A fixed end holds its value and a free end has no slope.
+const KIND = { fixed: 'dirichlet', free: 'neumann', periodic: 'periodic' };
 
-const curvature = (u, boundary, k) => Float64Array.from(u, (_, i) => k * secondDifference(u, i, boundary));
+const curvature = (u, boundary, k) => Float64Array.from(u, (_, i) => k * secondDifference(u, i, KIND[boundary]));
 
-/** Solves (1 - k D2) x = rhs, where x is zero at fixed ends. */
+/** Solves (1 - k D2) d = rhs. With k = 0 there is nothing to solve. */
 function solve(rhs, k, boundary) {
-  const n = rhs.length - 1;
-  if (k === 0) {
-    const x = Float64Array.from(rhs);
-    if (boundary === 'periodic') x[n] = x[0];
-    return x;
-  }
-  const size = boundary === 'periodic' ? n : n + 1;
-  const lower = new Float64Array(size).fill(-k);
-  const upper = new Float64Array(size).fill(-k);
-  const diag = new Float64Array(size).fill(1 + 2 * k);
-  if (boundary === 'periodic') {
-    const x = new Float64Array(n + 1);
-    x.set(solveCyclic(lower, diag, upper, -k, rhs.subarray(0, n)));
-    x[n] = x[0];
-    return x;
-  }
-  if (boundary === 'free') {
-    upper[0] *= 2;
-    lower[n] *= 2;
-  } else {
-    diag[0] = diag[n] = 1;
-    upper[0] = lower[n] = 0;
-  }
-  return solveTridiagonal(lower, diag, upper, rhs);
+  if (k !== 0) return solveImplicit(rhs, k, KIND[boundary]);
+  if (boundary === 'periodic') rhs[rhs.length - 1] = rhs[0];
+  return rhs;
 }
 
 // ANCHOR: step

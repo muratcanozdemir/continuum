@@ -1,5 +1,6 @@
 // Linear-time solvers for the systems that implicit schemes lead to.
 
+// ANCHOR: thomas
 /** Solves a tridiagonal system (Thomas algorithm). lower[0] and upper[n-1] are ignored. */
 export function solveTridiagonal(lower, diag, upper, rhs) {
   const n = rhs.length;
@@ -15,7 +16,9 @@ export function solveTridiagonal(lower, diag, upper, rhs) {
   for (let i = n - 2; i >= 0; i--) x[i] -= c[i] * x[i + 1];
   return x;
 }
+// ANCHOR_END: thomas
 
+// ANCHOR: cyclic
 /**
  * Solves a tridiagonal system whose two corners are both `corner`, as periodic
  * boundaries give, with the Sherman-Morrison formula.
@@ -35,3 +38,4 @@ export function solveCyclic(lower, diag, upper, corner, rhs) {
   const factor = (y[0] + v * y[n - 1]) / (1 + z[0] + v * z[n - 1]);
   return y.map((value, i) => value - factor * z[i]);
 }
+// ANCHOR_END: cyclic

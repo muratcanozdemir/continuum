@@ -1,0 +1,74 @@
+# Roadmap
+
+Three layers. **Foundations** are methods that many equations share, each a
+module with a page and tests of its own. **Equations** each take the foundations
+they need and add a lab. **Capstones** are the large problems, made from both.
+A box is ticked when the thing is published with its page, tests and, for an
+equation, its lab.
+
+## Foundations
+
+- [x] [Differences and boundaries](differences.md)
+- [x] [Linear solvers](linear_solvers.md): tridiagonal and cyclic
+- [x] [Measuring convergence](convergence.md)
+- [ ] Time integrators: theta schemes, Runge-Kutta, operator splitting
+- [ ] Fourier series and the fast Fourier transform: spectral methods
+- [ ] Finite volumes: numerical fluxes and limiters
+- [ ] Grids in two dimensions, and drawing fields
+- [ ] Iterative solvers: Jacobi, successive over-relaxation, conjugate gradients, multigrid
+- [ ] Staggered grids
+- [ ] Finite elements
+
+## Equations
+
+Diffusion
+
+- [x] [Heat](heat.md)
+- [ ] Fokker-Planck, which is also the Kolmogorov forward equation
+- [ ] Black-Scholes
+
+Waves
+
+- [x] [Wave](wave.md), on a string
+- [ ] Wave, on a membrane
+- [ ] Telegraph
+- [ ] Klein-Gordon
+
+Transport
+
+- [x] [Advection](advection.md)
+- [ ] Continuity
+
+Nonlinear waves and fronts
+
+- [x] [Burgers](burgers.md)
+- [ ] Korteweg-de Vries
+- [ ] Sine-Gordon
+- [ ] Eikonal
+- [ ] Hamilton-Jacobi
+
+Reaction and diffusion
+
+- [ ] Fisher-KPP
+- [ ] Allen-Cahn
+- [ ] Gray-Scott
+- [ ] Cahn-Hilliard
+
+Equilibrium
+
+- [ ] Laplace
+- [ ] Poisson
+- [ ] Helmholtz
+- [ ] Biharmonic
+- [ ] Monge-Ampère
+
+## Capstones
+
+- [ ] Shallow water: a channel, from finite volumes
+- [ ] Navier-Stokes, with Euler: flow round an obstacle
+- [ ] Maxwell, with the electromagnetic wave equation: fields on a staggered grid
+- [ ] Schrödinger: a packet meeting a barrier
+- [ ] Dirac
+- [ ] Elasticity, moving and static: a loaded plate, from finite elements
+- [ ] Einstein: geodesics in a curved spacetime, which is where a browser can start
+- [ ] One Gaussian, many equations: the same start under each, side by side

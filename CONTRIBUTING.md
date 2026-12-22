@@ -1,4 +1,9 @@
-# Adding an equation
+# Adding to Continuum
+
+[The roadmap](doc/roadmap.md) says what comes next. Before writing a helper, look
+at the foundations and use or extend what is there.
+
+## An equation
 
 `make ci` runs what CI runs. An equation is done when it has all of these.
 
@@ -16,6 +21,12 @@
    `// ANCHOR: anchor` and `// ANCHOR_END: anchor`. Numbers quoted from the code
    are checked by a test.
 6. **The tables** in `README.md` and `doc/introduction.md`.
+
+## A foundation
+
+A module beside the equation folders in `doc/lab/`, a page under Foundations in
+`doc/SUMMARY.md` that includes it, tests in `tests/foundations.test.mjs`, and a
+row in the README. It comes before the first equation that needs it.
 
 ## Layout
 
