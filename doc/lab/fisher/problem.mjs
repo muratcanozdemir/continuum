@@ -16,7 +16,7 @@ export const DEFAULTS = {
   step: 0.05,
 };
 
-export function problem(config, n) {
+export function problem(config, n = DEFAULTS.cells) {
   const { initial, scheme, length, D, r } = { ...DEFAULTS, ...config };
   const exactFront = initial === 'front';
   // The front's own values are held at fixed ends; a shape of one's own has 0.

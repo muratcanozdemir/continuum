@@ -9,6 +9,7 @@ import { convergence as burgers } from '../doc/lab/burgers/convergence.mjs';
 import { convergence as telegraph } from '../doc/lab/telegraph/convergence.mjs';
 import { converge } from '../doc/lab/problem.mjs';
 import { problem as fisher } from '../doc/lab/fisher/problem.mjs';
+import { problem as p_allen_cahn } from '../doc/lab/allen-cahn/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -58,6 +59,11 @@ export const TABLES = {
     markdown(
       ['Split', 'Explicit'],
       ['split', 'explicit'].map((scheme) => converge(fisher, { scheme }, 1, [50, 100, 200, 400])),
+    ),
+  'allen-cahn.md': () =>
+    markdown(
+      ['Split', 'Semi-implicit', 'Explicit'],
+      ['split', 'semi-implicit', 'explicit'].map((scheme) => converge(p_allen_cahn, { scheme, step: 0.01 }, 2, [32, 64, 128, 256])),
     ),
 };
 
