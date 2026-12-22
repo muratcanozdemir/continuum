@@ -32,6 +32,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Fisher-KPP](doc/fisher.md) | a population front; split and explicit schemes; an exact front and a finer reference | done |
 | [Allen-Cahn](doc/allen-cahn.md) | two phases and moving walls; split, semi-implicit and explicit schemes; an exact wall; free energy | done |
 | [Klein-Gordon](doc/klein-gordon.md) | dispersive waves with a mass; packet speed against crest speed; exact modes | done |
+| [Sine-Gordon](doc/sine-gordon.md) | kinks, breathers and collisions; leapfrog and a semi-implicit scheme; four exact solutions | done |
 
 ## Development
 

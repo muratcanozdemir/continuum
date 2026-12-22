@@ -43,10 +43,10 @@ Mode by mode, with the [fast transform](fourier.md):
 
 ## The numerical methods
 
-The [telegraph equation](telegraph.md) with no loss is this equation with the
-sign of one term turned round: `a = -b` there gives `-m²`. With `a = b = 0` in
-its damping and `a b = m²` in its spring, its two schemes apply unchanged.
-Leapfrog needs `C² + (mΔt)²/4 ≤ 1`, and both keep the energy exactly.
+The [telegraph equation](telegraph.md) has a damping term `(a + b) V_t` and a
+spring term `a b V`. Switch the damping off and set the spring to `m²`, and its
+two schemes and its energy apply here unchanged. Leapfrog needs
+`C² + (mΔt)²/4 ≤ 1`, and both schemes keep the energy exactly.
 
 ```js
 import assert from 'node:assert/strict';
@@ -60,7 +60,8 @@ assert.equal((groupSpeed(k, c, m) * (frequency(k, c, m) / k)).toFixed(12), (c * 
 ## Convergence
 
 The maximum error at time 1 for the packet sent right on a ring, `c = 0.5`,
-`m = 10`:
+`m = 10`. On the coarsest grids the implicit scheme delays the packet so far
+that its error is as large as the wave, and refining does not yet help:
 
 <!-- convergence table -->
 | Cells | Leapfrog | Average acceleration |
