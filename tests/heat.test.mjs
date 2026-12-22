@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOUNDARIES, SCHEMES, applyBoundary, maxError, solveCyclic, solveTridiagonal, stabilityLimit, step, totalHeat } from '../doc/lab/heat.mjs';
+import { BOUNDARIES, SCHEMES, applyBoundary, stabilityLimit, step, totalHeat } from '../doc/lab/heat/solver.mjs';
+import { solveCyclic, solveTridiagonal } from '../doc/lab/tridiagonal.mjs';
+import { maxError } from '../doc/lab/measure.mjs';
 import { INITIAL, interpolate, sample } from '../doc/lab/initial.mjs';
 
 // A small seeded generator, so that a failure can be repeated.

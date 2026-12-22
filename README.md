@@ -9,7 +9,7 @@ and a page that explains both. No dependencies; everything runs in the browser.
 | Equation | What it shows | Status |
 |---|---|---|
 | [Heat](doc/heat.md) | diffusion; explicit, Crank-Nicolson and backward Euler; three kinds of boundary; stability and convergence | done |
-| Wave | finite speed, reflection, standing waves | planned |
+| [Wave](doc/wave.md) | finite speed, reflection, travelling and struck strings; leapfrog and two implicit schemes; energy, phase error | done |
 | Advection | transport and numerical dispersion | planned |
 | Burgers | steepening and shocks | planned |
 

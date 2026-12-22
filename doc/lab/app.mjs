@@ -1,0 +1,194 @@
+// What every lab does with its page: reads the controls, plays the run in time,
+// lets a start be drawn, and measures convergence. Each lab says what is its own.
+
+import { INITIAL, interpolate, sample } from './initial.mjs';
+import { observedOrder } from './measure.mjs';
+import { drawConvergence, drawProfile, drawRod, profileScale } from './plot.mjs';
+
+const DRAWN_NODES = 128;
+const MAX_STEPS_PER_FRAME = 2000;
+
+/**
+ * Starts a lab.
+ *
+ * defaults     values of the controls, by name
+ * selects      for each select to fill, its [value, label] pairs
+ * options      (number, value, drawn) -> the options of a run
+ * create       options -> a run
+ * limits       (config, run) -> { low, high } of the plot
+ * describe     (run) -> { text, warn }; also shows what depends on the controls
+ * readouts     run -> { id of an element: text }
+ * measure      (config, profile) -> convergence rows
+ * redraw       optional (run), for drawings of the lab's own
+ */
+export function startLab({ defaults, selects, options, create, limits, describe, readouts, measure, redraw = () => {} }) {
+  const $ = (id) => document.getElementById(id);
+  const form = $('controls');
+  const profileCanvas = $('profile');
+
+  let run;
+  let drawn = null;
+  let measured = null; // the last convergence rows, kept for redrawing
+  let playing = false;
+  let owed = 0; // simulated time not yet stepped through
+  let last = null;
+
+  const value = (name) => form.elements[name].value;
+  const number = (name) => Number(value(name));
+
+  function draw() {
+    const { u, start, config } = run;
+    const reference = run.reference();
+    const { low, high } = limits(config, run);
+    drawProfile(profileCanvas, { start, u, reference, length: config.length, low, high });
+    drawRod($('rod'), u, low, high);
+    for (const [id, text] of Object.entries(readouts(run))) $(id).textContent = text;
+  }
+
+  function status() {
+    for (const output of form.querySelectorAll('output')) {
+      const name = output.id.replace(/-value$/, '');
+      // A logarithmic slider shows what its position stands for.
+      output.textContent = form.elements[name].dataset.log === undefined ? value(name) : run.config[name];
+    }
+    const { text, warn } = describe(run);
+    $('status').classList.toggle('warn', warn);
+    $('status').textContent = text;
+  }
+
+  function forget() {
+    measured = null;
+    $('convergence-result').hidden = true;
+  }
+
+  function reset() {
+    run = create(options(number, value, drawn));
+    owed = 0;
+    status();
+    draw();
+    redraw(run);
+  }
+
+  function setPlaying(next) {
+    playing = next;
+    last = null;
+    $('play').textContent = playing ? 'Pause' : 'Play';
+    if (playing) requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    if (!playing) return;
+    const elapsed = last === null ? 0 : Math.min((now - last) / 1000, 0.1);
+    last = now;
+    owed += elapsed * number('speed');
+    const count = Math.min(Math.floor(owed / run.dt), MAX_STEPS_PER_FRAME);
+    if (count > 0) {
+      run.advance(count);
+      // Drop what a capped frame could not do, so the debt does not grow.
+      owed = Math.min(owed - count * run.dt, run.dt);
+      draw();
+      if (run.blownUp) {
+        status();
+        setPlaying(false);
+        return;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function refine() {
+    const { config } = run;
+    const profile = config.initial === 'drawn' ? interpolate(drawn) : INITIAL[config.initial].f;
+    const rows = measure(config, profile);
+    measured = rows;
+    $('convergence-result').hidden = false;
+    drawConvergence($('convergence'), rows);
+    $('order').textContent = observedOrder(rows).toFixed(2);
+    $('rows').replaceChildren(
+      ...rows.map((row) => {
+        const tr = document.createElement('tr');
+        for (const text of [row.n, row.steps, row.error.toExponential(2)]) {
+          tr.append(Object.assign(document.createElement('td'), { textContent: text }));
+        }
+        return tr;
+      }),
+    );
+  }
+
+  // Drawing: dragging over the plot sets the initial condition.
+  let stroke = null;
+
+  function paint(event) {
+    const box = profileCanvas.getBoundingClientRect();
+    const { low, high } = limits(run.config, run);
+    const scale = profileScale(profileCanvas, low, high);
+    const i = Math.round(scale.position(event.clientX - box.left) * DRAWN_NODES);
+    const height = scale.value(event.clientY - box.top);
+    // Fill in the nodes a fast pointer jumped over.
+    const from = stroke ?? { i, height };
+    const span = Math.abs(i - from.i);
+    for (let k = 0; k <= span; k++) {
+      const t = span === 0 ? 1 : k / span;
+      drawn[Math.round(from.i + (i - from.i) * t)] = from.height + (height - from.height) * t;
+    }
+    stroke = { i, height };
+    forget();
+    reset();
+  }
+
+  profileCanvas.addEventListener('pointerdown', (event) => {
+    setPlaying(false);
+    const { initial } = run.config;
+    drawn = initial === 'drawn' ? drawn : sample(INITIAL[initial].f, DRAWN_NODES);
+    form.elements.initial.value = 'drawn';
+    profileCanvas.setPointerCapture(event.pointerId);
+    stroke = null;
+    paint(event);
+  });
+  profileCanvas.addEventListener('pointermove', (event) => {
+    if (stroke) paint(event);
+  });
+  for (const name of ['pointerup', 'pointercancel']) profileCanvas.addEventListener(name, () => (stroke = null));
+
+  for (const [name, entries] of Object.entries(selects)) {
+    form.elements[name].replaceChildren(...entries.map(([key, label]) => new Option(label, key)));
+  }
+  for (const [name, initial] of Object.entries(defaults)) {
+    const element = form.elements.namedItem(name);
+    if (element) element.value = element.dataset.log === undefined ? initial : Math.log10(initial);
+  }
+
+  form.addEventListener('submit', (event) => event.preventDefault());
+  form.addEventListener('input', (event) => {
+    if (event.target.name === 'speed') return;
+    if (value('initial') === 'drawn' && drawn === null) drawn = new Float64Array(DRAWN_NODES + 1);
+    forget();
+    reset();
+  });
+  $('play').addEventListener('click', () => {
+    if (!playing && run.blownUp) reset();
+    setPlaying(!playing);
+  });
+  $('step').addEventListener('click', () => {
+    setPlaying(false);
+    run.advance(1);
+    status();
+    draw();
+  });
+  $('reset').addEventListener('click', () => {
+    setPlaying(false);
+    reset();
+  });
+  $('refine').addEventListener('click', refine);
+  window.addEventListener('resize', () => {
+    draw();
+    redraw(run);
+    if (measured) drawConvergence($('convergence'), measured);
+  });
+
+  reset();
+  document.body.dataset.ready = 'true';
+}
+
+/** The [value, label] pairs of the initial conditions, the drawn one last. */
+export const initialChoices = (keys = Object.keys(INITIAL)) => [...keys.map((key) => [key, INITIAL[key].label]), ['drawn', 'Drawn by you']];

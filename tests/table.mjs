@@ -1,21 +1,40 @@
-// The rows of the convergence table in doc/heat.md, computed from the code.
-// Run this file to rewrite the table.
+// The convergence tables of the book's pages, computed from the code.
+// Run this file to rewrite them.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { convergence } from '../doc/lab/convergence.mjs';
+import { convergence as heat } from '../doc/lab/heat/convergence.mjs';
+import { convergence as wave } from '../doc/lab/wave/convergence.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
-export const PAGE = fileURLToPath(new URL('../doc/heat.md', import.meta.url));
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
 
-export function convergenceTable() {
-  const columns = ['ftcs', 'crank-nicolson', 'backward-euler'].map((scheme) =>
-    convergence({ scheme, initial: INITIAL.gaussian.f, boundary: 'dirichlet', length: 1, alpha: 0.01, time: 1 }),
-  );
+function markdown(headings, columns) {
   const rows = columns[0].map((row, i) => `| ${row.n} | ${columns.map((c) => c[i].error.toExponential(2)).join(' | ')} |`);
-  return ['| Cells | FTCS | Crank-Nicolson | Backward Euler |', '|---|---|---|---|', ...rows, ''].join('\n');
+  return [`| Cells | ${headings.join(' | ')} |`, `|---|${headings.map(() => '---|').join('')}`, ...rows, ''].join('\n');
 }
 
+export const TABLES = {
+  'heat.md': () =>
+    markdown(
+      ['FTCS', 'Crank-Nicolson', 'Backward Euler'],
+      ['ftcs', 'crank-nicolson', 'backward-euler'].map((scheme) =>
+        heat({ scheme, initial: INITIAL.gaussian.f, boundary: 'dirichlet', length: 1, alpha: 0.01, time: 1 }),
+      ),
+    ),
+  'wave.md': () =>
+    markdown(
+      ['Leapfrog', 'θ = 1/4', 'θ = 1/2'],
+      ['leapfrog', 'average-acceleration', 'implicit'].map((scheme) =>
+        wave({ scheme, profile: INITIAL.gaussian.f, motion: 'right', boundary: 'fixed', length: 1, speed: 0.5, time: 1 }),
+      ),
+    ),
+};
+
+export const pagePath = (page) => fileURLToPath(new URL(`../doc/${page}`, import.meta.url));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  writeFileSync(PAGE, readFileSync(PAGE, 'utf8').replace(TABLE, (_, open, _old, close) => open + convergenceTable() + close));
+  for (const [page, table] of Object.entries(TABLES)) {
+    const path = pagePath(page);
+    writeFileSync(path, readFileSync(path, 'utf8').replace(TABLE, (_, open, _old, close) => open + table() + close));
+  }
 }

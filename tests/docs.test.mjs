@@ -5,12 +5,15 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { PAGE, TABLE, convergenceTable } from './table.mjs';
+import { TABLE, TABLES, pagePath } from './table.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const doc = join(root, 'doc');
 const pages = readdirSync(doc).filter((name) => name.endsWith('.md'));
 const read = (name) => readFileSync(join(doc, name), 'utf8');
+const lab = join(doc, 'lab');
+const sources = readdirSync(lab, { recursive: true }).filter((name) => /\.(mjs|html|css)$/.test(name));
+const source = (name) => readFileSync(join(lab, name), 'utf8');
 const includes = pages.flatMap((page) =>
   [...read(page).matchAll(/\{\{#include (.+?)\}\}/g)].map(([, target]) => ({ page, path: target.split(':')[0], anchor: target.split(':')[1] })),
 );
@@ -20,12 +23,12 @@ test('the examples in the book run', async () => {
   for (const page of pages) {
     for (const [, block] of read(page).matchAll(/^```js\n([\s\S]*?)^```/gm)) {
       if (block.includes('{{#include')) continue;
-      const source = block.replaceAll("from './lab/", `from '${pathToFileURL(join(doc, 'lab'))}/`);
-      await import(`data:text/javascript,${encodeURIComponent(source)}`);
+      const module = block.replaceAll("from './lab/", `from '${pathToFileURL(join(doc, 'lab'))}/`);
+      await import(`data:text/javascript,${encodeURIComponent(module)}`);
       count++;
     }
   }
-  assert.equal(count, 1);
+  assert.equal(count, 2);
 });
 
 test('anchors are included, closed and used', () => {
@@ -35,8 +38,8 @@ test('anchors are included, closed and used', () => {
     assert.ok(readFileSync(join(doc, path), 'utf8').includes(`ANCHOR: ${anchor}\n`), `${page}: ${path}:${anchor}`);
     used.add(`${path}:${anchor}`);
   }
-  for (const name of readdirSync(join(doc, 'lab'))) {
-    const text = readFileSync(join(doc, 'lab', name), 'utf8');
+  for (const name of sources) {
+    const text = source(name);
     const starts = [...text.matchAll(/\/\/ ANCHOR: (\S+)/g)].map((m) => m[1]);
     const ends = [...text.matchAll(/\/\/ ANCHOR_END: (\S+)/g)].map((m) => m[1]);
     assert.deepEqual(starts.sort(), ends.sort(), name);
@@ -44,22 +47,44 @@ test('anchors are included, closed and used', () => {
   }
 });
 
+/** The ids mdBook gives the headings of a page. */
+function headings(text) {
+  const prose = text.replace(/^```[\s\S]*?^```/gm, '');
+  return [...prose.matchAll(/^#{1,6}\s+(.*?)\s*$/gm)].map(([, title]) =>
+    title
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}_\- ]/gu, '')
+      .replaceAll(' ', '-'),
+  );
+}
+
 test('links between pages resolve, and every page is in the summary', () => {
   for (const page of pages) {
-    for (const [, target] of read(page).matchAll(/\]\((?!https?:|#)([^)#]+)/g)) {
-      assert.ok(existsSync(join(doc, target)), `${page}: ${target}`);
+    for (const [, target] of read(page).matchAll(/\]\((?!https?:)([^)\s]+)\)/g)) {
+      const [path, fragment] = target.split('#');
+      assert.ok(existsSync(join(doc, path || page)), `${page}: ${target}`);
+      if (fragment) assert.ok(headings(read(path || page)).includes(fragment), `${page}: no heading for ${target}`);
     }
     if (page !== 'SUMMARY.md') assert.ok(read('SUMMARY.md').includes(`(${page})`), `${page} is not in the summary`);
   }
 });
 
-test('the convergence table matches the code (node tests/table.mjs rewrites it)', () => {
-  assert.equal(readFileSync(PAGE, 'utf8').match(TABLE)[2], convergenceTable());
+test('the convergence tables match the code (node tests/table.mjs rewrites them)', () => {
+  for (const [page, table] of Object.entries(TABLES)) assert.equal(readFileSync(pagePath(page), 'utf8').match(TABLE)[2], table(), page);
 });
 
-test('every module of the lab is loaded by the page or by another module', () => {
-  const lab = join(doc, 'lab');
-  const names = readdirSync(lab);
-  const text = names.map((name) => readFileSync(join(lab, name), 'utf8')).join('') + pages.map(read).join('');
-  for (const name of names.filter((n) => n !== 'index.html')) assert.ok(text.includes(name), name);
+test('every module of the labs is loaded by a page or by another module', () => {
+  // Resolve what each file names against the folder it is in.
+  const loaded = new Set();
+  for (const name of sources) {
+    for (const [, target] of source(name).matchAll(/(?:from |src=|href=)['"](\.[^'"]+|[\w/]+\.(?:mjs|html|css))['"]/g)) {
+      loaded.add(join(lab, name, '..', target));
+    }
+  }
+  for (const { path } of includes) loaded.add(join(doc, path));
+  for (const page of pages) for (const [, path] of read(page).matchAll(/\]\((lab\/[^)#]+)\)/g)) loaded.add(join(doc, path));
+  for (const name of sources) {
+    if (name !== 'index.html') assert.ok(loaded.has(join(lab, name)), name);
+  }
 });

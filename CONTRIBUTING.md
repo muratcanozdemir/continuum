@@ -2,7 +2,7 @@
 
 `make ci` runs what CI runs. An equation is done when it has all of these.
 
-1. **The solver** in `doc/lab/`, with no dependencies and no access to the page,
+1. **The solver** in `doc/lab/<name>/`, with no dependencies and no access to the page,
    so that Node can test it.
 2. **An exact or independent reference** that shares no code with the solver.
 3. **Tests** in `tests/`: what the scheme conserves, where it is stable and where
@@ -17,5 +17,11 @@
    are checked by a test.
 6. **The tables** in `README.md` and `doc/introduction.md`.
 
-The lab is laid out for one equation so far. Share what the second one needs
-when it needs it, not before.
+## Layout
+
+Each equation has a folder in `doc/lab/` with its page, its solver, its exact
+solution, a simulation and a convergence study. What they share is beside the
+folders: `app.mjs` runs a lab's page, `plot.mjs` draws, `run.mjs` steps a run,
+`measure.mjs` compares, `tridiagonal.mjs` solves, and `initial.mjs` has the
+starting shapes. Add the new lab to `doc/lab/index.html`, and its table to
+`tests/table.mjs`.
