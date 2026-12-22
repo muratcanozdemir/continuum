@@ -130,3 +130,33 @@ export function drawConvergence(canvas, rows) {
     g.fill();
   }
 }
+
+/**
+ * The gain per step and the relative speed of each mode, against radians per
+ * node. 1 is what the equation does, for both.
+ */
+export function drawModes(canvas, rows) {
+  const { g, width, height, colour } = prepare(canvas);
+  const low = -1;
+  const high = 2;
+  const x = (theta) => PAD.left + (theta / Math.PI) * (width - PAD.left - PAD.right - 20) + 10;
+  const y = (v) => PAD.top + ((high - v) / (high - low)) * (height - PAD.top - PAD.bottom);
+  const xTicks = [[0, '0'], [Math.PI / 4, 'π/4'], [Math.PI / 2, 'π/2'], [Math.PI, 'π']];
+  frame(g, width, height, colour, xTicks, [-1, 0, 1, 2].map((v) => [v, String(v)]), x, y);
+  for (const [key, name, dash] of [
+    ['gain', '--numerical', []],
+    ['speed', '--exact', [6, 4]],
+  ]) {
+    g.strokeStyle = colour(name);
+    g.lineWidth = 2;
+    g.setLineDash(dash);
+    g.beginPath();
+    rows.forEach((row, i) => {
+      const shown = Math.min(Math.max(row[key], low), high);
+      if (i === 0) g.moveTo(x(row.theta), y(shown));
+      else g.lineTo(x(row.theta), y(shown));
+    });
+    g.stroke();
+  }
+  g.setLineDash([]);
+}
