@@ -241,3 +241,46 @@ export function drawMesh(canvas, { x, y, values, columns, box, low, high }) {
     g.stroke();
   }
 }
+
+/**
+ * Paths in a plane around a black disc. `box` is [left, right, bottom, top] and
+ * should be square on a square canvas; `rings` are radii of dashed circles.
+ */
+export function drawPaths(canvas, { box, paths, discs, rings, dot }) {
+  const { g, width, height, colour } = prepare(canvas);
+  const [left, right, bottom, top] = box;
+  const px = (x) => ((x - left) / (right - left)) * width;
+  const py = (y) => ((top - y) / (top - bottom)) * height;
+  const circle = (r) => {
+    g.beginPath();
+    g.ellipse(px(0), py(0), px(r) - px(0), py(0) - py(r), 0, 0, 2 * Math.PI);
+  };
+  g.fillStyle = '#000';
+  g.strokeStyle = colour('--initial');
+  g.lineWidth = 1;
+  for (const { r } of discs) {
+    circle(r);
+    g.fill();
+    g.stroke();
+  }
+  g.setLineDash([2, 4]);
+  for (const r of rings) {
+    circle(r);
+    g.stroke();
+  }
+  for (const path of paths) {
+    g.strokeStyle = colour(path.colour);
+    g.lineWidth = path.width;
+    g.setLineDash(path.dash ?? []);
+    g.beginPath();
+    path.points.forEach(([x, y], i) => (i === 0 ? g.moveTo(px(x), py(y)) : g.lineTo(px(x), py(y))));
+    g.stroke();
+  }
+  g.setLineDash([]);
+  if (dot) {
+    g.fillStyle = colour('--numerical');
+    g.beginPath();
+    g.arc(px(dot[0]), py(dot[1]), 5, 0, 2 * Math.PI);
+    g.fill();
+  }
+}

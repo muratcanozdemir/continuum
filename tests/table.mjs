@@ -30,9 +30,9 @@ import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
 
-function markdown(headings, columns) {
+function markdown(headings, columns, first = 'Cells') {
   const rows = columns[0].map((row, i) => `| ${row.n} | ${columns.map((c) => c[i].error.toExponential(2)).join(' | ')} |`);
-  return [`| Cells | ${headings.join(' | ')} |`, `|---|${headings.map(() => '---|').join('')}`, ...rows, ''].join('\n');
+  return [`| ${first} | ${headings.join(' | ')} |`, `|---|${headings.map(() => '---|').join('')}`, ...rows, ''].join('\n');
 }
 
 import { gridStudy } from '../doc/lab/gray-scott/problem.mjs';
@@ -47,7 +47,11 @@ import { study as fields } from '../doc/lab/maxwell/problem.mjs';
 
 import { study as solids } from '../doc/lab/elasticity/problem.mjs';
 
+import { study as paths } from '../doc/lab/geodesics/problem.mjs';
+
 export const TABLES = {
+  'geodesics.md': () =>
+    markdown(['Runge-Kutta', 'Leapfrog', 'Euler'], ['rk4', 'leapfrog', 'euler'].map((scheme) => paths({ scheme })), 'Steps per orbit'),
   'elasticity.md': () => markdown(['Full', 'Selective'], ['full', 'selective'].map((scheme) => solids({ scheme }))),
   'maxwell.md': () =>
     markdown(['Mode', 'Pulse', 'Glass'], ['mode', 'pulse', 'glass'].map((initial) => fields({ initial }, 0.5, [64, 128, 256]))),
