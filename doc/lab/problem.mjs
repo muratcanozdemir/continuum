@@ -8,6 +8,7 @@
 //     measures?(u) -> numbers to show,
 //     view?(u) -> the line to draw, where the state is not itself one
 //     origin?  -> the position of the first node, if not 0
+//     stationary?  true where a step is an iteration towards reference()
 //   }
 
 import { maxError } from './measure.mjs';
@@ -19,7 +20,8 @@ export function simulate(problem, config) {
   const run = createRun(p.start, p.stepper(p.dt), p.dt);
   let cached = null;
   const reference = () => {
-    if (run.steps === 0) return p.start;
+    // An equation without time has the one answer from the outset.
+    if (run.steps === 0 && !p.stationary) return p.start;
     if (cached?.steps !== run.steps) cached = { steps: run.steps, values: p.reference(run.time) };
     return cached.values;
   };

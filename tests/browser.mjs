@@ -560,3 +560,23 @@ lab('membrane', async ({ send, run, text, click, set, until, shot }) => {
   assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('laplace', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /Press Play/);
+  const before = Number(await text('error'));
+  await click('step');
+  assert.equal(await text('steps'), '1');
+  await click('play');
+  await until(`Number(document.getElementById('steps').textContent) > 30`);
+  await click('play');
+  assert.ok(Number(await text('error')) < before);
+  await shot('running');
+  await set('scheme', 'multigrid');
+  await set('speed', '200');
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Solved')`);
+  await click('play');
+  await set('initial', 'sine');
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});

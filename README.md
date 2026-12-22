@@ -38,6 +38,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Continuity](doc/continuity.md) | conservation of mass in a flow of varying speed; finite volumes with limiters; exact along the paths | done |
 | [Korteweg-de Vries](doc/kdv.md) | solitons; Zabusky-Kruskal and Fourier spectral schemes; exact one and two solitons | done |
 | [Vibrating membrane](doc/membrane.md) | a square drum head; leapfrog and an alternating-direction implicit scheme; exact modes | done |
+| [Laplace's](doc/laplace.md) | steady temperature; Jacobi, Gauss-Seidel, SOR, conjugate gradients and multigrid, sweep by sweep; exact harmonic functions | done |
 
 ## Development
 

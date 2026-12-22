@@ -23,6 +23,7 @@ const MAX_STEPS_PER_FRAME = 2000;
  * measure      (config, profile) -> convergence rows
  * redraw       optional (run), for drawings of the lab's own
  * plane        true where the state is a field over the unit square
+ * drawable     false where there is no start to draw
  */
 export function startLab({
   shapes = INITIAL,
@@ -37,6 +38,7 @@ export function startLab({
   redraw = () => {},
   // A lab over a square draws fields, not lines, and paints with a brush.
   plane = false,
+  drawable = true,
 }) {
   const $ = (id) => document.getElementById(id);
   const form = $('controls');
@@ -167,6 +169,7 @@ export function startLab({
   }
 
   profileCanvas.addEventListener('pointerdown', (event) => {
+    if (!drawable) return;
     setPlaying(false);
     const { initial } = run.config;
     // On a square a drawing starts from nothing.
