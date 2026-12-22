@@ -22,3 +22,4 @@
 - [Wave equation](wave.md)
 - [Advection equation](advection.md)
 - [Burgers equation](burgers.md)
+- [Telegraph equation](telegraph.md)

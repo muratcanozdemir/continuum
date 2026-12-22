@@ -6,6 +6,7 @@ import { convergence as heat } from '../doc/lab/heat/convergence.mjs';
 import { convergence as wave } from '../doc/lab/wave/convergence.mjs';
 import { convergence as advection } from '../doc/lab/advection/convergence.mjs';
 import { convergence as burgers } from '../doc/lab/burgers/convergence.mjs';
+import { convergence as telegraph } from '../doc/lab/telegraph/convergence.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -42,6 +43,13 @@ export const TABLES = {
       ['Godunov', 'Lax-Friedrichs', 'MacCormack'],
       ['godunov', 'rusanov', 'maccormack'].map((scheme) =>
         burgers({ scheme, profile: INITIAL.gaussian.f, boundary: 'periodic', length: 1, time: 0.06 }),
+      ),
+    ),
+  'telegraph.md': () =>
+    markdown(
+      ['Leapfrog', 'Average acceleration'],
+      ['leapfrog', 'average-acceleration'].map((scheme) =>
+        telegraph({ scheme, profile: INITIAL.gaussian.f, motion: 'right', boundary: 'open', length: 1, speed: 0.5, a: 0.3, b: 0, time: 1 }),
       ),
     ),
 };

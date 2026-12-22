@@ -317,3 +317,31 @@ lab('burgers', async ({ run, text, click, set, until, shot }) => {
   assert.ok(Math.abs(Number(await text('order')) - 1) < 0.15);
   await shot('convergence');
 });
+
+lab('telegraph', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /tail/);
+  const energy = Number(await text('energy'));
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.6`);
+  await click('play');
+  assert.ok(Number(await text('energy')) < energy, 'the wires lose energy');
+  assert.ok(Number(await text('error')) < 1e-2);
+  await shot('running');
+  await set('G', 0.6);
+  assert.match(await text('status'), /Distortionless/);
+  await set('courant', 1.2);
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'average-acceleration');
+  for (const boundary of ['short', 'periodic', 'open']) {
+    await set('boundary', boundary);
+    await click('step');
+    assert.equal(await text('steps'), '1', boundary);
+  }
+  await set('courant', 0.8);
+  await set('scheme', 'leapfrog');
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 5);
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});
