@@ -422,3 +422,24 @@ lab('klein-gordon', async ({ run, text, click, set, until, shot }) => {
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
+
+lab('sine-gordon', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /exact/);
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 4`);
+  await click('play');
+  assert.ok(Number(await text('error')) < 0.05);
+  await shot('running');
+  for (const initial of ['breather', 'collision', 'repulsion', 'lump']) {
+    await set('initial', initial);
+    await click('step');
+    assert.equal(await text('steps'), '1', initial);
+  }
+  assert.match(await text('status'), /Runge-Kutta/);
+  await set('courant', 1.2);
+  assert.match(await text('status'), /^Unstable/);
+  await set('courant', 0.8);
+  await set('initial', 'kink');
+  await click('refine');
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+});

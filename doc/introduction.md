@@ -14,6 +14,7 @@ and a page that explains both. Everything runs in the browser.
 | Fisher-KPP | [Fisher-KPP equation](fisher.md) | [Lab](lab/fisher/index.html) |
 | Allen-Cahn | [Allen-Cahn equation](allen-cahn.md) | [Lab](lab/allen-cahn/index.html) |
 | Klein-Gordon | [Klein-Gordon equation](klein-gordon.md) | [Lab](lab/klein-gordon/index.html) |
+| Sine-Gordon | [Sine-Gordon equation](sine-gordon.md) | [Lab](lab/sine-gordon/index.html) |
 
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution

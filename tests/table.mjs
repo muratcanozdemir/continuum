@@ -11,6 +11,7 @@ import { converge } from '../doc/lab/problem.mjs';
 import { problem as fisher } from '../doc/lab/fisher/problem.mjs';
 import { problem as p_allen_cahn } from '../doc/lab/allen-cahn/problem.mjs';
 import { problem as p_klein_gordon } from '../doc/lab/klein-gordon/problem.mjs';
+import { problem as p_sine_gordon } from '../doc/lab/sine-gordon/problem.mjs';
 import { INITIAL } from '../doc/lab/initial.mjs';
 
 export const TABLE = /(<!-- convergence table -->\n)([\s\S]*?)(<!-- end convergence table -->)/;
@@ -70,6 +71,11 @@ export const TABLES = {
     markdown(
       ['Leapfrog', 'Average acceleration'],
       ['leapfrog', 'average-acceleration'].map((scheme) => converge(p_klein_gordon, { scheme,  }, 1, [64, 128, 256, 512])),
+    ),
+  'sine-gordon.md': () =>
+    markdown(
+      ['Leapfrog', 'Semi-implicit'],
+      ['leapfrog', 'semi-implicit'].map((scheme) => converge(p_sine_gordon, { scheme,  }, 4, [100, 200, 400, 800])),
     ),
 };
 
