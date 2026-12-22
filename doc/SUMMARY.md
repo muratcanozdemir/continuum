@@ -14,6 +14,7 @@
 - [Iterative solvers](iterative.md)
 - [Staggered grids](staggered.md)
 - [Finite elements](finite_elements.md)
+- [The method of characteristics](characteristics.md)
 - [Measuring convergence](convergence.md)
 
 # Equations

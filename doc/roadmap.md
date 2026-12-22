@@ -17,6 +17,7 @@ equation, its lab.
 - [x] [Grids in two dimensions](grids.md): the Laplacian and alternating directions
 - [x] [Iterative solvers](iterative.md): over-relaxation, conjugate gradients, multigrid
 - [x] [Staggered grids](staggered.md)
+- [x] [The method of characteristics](characteristics.md): semi-Lagrangian stepping
 - [x] [Finite elements](finite_elements.md), in one dimension; the plate capstone extends them to two
 
 ## Equations

@@ -51,7 +51,10 @@ import { study as paths } from '../doc/lab/geodesics/problem.mjs';
 
 import { study as together } from '../doc/lab/gaussian/panels.mjs';
 
+import { study as traced } from '../doc/lab/characteristics.mjs';
+
 export const TABLES = {
+  'characteristics.md': () => markdown(['Linear', 'Cubic'], ['linear', 'cubic'].map((order) => traced(order))),
   'gaussian.md': () =>
     [
       '| Equation | 128 cells | 256 cells |',
