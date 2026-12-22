@@ -1,0 +1,48 @@
+// Every lab, in the families of the roadmap and in the order they are listed.
+// The pages that move between labs and the lists of them follow this.
+
+export const FAMILIES = [
+  { name: 'Diffusion', labs: [['heat', 'Heat equation'], ['fokker-planck', 'Fokker-Planck equation'], ['black-scholes', 'Black-Scholes equation']] },
+  {
+    name: 'Waves',
+    labs: [['wave', 'Wave equation'], ['membrane', 'Vibrating membrane'], ['telegraph', 'Telegraph equation'], ['klein-gordon', 'Klein-Gordon equation']],
+  },
+  { name: 'Transport', labs: [['advection', 'Advection equation'], ['continuity', 'Continuity equation']] },
+  {
+    name: 'Nonlinear waves and fronts',
+    labs: [
+      ['burgers', 'Burgers equation'],
+      ['kdv', 'Korteweg-de Vries equation'],
+      ['sine-gordon', 'Sine-Gordon equation'],
+      ['eikonal', 'Eikonal equation'],
+      ['hamilton-jacobi', 'Hamilton-Jacobi equation'],
+    ],
+  },
+  {
+    name: 'Reaction and diffusion',
+    labs: [['fisher', 'Fisher-KPP equation'], ['allen-cahn', 'Allen-Cahn equation'], ['gray-scott', 'Gray-Scott equations'], ['cahn-hilliard', 'Cahn-Hilliard equation']],
+  },
+  {
+    name: 'Equilibrium',
+    labs: [
+      ['laplace', "Laplace's equation"],
+      ['poisson', "Poisson's equation"],
+      ['helmholtz', 'Helmholtz equation'],
+      ['biharmonic', 'Biharmonic equation'],
+      ['monge-ampere', 'Monge-Ampère equation'],
+    ],
+  },
+  {
+    name: 'Capstones',
+    labs: [
+      ['shallow-water', 'Shallow water equations'],
+      ['navier-stokes', 'Navier-Stokes and Euler equations'],
+      ['maxwell', "Maxwell's equations"],
+      ['schrodinger', 'Schrödinger equation'],
+      ['dirac', 'Dirac equation'],
+      ['elasticity', 'Elasticity'],
+      ['geodesics', 'Geodesics'],
+      ['gaussian', 'One Gaussian, many equations'],
+    ],
+  },
+];

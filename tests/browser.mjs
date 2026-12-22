@@ -118,6 +118,10 @@ function lab(name, drive) {
     if (process.env.SITE) {
       assert.equal(await run(`fetch('../../${name}.html').then((r) => r.status)`), 200, 'the link to the book page');
     }
+    assert.equal(await run(`document.querySelector('nav a[href="../index.html"]').textContent`), 'All labs');
+    for (const href of await run(`[...document.querySelectorAll('nav a')].map((a) => a.href)`)) {
+      assert.equal((await fetch(href)).status, 200, href);
+    }
     await drive({ send, run, text, click, set, until, shot: (what) => shot(`${name}-${what}`) });
     await size(360, 800);
     await run(`window.dispatchEvent(new Event('resize'))`);

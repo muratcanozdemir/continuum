@@ -107,3 +107,22 @@ test('the tables of the front pages name each page as the summary does', () => {
     assert.ok(names(short, title), `introduction.md: ${short}`);
   }
 });
+
+test('every list of labs follows the catalogue', async () => {
+  const { FAMILIES } = await import('../doc/lab/catalogue.mjs');
+  const labs = FAMILIES.flatMap((family) => family.labs);
+  const folders = readdirSync(lab, { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  assert.deepEqual(labs.map(([slug]) => slug).sort(), folders.map((entry) => entry.name).sort());
+
+  const slugs = labs.map(([slug]) => slug);
+  const found = (text, pattern) => [...text.matchAll(pattern)].map(([, slug]) => slug);
+  assert.deepEqual(found(source('index.html'), /href="([\w-]+)\/index\.html"/g), slugs, 'the list of labs');
+  assert.deepEqual(found(readFileSync(join(root, 'README.md'), 'utf8'), /^\| \[[^\]]+\]\(doc\/([\w-]+)\.md\)/gm).slice(-slugs.length), slugs, 'README.md');
+  assert.deepEqual(found(read('introduction.md'), /\(lab\/([\w-]+)\/index\.html\)/g), slugs, 'introduction.md');
+
+  const titles = summary();
+  for (const [slug, title] of labs) {
+    assert.equal(titles.get(slug), title, slug);
+    assert.ok(source(join(slug, 'index.html')).includes('src="../nav.mjs"'), `${slug} has no way to the others`);
+  }
+});
