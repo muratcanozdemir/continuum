@@ -5,6 +5,7 @@ import { INITIAL, interpolate, sample } from './initial.mjs';
 import { observedOrder } from './measure.mjs';
 import { drawConvergence, drawField, drawMesh, drawPaths, drawProfile, drawRod, profileScale } from './plot.mjs';
 import { DRAWN, brush, samplePlane } from './plane.mjs';
+import { keepInAddress } from './url.mjs';
 
 const DRAWN_NODES = 128;
 const MAX_STEPS_PER_FRAME = 2000;
@@ -183,6 +184,7 @@ export function startLab({
     // On a square a drawing starts from nothing.
     drawn = initial === 'drawn' ? drawn : plane ? samplePlane(() => 0, DRAWN) : sample(shapes[initial].f, DRAWN_NODES);
     form.elements.initial.value = 'drawn';
+    address.remember();
     profileCanvas.setPointerCapture(event.pointerId);
     stroke = null;
     paint(event);
@@ -200,8 +202,19 @@ export function startLab({
     if (element) element.value = element.dataset.log === undefined ? initial : Math.log10(initial);
   }
 
+  const address = keepInAddress(form);
+  address.restore();
+  // A link to other settings of the same lab does not load the page again.
+  window.addEventListener('hashchange', () => {
+    setPlaying(false);
+    address.restore();
+    forget();
+    reset();
+  });
+
   form.addEventListener('submit', (event) => event.preventDefault());
   form.addEventListener('input', (event) => {
+    address.remember();
     if (event.target.name === 'speed') return;
     if (value('initial') === 'drawn' && drawn === null) drawn = new Float64Array(plane ? (DRAWN + 1) ** 2 : DRAWN_NODES + 1);
     forget();

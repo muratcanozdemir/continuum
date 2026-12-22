@@ -6,6 +6,9 @@ and a page that explains both. No dependencies; everything runs in the browser.
 
 **Read and play:** <https://muratcanozdemir.github.io/continuum/>
 
+A lab's settings are kept in its address, so a link can open it in a chosen state:
+for example, the [heat equation going unstable](https://muratcanozdemir.github.io/continuum/lab/heat/index.html#initial=box&r=-0.097).
+
 Built as parts that fit together: foundations, then equations, then capstones
 made from both. [The roadmap](doc/roadmap.md) lists all of them.
 

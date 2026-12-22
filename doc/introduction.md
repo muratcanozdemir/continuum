@@ -70,6 +70,9 @@ and a page that explains both. Everything runs in the browser.
 | Geodesics | [Geodesics](geodesics.md) | [Lab](lab/geodesics/index.html) |
 | One Gaussian, many equations | [One Gaussian, many equations](gaussian.md) | [Lab](lab/gaussian/index.html) |
 
+A lab's settings are kept in its address, so a copied link opens it as you left
+it. A start you have drawn is not kept.
+
 For every equation the aim is to expose the initial and boundary conditions, the
 domain, the physical parameters, the evolution in time, the analytical solution
 beside the numerical one, and the method's stability and convergence.
