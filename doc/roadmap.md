@@ -93,4 +93,4 @@ Working back from noisy measurements to their cause, with
 
 - [x] [Heat backwards](heat-backwards.md): the start, from a later temperature
 - [x] [A hidden source](hidden-source.md), from a few sensors
-- [ ] An unknown material: the conductivity, from the temperature
+- [x] [An unknown material](conductivity.md): the conductivity, from the temperature

@@ -73,8 +73,16 @@ import { study as shapes } from '../doc/lab/domains/problem.mjs';
 import { study as inverted } from '../doc/lab/inverse.mjs';
 import { study as reversed } from '../doc/lab/heat-backwards/problem.mjs';
 import { study as located } from '../doc/lab/hidden-source/problem.mjs';
+import { study as materials } from '../doc/lab/conductivity/problem.mjs';
 
 export const TABLES = {
+  'conductivity.md': () =>
+    [
+      '| Method | Wave | Wave, two experiments | Layer, two experiments | Poor patch, right end 0.25 |',
+      '|---|---|---|---|---|',
+      ...materials().map(({ label, errors }) => `| ${label} | ${errors.map((e) => (e < 100 ? e.toFixed(3) : 'off the scale')).join(' | ')} |`),
+      '',
+    ].join('\n'),
   'hidden-source.md': () =>
     [
       '| Sensors | Two sources, Tikhonov | Two, sparsity | Three, Tikhonov | Three, sparsity |',

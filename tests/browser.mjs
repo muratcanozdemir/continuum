@@ -1196,3 +1196,27 @@ lab('hidden-source', async ({ run, text, click, set, until, shot }) => {
   await run(`location.hash = 'initial=one&sensors=9'`);
   await until(`document.getElementById('sparse-found').textContent === '1 of 1'`);
 });
+
+lab('conductivity', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /shaded/);
+  const level = parseFloat(await text('error'));
+  assert.ok(level < 4);
+  await shot('running');
+  await set('experiment', 'both');
+  assert.match(await text('status'), /two experiments/);
+  assert.ok(parseFloat(await text('error')) < level);
+  await set('method', 'newton');
+  assert.match(await text('status'), /Unregularised/);
+  assert.equal(await run(`document.getElementById('controls').elements.factor.disabled`), true);
+  await set('initial', 'blind');
+  await set('experiment', 'tilted');
+  assert.match(await text('status'), /Lost/);
+  await set('method', 'divide');
+  assert.equal(await text('misfit'), '-');
+  await set('method', 'marquardt');
+  assert.equal(await run(`document.getElementById('controls').elements.factor.disabled`), false);
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
+  await run(`location.hash = 'initial=layer&method=newton-smooth'`);
+  await until(`document.getElementById('passes').textContent === '15'`);
+});

@@ -113,6 +113,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 |---|---|
 | [Heat backwards](doc/heat-backwards.md) | the start from a noisy later temperature; why it is lost and eight ways to regain some of it; the wave equation for contrast |
 | [Hidden sources](doc/hidden-source.md) | heat sources from a few sensors; smallest against sparsest; where the sensors must be |
+| [Unknown materials](doc/conductivity.md) | the conductivity of a rod from its temperature; adjoint gradients, Gauss-Newton and Levenberg-Marquardt; where the data say nothing |
 
 ## Development
 
