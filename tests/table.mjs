@@ -65,7 +65,11 @@ import { study as streams } from '../doc/lab/kelvin-helmholtz/problem.mjs';
 
 import { study as gridded, trained } from '../doc/lab/neural-network/problem.mjs';
 
+import { study as collisions } from '../doc/lab/lattice-flow/problem.mjs';
+
 export const TABLES = {
+  'lattice-flow.md': () =>
+    markdown(['Regularised', 'BGK', 'Two relaxation times'], ['regularised', 'bgk', 'two-times'].map((collision) => collisions({ collision }))),
   'neural-network.md': () =>
     [
       '| Method | Numbers to find | Max error |',

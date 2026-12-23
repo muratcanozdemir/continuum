@@ -37,6 +37,7 @@ export const FAMILIES = [
     labs: [
       ['shallow-water', 'Shallow water equations'], ['gas-dynamics', 'Gas dynamics'], ['kelvin-helmholtz', 'Kelvin-Helmholtz instability'],
       ['navier-stokes', 'Navier-Stokes and Euler equations'],
+      ['lattice-flow', 'Lattice Boltzmann flow'],
       ['maxwell', "Maxwell's equations"],
       ['schrodinger', 'Schrödinger equation'],
       ['dirac', 'Dirac equation'],
