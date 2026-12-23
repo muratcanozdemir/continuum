@@ -14,6 +14,7 @@
 - [Iterative solvers](iterative.md)
 - [Staggered grids](staggered.md)
 - [Finite elements](finite_elements.md)
+- [Triangles](triangles.md)
 - [The method of characteristics](characteristics.md)
 - [Lattice Boltzmann](lattice_boltzmann.md)
 - [Measuring convergence](convergence.md)
@@ -57,6 +58,7 @@
 
 - [Laplace's equation](laplace.md)
 - [Poisson's equation](poisson.md)
+- [Poisson on other domains](domains.md)
 - [Helmholtz equation](helmholtz.md)
 - [Biharmonic equation](biharmonic.md)
 - [Monge-Ampère equation](monge-ampere.md)

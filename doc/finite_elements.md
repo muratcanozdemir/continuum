@@ -36,8 +36,8 @@ const u = solve(nodes, { f: () => 2 });
 nodes.forEach((x, i) => assert.ok(Math.abs(u[i] - x * (1 - x)) < 1e-12));
 ```
 
-The [elasticity](elasticity.md) capstone takes the same idea to two dimensions,
-with bilinear squares in place of hats.
+In two dimensions the hats can stand on [triangles](triangles.md), which fit any
+shape; the [elasticity](elasticity.md) capstone uses bilinear squares instead.
 
 Between the nodes the answer is a straight line, so there the error is second
 order in `h`, and its slope only first order. Nodes may be crowded where the

@@ -3,7 +3,7 @@
 
 import { INITIAL, interpolate, sample } from './initial.mjs';
 import { observedOrder } from './measure.mjs';
-import { drawConvergence, drawField, drawMesh, drawPaths, drawProfile, drawRod, profileScale } from './plot.mjs';
+import { drawConvergence, drawField, drawMesh, drawPaths, drawProfile, drawRod, drawTriangles, profileScale } from './plot.mjs';
 import { DRAWN, brush, samplePlane } from './plane.mjs';
 import { keepInAddress } from './url.mjs';
 
@@ -66,6 +66,9 @@ export function startLab({
     if (run.picture) {
       // A path is not a state along a line: the lab says what to draw.
       drawPaths(profileCanvas, run.picture(run.u));
+    } else if (run.triangles) {
+      drawTriangles(profileCanvas, run.triangles, u, low, high);
+      drawTriangles($('rod'), run.triangles, reference, low, high);
     } else if (run.mesh) {
       // A body that moves is drawn where it now is.
       for (const [id, state, values] of [['profile', run.u, u], ['rod', run.reference(), reference]]) {
