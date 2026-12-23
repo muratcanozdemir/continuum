@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stefan problem lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Stefan problem lab</h1>
+  <p>u<sub>t</sub> = u<sub>xx</sub> in water and in ice, and the face between them moves as heat reaches it. <a href="../../stefan.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" role="img" aria-label="Temperature along the line; the shaded part is past the wall as far as the front"></canvas>
+    <canvas id="rod" role="img" aria-label="The line coloured by temperature"></canvas>
+    <p class="legend"><span class="numerical">Numerical</span> <span class="exact">Exact</span> <span class="initial">Start</span> · the shaded part has changed phase</p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Δt</dt><dd id="dt"></dd></div>
+      <div><dt>Front</dt><dd id="front"></dd></div>
+      <div><dt>Exact front</dt><dd id="exact"></dd></div>
+      <div><dt>Max error</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Case <select name="initial"></select></label>
+    <label>Scheme <select name="scheme"></select></label>
+    <label><span>Stefan number = <output id="stefan-value"></output></span>
+      <input name="stefan" type="range" min="0.2" max="5" step="0.2"></label>
+    <label>Time step, in usual steps <select name="step"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></label>
+    <label>Cells <select name="cells"><option>16</option><option>32</option><option selected>64</option><option>128</option></select></label>
+    <label>Speed (time units per second) <select name="speed"><option>0.02</option><option selected>0.1</option><option>0.5</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Run until the front should be at 0.6, on finer and finer grids, and compare where it is.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Error of the front</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="../nav.mjs"></script>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

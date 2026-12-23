@@ -11,6 +11,7 @@ and a page that explains both. Everything runs in the browser.
 | Heat | [Heat equation](heat.md) | [Lab](lab/heat/index.html) |
 | Fokker-Planck | [Fokker-Planck equation](fokker-planck.md) | [Lab](lab/fokker-planck/index.html) |
 | Black-Scholes | [Black-Scholes equation](black-scholes.md) | [Lab](lab/black-scholes/index.html) |
+| Stefan | [Stefan problem](stefan.md) | [Lab](lab/stefan/index.html) |
 
 ## Waves
 

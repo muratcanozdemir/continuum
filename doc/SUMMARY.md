@@ -23,6 +23,7 @@
 - [Heat equation](heat.md)
 - [Fokker-Planck equation](fokker-planck.md)
 - [Black-Scholes equation](black-scholes.md)
+- [Stefan problem](stefan.md)
 
 # Waves
 

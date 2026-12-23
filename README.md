@@ -38,6 +38,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Heat](doc/heat.md) | diffusion; explicit, Crank-Nicolson and backward Euler; three kinds of boundary; stability and convergence |
 | [Fokker-Planck](doc/fokker-planck.md) | probability drifting and spreading; Chang-Cooper finite volumes; exact Ornstein-Uhlenbeck solution |
 | [Black-Scholes](doc/black-scholes.md) | option values; three schemes; the formula and the expectation; ringing at a jump |
+| [Stefan](doc/stefan.md) | melting and freezing, where the boundary is itself unknown; enthalpy and front-tracking methods; Neumann’s exact solution |
 
 ### Waves
 
