@@ -1,7 +1,7 @@
 # Continuum
 
 Interactive demonstrations of partial differential equations, each with the
-numerical method that solves it, an exact solution to check the method against,
+numerical method that solves it, an exact or independent reference to check the method against,
 and a page that explains both. Everything runs in the browser.
 
 ## Diffusion
@@ -79,5 +79,5 @@ A lab's settings are kept in its address, so a copied link opens it as you left
 it. A start you have drawn is not kept.
 
 For every equation the aim is to expose the initial and boundary conditions, the
-domain, the physical parameters, the evolution in time, the analytical solution
-beside the numerical one, and the method's stability and convergence.
+domain, the physical parameters, the evolution in time, a reference beside the
+numerical solution, and the method's stability and convergence.

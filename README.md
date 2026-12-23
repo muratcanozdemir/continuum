@@ -1,7 +1,7 @@
 # Continuum
 
 Interactive demonstrations of partial differential equations, each with the
-numerical method that solves it, an exact solution to check the method against,
+numerical method that solves it, an exact or independent reference to check the method against,
 and a page that explains both. No dependencies; everything runs in the browser.
 
 **Read and play:** <https://muratcanozdemir.github.io/continuum/>
