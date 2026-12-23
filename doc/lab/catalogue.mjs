@@ -15,7 +15,7 @@ export const FAMILIES = [
       ['kdv', 'Korteweg-de Vries equation'],
       ['sine-gordon', 'Sine-Gordon equation'],
       ['eikonal', 'Eikonal equation'],
-      ['hamilton-jacobi', 'Hamilton-Jacobi equation'],
+      ['hamilton-jacobi', 'Hamilton-Jacobi equation'], ['kuramoto-sivashinsky', 'Kuramoto-Sivashinsky equation'],
     ],
   },
   {

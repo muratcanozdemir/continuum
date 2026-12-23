@@ -55,7 +55,15 @@ import { study as traced } from '../doc/lab/characteristics.mjs';
 
 import { study as lattice } from '../doc/lab/lattice.mjs';
 
+import { study as flames } from '../doc/lab/kuramoto-sivashinsky/problem.mjs';
+
 export const TABLES = {
+  'kuramoto-sivashinsky.md': () =>
+    markdown(
+      ['ETDRK4', 'Crank-Nicolson, Adams-Bashforth'],
+      ['etdrk4', 'cnab2'].map((scheme) => flames({ scheme }, 5, [1, 0.5, 0.25, 0.125, 0.0625])),
+      'Steps to time 5',
+    ),
   'lattice_boltzmann.md': () => markdown(['Velocity'], [lattice(0.8)]),
   'characteristics.md': () => markdown(['Linear', 'Cubic'], ['linear', 'cubic'].map((order) => traced(order))),
   'gaussian.md': () =>
