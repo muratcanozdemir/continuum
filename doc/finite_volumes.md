@@ -26,6 +26,10 @@ A straight line in each cell is second order, and at a jump it overshoots. A
 {{#include lab/finitevolume.mjs:limiters}}
 ```
 
+A law may ask for the slopes to be taken of other quantities than the ones it
+conserves, as [gas dynamics](gas-dynamics.md) does, and may bring a flux of its
+own.
+
 ```js
 {{#include lab/finitevolume.mjs:rate}}
 ```
