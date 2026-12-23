@@ -2,12 +2,13 @@
 // are held at zero, cosines when they are free.
 
 // ANCHOR: modes
+// 160 samples put the edges of the square source, at 0.3 and 0.6, between two.
 /**
  * Projects f(x, y) on the modes and returns evaluate(n, factor): the values at
  * the nodes of an n by n grid of the sum with each mode multiplied by
  * factor(lambda), where -lambda is what the Laplacian multiplies that mode by.
  */
-export function modes(f, { boundary = 'dirichlet', count = 48, samples = 128 } = {}) {
+export function modes(f, { boundary = 'dirichlet', count = 48, samples = 160 } = {}) {
   const free = boundary === 'neumann';
   const shape = (m, x) => (free ? Math.cos(m * Math.PI * x) : Math.sin(m * Math.PI * x));
   const first = free ? 0 : 1;

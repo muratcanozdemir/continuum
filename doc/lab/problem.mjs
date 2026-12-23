@@ -46,6 +46,19 @@ export function simulate(problem, config) {
   });
 }
 
+/**
+ * A study measures the scheme, so it needs a step the scheme can take. Where
+ * the settings are unstable on a grid of n cells, `key` (the Courant number or
+ * the step) starts again from `from` and is halved until they are not. A
+ * scheme that no step makes stable is left as it was set.
+ */
+export function stableConfig(problem, config, n, key, from) {
+  if (problem(config, n).stable) return config;
+  let c = { ...config, [key]: from };
+  for (let i = 0; i < 20 && !problem(c, n).stable; i++) c = { ...c, [key]: c[key] / 2 };
+  return problem(c, n).stable ? c : config;
+}
+
 /** The maximum error at the given time on each grid. */
 export function converge(problem, config, time, grids) {
   return grids.map((n) => {

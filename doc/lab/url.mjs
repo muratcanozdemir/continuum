@@ -18,8 +18,28 @@ function accepts(element, text) {
  */
 export function keepInAddress(form) {
   const initial = new Map(named(form).map((element) => [element.name, element.value]));
+  let again;
+
+  function write() {
+    const changed = new URLSearchParams();
+    for (const element of named(form)) {
+      // A drawing is not kept, so neither is the choice of it.
+      if (element.value !== initial.get(element.name) && element.value !== 'drawn') changed.set(element.name, element.value);
+    }
+    const hash = changed.toString();
+    // Replaced, not pushed: going back leaves the lab, as before.
+    try {
+      history.replaceState(null, '', hash ? `#${hash}` : location.pathname + location.search);
+    } catch {
+      // Some browsers throw when asked too often, as a dragged slider does.
+    }
+    // Others just do nothing. Either way, try again once things are quieter.
+    if (location.hash.slice(1) !== hash) again = setTimeout(write, 1000);
+  }
+
   return {
     restore() {
+      clearTimeout(again);
       const wanted = new URLSearchParams(location.hash.slice(1));
       for (const element of named(form)) {
         const text = wanted.get(element.name);
@@ -27,14 +47,8 @@ export function keepInAddress(form) {
       }
     },
     remember() {
-      const changed = new URLSearchParams();
-      for (const element of named(form)) {
-        // A drawing is not kept, so neither is the choice of it.
-        if (element.value !== initial.get(element.name) && element.value !== 'drawn') changed.set(element.name, element.value);
-      }
-      const hash = changed.toString();
-      // Replaced, not pushed: going back leaves the lab, as before.
-      history.replaceState(null, '', hash ? `#${hash}` : location.pathname + location.search);
+      clearTimeout(again);
+      write();
     },
   };
 }

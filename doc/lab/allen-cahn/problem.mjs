@@ -57,7 +57,8 @@ export function problem(config, n = DEFAULTS.cells) {
     start,
     stable: scheme !== 'explicit' || (D * dt) / dx ** 2 + dt <= 0.5,
     stepper: (s) => stepper({ scheme, D, h, dx, dt: s, boundary }),
-    reference: isWall ? (t) => Float64Array.from({ length: n + 1 }, (_, i) => exact(i * dx, t)) : numerical,
+    // The formula is for the whole line. On a ring the wall meets another.
+    reference: isWall && boundary !== 'periodic' ? (t) => Float64Array.from({ length: n + 1 }, (_, i) => exact(i * dx, t)) : numerical,
     measures: (u) => ({ energy: energy(u, { D, h, dx }) }),
   };
 }

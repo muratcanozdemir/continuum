@@ -1,7 +1,7 @@
 // What the Fisher-KPP lab adds to the shared page.
 
 import { initialChoices, startLab } from '../app.mjs';
-import { converge, simulate } from '../problem.mjs';
+import { converge, simulate, stableConfig } from '../problem.mjs';
 import { minimumSpeed } from './exact.mjs';
 import { SHAPES } from './initial.mjs';
 import { DEFAULTS, problem } from './problem.mjs';
@@ -23,5 +23,5 @@ startLab({
     if (!stable) return { warn, text: 'Unstable: the step is too large for the explicit scheme.' };
     return { warn, text: `Stable. ${speeds}` };
   },
-  measure: (config) => converge(problem, config, 1, [50, 100, 200, 400]),
+  measure: (config) => converge(problem, stableConfig(problem, config, 400, 'step', DEFAULTS.step), 1, [50, 100, 200, 400]),
 });

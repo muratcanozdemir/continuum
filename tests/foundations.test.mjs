@@ -1,6 +1,7 @@
 // The modules that the equations share.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { keepInAddress } from '../doc/lab/url.mjs';
 import { KINDS, secondDifference, solveImplicit } from '../doc/lab/stencil.mjs';
 import { solveCyclic, solveTridiagonal } from '../doc/lab/tridiagonal.mjs';
 import { l1Error, maxError, observedOrder } from '../doc/lab/measure.mjs';
@@ -267,4 +268,29 @@ test('finite elements converge at second order with a varying coefficient', () =
   });
   assert.ok(Math.abs(observedOrder(rows) - 2) < 0.15);
   assert.deepEqual([...elements([0, 0.5, 1], { left: 1, right: 3 })], [1, 2, 3]);
+});
+
+test('the address is written again when a browser refuses it', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const element = { name: 'cells', value: '10' };
+  let refusals = 2;
+  globalThis.location = { hash: '', pathname: '/lab', search: '' };
+  globalThis.history = {
+    replaceState(state, title, url) {
+      // Once by throwing, once by doing nothing.
+      if (refusals-- === 2) throw new Error('SecurityError');
+      if (refusals < 0) location.hash = url.slice(url.indexOf('#'));
+    },
+  };
+  t.after(() => {
+    delete globalThis.location;
+    delete globalThis.history;
+  });
+  const address = keepInAddress({ elements: [element] });
+  element.value = '20';
+  address.remember();
+  assert.equal(location.hash, '');
+  t.mock.timers.tick(1000);
+  t.mock.timers.tick(1000);
+  assert.equal(location.hash, '#cells=20');
 });

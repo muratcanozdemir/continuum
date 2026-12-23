@@ -2,7 +2,7 @@
 // ripple grows, beside how fast theory says it should.
 
 import { startLab } from '../app.mjs';
-import { simulate } from '../problem.mjs';
+import { simulate, stableConfig } from '../problem.mjs';
 import { drawProfile } from '../plot.mjs';
 import { MICHALKE } from './exact.mjs';
 import { CASES } from './initial.mjs';
@@ -91,5 +91,5 @@ startLab({
     const line = run.sizes.map((_, i) => run.sizes[at] + (theory(speed0) * (i - at) * EVERY) / Math.LN10);
     drawProfile(document.getElementById('growth'), { start: line.map(() => NaN), u: run.sizes, reference: line, length: SPAN, low: -3.5, high: -0.5 });
   },
-  measure: (config) => study(config),
+  measure: (config) => study(stableConfig(problem, config, 64, 'courant', DEFAULTS.courant)),
 });

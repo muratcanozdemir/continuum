@@ -49,8 +49,10 @@ where the diffusion does. The explicit step is first order in time and needs
 
 ## What it is checked against
 
-The front, where the start is the front. For any other start there is no formula,
-and the reference is a different method on a finer grid:
+The front, where the start is the front and the line has ends. The formula is
+for the whole line, so on a short domain or with a wide front the ends show up as
+an error that no grid removes. For any other start, and on a ring, the reference
+is a different method on a finer grid:
 
 ```js
 {{#include lab/fisher/exact.mjs:reference}}

@@ -21,8 +21,9 @@ test('every method solves every source', () => {
       const run = simulate(problem, { initial, scheme, cells: 16 });
       run.advance(1500);
       const { residual, error } = run.measure();
-      // A square of source has jumps, which a coarse grid places only roughly.
-      assert.ok(residual < 1e-6 && error < 0.1, `${initial} ${scheme} ${residual} ${error}`);
+      // A square of source has jumps, which a coarse grid places only roughly:
+      // on 16 cells its nodes cover a twelfth more than the square does.
+      assert.ok(residual < 1e-6 && error < 0.12, `${initial} ${scheme} ${residual} ${error}`);
     }
   }
 });
@@ -45,4 +46,16 @@ test('a painted source is solved', () => {
   const run = simulate(problem, { initial: 'drawn', drawn, scheme: 'multigrid' });
   run.advance(30);
   assert.ok(run.measure().error < 0.05 && Math.max(...run.u) > 0.1);
+});
+
+test('the sine modes of a square source are those of the square itself', () => {
+  // The same series, with each coefficient integrated by hand.
+  const c = (m) => (2 * (Math.cos(0.3 * m * Math.PI) - Math.cos(0.6 * m * Math.PI))) / (m * Math.PI);
+  let middle = 0;
+  for (let p = 1; p < 400; p += 2) {
+    for (let q = 1; q < 400; q += 2) {
+      middle += (STRENGTH * c(p) * c(q) * Math.sin((p * Math.PI) / 2) * Math.sin((q * Math.PI) / 2)) / (Math.PI ** 2 * (p * p + q * q));
+    }
+  }
+  near(problem({ initial: 'square' }, 2).reference(0)[4], middle, 0.001, 'middle');
 });

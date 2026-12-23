@@ -18,13 +18,15 @@ export const DEFAULTS = {
 
 export function problem(config, n = DEFAULTS.cells) {
   const { initial, scheme, length, D, r } = { ...DEFAULTS, ...config };
-  const exactFront = initial === 'front';
+  const isFront = initial === 'front';
   // The front's own values are held at fixed ends; a shape of one's own has 0.
   const boundary = { ...DEFAULTS, ...config }.boundary;
+  // The formula is for the whole line. On a ring the front meets itself.
+  const exactFront = isFront && boundary !== 'periodic';
   const profile = initial === 'drawn' ? interpolate(config.drawn) : SHAPES[initial]?.f;
   const exact = front({ D, r });
   const dx = length / n;
-  const start = exactFront ? Float64Array.from({ length: n + 1 }, (_, i) => exact(i * dx, 0)) : sample(profile, n);
+  const start = isFront ? Float64Array.from({ length: n + 1 }, (_, i) => exact(i * dx, 0)) : sample(profile, n);
   if (boundary === 'periodic') start[n] = start[0];
   // The time step shrinks with dx; "step" is its size in units of 1/r at 200 cells.
   const dt = ((config.step ?? DEFAULTS.step) / r) * (200 / n);

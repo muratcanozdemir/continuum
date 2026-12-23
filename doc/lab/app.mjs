@@ -140,7 +140,9 @@ export function startLab({
     measured = rows;
     $('convergence-result').hidden = false;
     drawConvergence($('convergence'), rows);
-    $('order').textContent = observedOrder(rows).toFixed(2);
+    // Errors of rounding alone do not shrink with the grid: no order to report.
+    const exact = rows.slice(-2).every((row) => row.error < 1e-10);
+    $('order').textContent = exact ? 'none, the error is rounding' : observedOrder(rows).toFixed(2);
     $('rows').replaceChildren(
       ...rows.map((row) => {
         const tr = document.createElement('tr');

@@ -49,8 +49,10 @@ Closed ends (no flux) or a ring.
 The split scheme is second order. The semi-implicit one is first order and takes
 any diffusivity. The explicit one needs `D Δt/Δx² + Δt ≤ 1/2`.
 
-With a single wall the reference is the formula; otherwise it is Runge-Kutta on
-a grid twice as fine.
+With a single wall between two ends the reference is the formula. It is exact on
+the whole line, so a wide wall, which feels the ends, leaves an error that no
+grid removes. Otherwise, and on a ring, the reference is Runge-Kutta on a grid
+twice as fine.
 
 ```js
 import assert from 'node:assert/strict';
