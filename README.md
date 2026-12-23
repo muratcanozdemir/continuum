@@ -99,6 +99,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Dirac](doc/dirac.md) | Klein’s paradox, trembling motion and fermion doubling; exact Fourier stepping and two difference schemes |
 | [Elasticity](doc/elasticity.md) | a loaded beam and two kinds of wave with finite elements; locking; beam theory and exact modes |
 | [Geodesics](doc/geodesics.md) | orbits that precess, light that bends and a horizon; exact angles; Euler, leapfrog and Runge-Kutta |
+| [Physics-informed network](doc/neural-network.md) | a neural network trained on the heat equation, against Crank-Nicolson: accuracy, cost and the waves it cannot learn |
 | [One Gaussian, many equations](doc/gaussian.md) | nine of the labs run side by side from one start, each beside its reference |
 
 ## Development

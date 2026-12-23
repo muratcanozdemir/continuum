@@ -63,7 +63,18 @@ import { study as tubes } from '../doc/lab/gas-dynamics/problem.mjs';
 
 import { study as streams } from '../doc/lab/kelvin-helmholtz/problem.mjs';
 
+import { study as gridded, trained } from '../doc/lab/neural-network/problem.mjs';
+
 export const TABLES = {
+  'neural-network.md': () =>
+    [
+      '| Method | Numbers to find | Max error |',
+      '|---|---|---|',
+      ...gridded({}).map((row) => `| Crank-Nicolson, ${row.n} cells | ${row.n - 1} a step | ${row.error.toExponential(2)} |`),
+      ...trained({}, [500, 2000, 5000]).map((row) => `| Network, ${row.steps} steps of training | ${row.unknowns} | ${row.error.toExponential(2)} |`),
+      ...trained({ scheme: 'penalty' }, [5000]).map((row) => `| Network with penalties, ${row.steps} steps | ${row.unknowns} | ${row.error.toExponential(2)} |`),
+      '',
+    ].join('\n'),
   'kelvin-helmholtz.md': () => markdown(['HLLC', 'First order'], ['hllc', 'first-order'].map((scheme) => streams({ scheme }))),
   'gas-dynamics.md': () =>
     markdown(

@@ -659,6 +659,26 @@ lab('kelvin-helmholtz', async ({ run, text, click, set, until, shot }) => {
   assert.ok(Number(await text('order')) > 1.6);
 });
 
+lab('neural-network', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /Press Play/);
+  assert.ok(Number(await text('classical-error')) < 0.01);
+  const before = Number(await text('error'));
+  await set('speed', 1000);
+  await click('play');
+  await until(`Number(document.getElementById('steps').textContent) > 600`);
+  await click('play');
+  assert.ok(Number(await text('error')) < before / 20);
+  await shot('running');
+  await set('width', 8);
+  await set('scheme', 'penalty');
+  await click('step');
+  assert.equal(await text('steps'), '1');
+  assert.equal(await text('weights'), '105');
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.3);
+});
+
 lab('membrane', async ({ send, run, text, click, set, until, shot }) => {
   assert.equal(await text('status'), 'Stable.');
   const picture = () => run(`document.getElementById('profile').toDataURL()`);

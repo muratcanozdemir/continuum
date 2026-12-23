@@ -77,11 +77,8 @@ Equilibrium
 - [x] [Dirac](dirac.md)
 - [x] [Elasticity, moving and static: a loaded beam, from finite elements](elasticity.md)
 - [x] [Einstein: geodesics in a curved spacetime, which is where a browser can start](geodesics.md)
+- [x] [A neural network against a classical solver: accuracy and cost](neural-network.md)
 - [x] [One Gaussian, many equations: the same start under each, side by side](gaussian.md)
-
-## Next
-
-- [ ] A neural network against a classical solver: accuracy and cost
 
 ## Later
 

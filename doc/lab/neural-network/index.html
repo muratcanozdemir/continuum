@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics-informed network lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Physics-informed network lab</h1>
+  <p>A neural network taught the heat equation, beside Crank-Nicolson. <a href="../../neural-network.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <p class="legend">Temperature along the rod at time 0.5</p>
+    <canvas id="profile" role="img" aria-label="Temperature at time 0.5: the network, Crank-Nicolson and the exact solution"></canvas>
+    <canvas id="rod" role="img" aria-label="The network's rod coloured by temperature"></canvas>
+    <p class="legend"><span class="numerical">Network</span> <span class="exact">Exact</span> <span class="initial">Crank-Nicolson</span></p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Training steps</dt><dd id="steps"></dd></div>
+      <div><dt>Network: max error</dt><dd id="error"></dd></div>
+      <div><dt>weights</dt><dd id="weights"></dd></div>
+      <div><dt>time training</dt><dd id="spent"></dd></div>
+      <div><dt>Crank-Nicolson: max error</dt><dd id="classical-error"></dd></div>
+      <div><dt>unknowns a step</dt><dd id="unknowns"></dd></div>
+      <div><dt>time</dt><dd id="classical-time"></dd></div>
+    </dl>
+    <p class="legend">The network's error: the rod across, time from 0 to 1 upwards. Red is too high, blue too low.</p>
+    <canvas id="errors" class="history" role="img" aria-label="The network's error over position and time"></canvas>
+    <p class="legend">The loss, as a power of ten, against training steps</p>
+    <canvas id="losses" class="second" role="img" aria-label="The loss falling as the network trains"></canvas>
+  </section>
+  <form id="controls">
+    <label>Start <select name="initial"></select></label>
+    <label>Network <select name="scheme"></select></label>
+    <label>Units in each layer <select name="width"><option>8</option><option selected>16</option><option>32</option></select></label>
+    <label>Learning rate <select name="rate"><option>0.001</option><option>0.003</option><option selected>0.01</option><option>0.03</option><option>0.1</option></select></label>
+    <label>Cells for Crank-Nicolson <select name="cells"><option>16</option><option selected>32</option><option>64</option><option>128</option></select></label>
+    <label>Speed (training steps per second) <select name="speed"><option>100</option><option selected>300</option><option>1000</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Crank-Nicolson to time 0.5 on finer and finer grids. A network has no grid to refine: watch its loss instead.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Max error</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="../nav.mjs"></script>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>
