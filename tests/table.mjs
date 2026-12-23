@@ -61,7 +61,10 @@ import { study as melting } from '../doc/lab/stefan/problem.mjs';
 
 import { study as tubes } from '../doc/lab/gas-dynamics/problem.mjs';
 
+import { study as streams } from '../doc/lab/kelvin-helmholtz/problem.mjs';
+
 export const TABLES = {
+  'kelvin-helmholtz.md': () => markdown(['HLLC', 'First order'], ['hllc', 'first-order'].map((scheme) => streams({ scheme }))),
   'gas-dynamics.md': () =>
     markdown(
       ['Sod, HLLC', 'Sod, first order', 'Ripple, HLLC'],

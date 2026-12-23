@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelvin-Helmholtz instability lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Kelvin-Helmholtz instability lab</h1>
+  <p>Two streams of gas slide past one another, and the face between them rolls up. <a href="../../kelvin-helmholtz.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" class="plane" role="img" aria-label="The dye carried by the middle stream, or the density of the ripple"></canvas>
+    <p class="legend">Reference</p>
+    <canvas id="rod" class="plane-small" role="img" aria-label="The start, or the exact density"></canvas>
+    <p class="legend">Above: the computed flow, coloured by its dye. <output id="below"></output></p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Δt</dt><dd id="dt"></dd></div>
+      <div><dt>Mass</dt><dd id="mass"></dd></div>
+      <div><dt>Dye</dt><dd id="dye"></dd></div>
+      <div><dt>Growth rate</dt><dd id="rate"></dd></div>
+      <div><dt>Theory</dt><dd id="theory"></dd></div>
+      <div><dt>Mean error in density</dt><dd id="error"></dd></div>
+    </dl>
+    <div id="growth-panel">
+      <p class="legend">Size of the first ripple, as a power of ten, against time</p>
+      <canvas id="growth" class="second" role="img" aria-label="Growth of the ripple beside the theory's straight line"></canvas>
+      <p class="legend"><span class="numerical">Computed</span> <span class="exact">Michalke's rate</span></p>
+    </div>
+  </section>
+  <form id="controls">
+    <label>Start <select name="initial"></select></label>
+    <label>Scheme <select name="scheme"></select></label>
+    <label><span>Speed of each stream = <output id="speed0-value"></output></span>
+      <input name="speed0" type="range" min="0.1" max="0.5" step="0.05"></label>
+    <label><span>Courant number C = <output id="courant-value"></output></span>
+      <input name="courant" type="range" min="0.1" max="3" step="0.1"></label>
+    <label>Cells a side <select name="cells"><option>32</option><option selected>64</option><option>128</option></select></label>
+    <label>Speed (time units per second) <select name="speed"><option>0.25</option><option selected>1</option><option>4</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Carry the ripple of density to time 0.5 on finer and finer grids and compare each with the exact solution.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells a side</th><th>Steps</th><th>Mean error in density</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="../nav.mjs"></script>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

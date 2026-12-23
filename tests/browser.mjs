@@ -633,6 +633,32 @@ lab('gas-dynamics', async ({ run, text, click, set, until, shot }) => {
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.3);
 });
 
+lab('kelvin-helmholtz', async ({ run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  const picture = () => run(`document.getElementById('profile').toDataURL()`);
+  const before = await picture();
+  const dye = Number(await text('dye'));
+  await set('speed', 4);
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 3.5`);
+  await click('play');
+  assert.notEqual(await picture(), before);
+  assert.ok(Math.abs(Number(await text('dye')) - dye) < 1e-3);
+  assert.ok(Math.abs(Number(await text('rate')) / Number(await text('theory')) - 1) < 0.1);
+  await shot('running');
+  await set('initial', 'ripple');
+  await click('step');
+  assert.ok(Number(await text('error')) < 0.01);
+  assert.equal(await run(`document.getElementById('growth-panel').hidden`), true);
+  await set('courant', 3);
+  assert.match(await text('status'), /^Unstable/);
+  await set('courant', 0.8);
+  await set('cells', 32);
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 3);
+  assert.ok(Number(await text('order')) > 1.6);
+});
+
 lab('membrane', async ({ send, run, text, click, set, until, shot }) => {
   assert.equal(await text('status'), 'Stable.');
   const picture = () => run(`document.getElementById('profile').toDataURL()`);
