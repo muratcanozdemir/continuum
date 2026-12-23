@@ -15,7 +15,9 @@ Hold the option and sell `V_S` shares against it. To first order the portfolio n
 longer depends on which way the price moves, so it must earn what money in the
 bank earns. That sentence, with the price taken to move as a geometric Brownian
 motion, gives the equation. It assumes constant `σ` and `r`, no dividends, no
-costs, trading at every instant, and exercise only at expiry.
+costs, trading at every instant, and exercise only at expiry. An option that may
+be exercised earlier is an [American option](american-options.md). The code below
+also takes a dividend yield, which that page uses and this one leaves at zero.
 
 It is a [heat equation](heat.md) in disguise: in `log S`, with the drift and the
 discounting taken out. Time runs from expiry backwards, so the payoff is the

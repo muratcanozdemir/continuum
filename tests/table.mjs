@@ -14,6 +14,7 @@ import { problem as p_klein_gordon } from '../doc/lab/klein-gordon/problem.mjs';
 import { problem as p_sine_gordon } from '../doc/lab/sine-gordon/problem.mjs';
 import { problem as p_fokker_planck } from '../doc/lab/fokker-planck/problem.mjs';
 import { problem as p_black_scholes } from '../doc/lab/black-scholes/problem.mjs';
+import { problem as p_american } from '../doc/lab/american-options/problem.mjs';
 import { problem as p_continuity } from '../doc/lab/continuity/problem.mjs';
 import { problem as p_kdv } from '../doc/lab/kdv/problem.mjs';
 import { problem as p_membrane } from '../doc/lab/membrane/problem.mjs';
@@ -186,6 +187,11 @@ export const TABLES = {
     markdown(
       ['Crank-Nicolson', 'Implicit'],
       ['crank-nicolson', 'implicit'].map((scheme) => converge(p_black_scholes, { scheme,  }, 1, [40, 80, 160, 320])),
+    ),
+  'american-options.md': () =>
+    markdown(
+      ['Brennan-Schwartz', 'Implicit', 'Solve, then raise'],
+      ['brennan-schwartz', 'brennan-schwartz-implicit', 'raise'].map((scheme) => converge(p_american, { scheme }, 1, [40, 80, 160, 320])),
     ),
   'continuity.md': () =>
     markdown(

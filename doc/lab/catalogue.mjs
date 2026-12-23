@@ -2,7 +2,7 @@
 // The pages that move between labs and the lists of them follow this.
 
 export const FAMILIES = [
-  { name: 'Diffusion', labs: [['heat', 'Heat equation'], ['fokker-planck', 'Fokker-Planck equation'], ['black-scholes', 'Black-Scholes equation'], ['stefan', 'Stefan problem']] },
+  { name: 'Diffusion', labs: [['heat', 'Heat equation'], ['fokker-planck', 'Fokker-Planck equation'], ['black-scholes', 'Black-Scholes equation'], ['american-options', 'American options'], ['stefan', 'Stefan problem']] },
   {
     name: 'Waves',
     labs: [['wave', 'Wave equation'], ['membrane', 'Vibrating membrane'], ['telegraph', 'Telegraph equation'], ['klein-gordon', 'Klein-Gordon equation']],

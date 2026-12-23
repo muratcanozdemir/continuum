@@ -1,6 +1,8 @@
 // Black-Scholes, run backwards from expiry: with tau the time left,
 //
-//   V_tau = sigma^2 S^2 V_SS / 2 + r S V_S - r V     on 0 <= S <= top
+//   V_tau = sigma^2 S^2 V_SS / 2 + (r - q) S V_S - r V     on 0 <= S <= top
+//
+// where q is the share's dividend yield, 0 unless given.
 
 import { solveTridiagonal } from '../tridiagonal.mjs';
 
@@ -8,13 +10,13 @@ export const SCHEMES = { explicit: 0, 'crank-nicolson': 0.5, implicit: 1 };
 
 // ANCHOR: operator
 /** The right side as three diagonals, by centred differences on nodes S = i h. */
-export function operator(n, h, { sigma, rate }) {
+export function operator(n, h, { sigma, rate, dividend = 0 }) {
   const lower = new Float64Array(n + 1);
   const diag = new Float64Array(n + 1);
   const upper = new Float64Array(n + 1);
   for (let i = 1; i < n; i++) {
     const spread = (sigma * sigma * i * i) / 2;
-    const drift = (rate * i) / 2;
+    const drift = ((rate - dividend) * i) / 2;
     lower[i] = spread - drift;
     diag[i] = -2 * spread - rate;
     upper[i] = spread + drift;
