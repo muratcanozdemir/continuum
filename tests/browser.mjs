@@ -608,6 +608,31 @@ lab('stefan', async ({ run, text, click, set, until, shot }) => {
   assert.ok(Number(await text('order')) > 1.3);
 });
 
+lab('gas-dynamics', async ({ run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  const mass = Number(await text('mass'));
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.15`);
+  await click('play');
+  assert.ok(Math.abs(Number(await text('mass')) - mass) < 1e-6);
+  assert.ok(Number(await text('error')) < 0.01);
+  await shot('running');
+  for (const initial of ['parting', 'strong', 'wave']) {
+    await set('initial', initial);
+    await click('step');
+    assert.equal(await text('status'), 'Stable.');
+  }
+  await set('courant', 3);
+  assert.match(await text('status'), /^Unstable/);
+  await set('speed', 0.5);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('courant', 0.8);
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.3);
+});
+
 lab('membrane', async ({ send, run, text, click, set, until, shot }) => {
   assert.equal(await text('status'), 'Stable.');
   const picture = () => run(`document.getElementById('profile').toDataURL()`);

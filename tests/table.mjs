@@ -59,7 +59,14 @@ import { study as flames } from '../doc/lab/kuramoto-sivashinsky/problem.mjs';
 
 import { study as melting } from '../doc/lab/stefan/problem.mjs';
 
+import { study as tubes } from '../doc/lab/gas-dynamics/problem.mjs';
+
 export const TABLES = {
+  'gas-dynamics.md': () =>
+    markdown(
+      ['Sod, HLLC', 'Sod, first order', 'Ripple, HLLC'],
+      [['sod', 'hllc'], ['sod', 'first-order'], ['wave', 'hllc']].map(([initial, scheme]) => tubes({ initial, scheme })),
+    ),
   'stefan.md': () =>
     markdown(['Enthalpy, explicit', 'Enthalpy, implicit', 'Front tracking'], ['enthalpy', 'enthalpy-implicit', 'tracking'].map((scheme) => melting({ scheme }))),
   'kuramoto-sivashinsky.md': () =>
