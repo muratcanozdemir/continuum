@@ -22,7 +22,8 @@ const MAX_STEPS_PER_FRAME = 2000;
  * describe     (run) -> { text, warn }; also shows what depends on the controls
  * readouts     run -> { id of an element: text }
  * measure      (config, profile) -> convergence rows
- * redraw       optional (run), for drawings of the lab's own
+ * redraw       optional (run), for drawings of the lab's own, on each reset
+ * frame        optional (run), for those that change as it runs
  * plane        true where the state is a field over the unit square
  * drawable     false where there is no start to draw
  */
@@ -37,6 +38,7 @@ export function startLab({
   readouts = plainReadouts,
   measure,
   redraw = () => {},
+  frame = () => {},
   // A lab over a square draws fields, not lines, and paints with a brush.
   plane = false,
   drawable = true,
@@ -77,6 +79,7 @@ export function startLab({
       drawRod($('rod'), u, low, high);
     }
     for (const [id, text] of Object.entries(readouts(run))) $(id).textContent = text;
+    frame(run);
   }
 
   function status() {
