@@ -107,6 +107,12 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Physics-informed network](doc/neural-network.md) | a neural network trained on the heat equation, against Crank-Nicolson: accuracy, cost and the waves it cannot learn |
 | [One Gaussian, many equations](doc/gaussian.md) | nine of the labs run side by side from one start, each beside its reference |
 
+### Inverse problems
+
+| Problem | What it shows |
+|---|---|
+| [Heat backwards](doc/heat-backwards.md) | the start from a noisy later temperature; why it is lost and eight ways to regain some of it; the wave equation for contrast |
+
 ## Development
 
 Node.js 22 or newer, [mdBook](https://github.com/rust-lang/mdBook), and Chrome

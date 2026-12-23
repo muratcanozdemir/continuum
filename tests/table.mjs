@@ -71,8 +71,16 @@ import { study as collisions } from '../doc/lab/lattice-flow/problem.mjs';
 import { study as shapes } from '../doc/lab/domains/problem.mjs';
 
 import { study as inverted } from '../doc/lab/inverse.mjs';
+import { study as reversed } from '../doc/lab/heat-backwards/problem.mjs';
 
 export const TABLES = {
+  'heat-backwards.md': () =>
+    [
+      '| Method | Gaussian, 1% | Gaussian, 0.1% | Box, 1% | Two peaks, 1% | Sine, 1% |',
+      '|---|---|---|---|---|---|',
+      ...reversed().map(({ label, errors }) => `| ${label} | ${errors.map((e) => (e < 100 ? e.toFixed(3) : e.toExponential(0))).join(' | ')} |`),
+      '',
+    ].join('\n'),
   'regularisation.md': () =>
     [
       '| Noise | Plain | Truncated | Tikhonov | Smooth | Landweber | Conjugate gradients | L-curve |',

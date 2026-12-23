@@ -189,8 +189,8 @@ export function cgls(A, b, { target = 0, limit = A[0].length } = {}) {
  * and no closer. The misfit of a Tikhonov solution grows with lambda, so the
  * lambda at which it equals the size of the noise is found by halving.
  */
-export function byDiscrepancy(misfitAt, target, low = 1e-10, high = 1e3) {
-  for (let i = 0; i < 60; i++) {
+export function byDiscrepancy(misfitAt, target, low = 1e-10, high = 1e3, halvings = 60) {
+  for (let i = 0; i < halvings; i++) {
     const middle = Math.sqrt(low * high);
     if (misfitAt(middle) > target) high = middle;
     else low = middle;

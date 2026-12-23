@@ -47,4 +47,8 @@ export const FAMILIES = [
       ['gaussian', 'One Gaussian, many equations'],
     ],
   },
+  {
+    name: 'Inverse problems',
+    labs: [['heat-backwards', 'Heat backwards']],
+  },
 ];

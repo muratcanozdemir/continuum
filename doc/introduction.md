@@ -78,6 +78,12 @@ and a page that explains both. Everything runs in the browser.
 | Physics-informed network | [Physics-informed network](neural-network.md) | [Lab](lab/neural-network/index.html) |
 | One Gaussian, many equations | [One Gaussian, many equations](gaussian.md) | [Lab](lab/gaussian/index.html) |
 
+## Inverse problems
+
+| Problem | Read | Play |
+|---|---|---|
+| Heat backwards | [Heat backwards](heat-backwards.md) | [Lab](lab/heat-backwards/index.html) |
+
 A lab's settings are kept in its address, so a copied link opens it as you left
 it. A start you have drawn is not kept.
 

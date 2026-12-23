@@ -1148,3 +1148,35 @@ lab('gaussian', async ({ run, text, click, set, until, shot }) => {
   await until(`document.getElementById('clock-value').textContent === '0.50'`);
   assert.equal(await text('width-value'), '0.05');
 });
+
+lab('heat-backwards', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /Holding.*6 sine modes/);
+  assert.ok(parseFloat(await text('error')) < 40);
+  assert.ok(parseFloat(await text('wave-error')) < 4);
+  await click('play');
+  await until(`Number(document.getElementById('clock-value').textContent) > 0.3`);
+  await click('play');
+  await click('reset');
+  assert.equal(await text('clock-value'), '0.00');
+  await shot('running');
+  await set('method', 'march');
+  assert.match(await text('status'), /Blown up/);
+  assert.equal(await run(`document.getElementById('controls').elements.factor.disabled`), true);
+  await set('method', 'plain');
+  assert.match(await text('status'), /Useless/);
+  await set('method', 'truncated');
+  assert.equal(await text('strength'), '6 modes');
+  await set('factor', -1.5);
+  assert.match(await text('status'), /Too little/);
+  await set('factor', 0);
+  for (const [method, strength] of [['cg', /steps/], ['quasi', /^ε = /], ['variation', /^λ = /]]) {
+    await set('method', method);
+    assert.match(await text('strength'), strength);
+  }
+  assert.ok(parseFloat(await text('error')) < 25);
+  await set('method', 'tikhonov');
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
+  await run(`location.hash = 'method=cg&initial=sine'`);
+  await until(`document.getElementById('strength').textContent === '1 step'`);
+});
