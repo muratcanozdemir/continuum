@@ -41,5 +41,6 @@ and `plane.mjs` to draw, `url.mjs` to keep the settings in the address and
 `nav.mjs` to move between labs. `run.mjs` steps a run, `measure.mjs` compares,
 and `problem.mjs` runs and refines a problem described on a grid.
 `stationary.mjs` and `stationary-ui.mjs` serve the equilibrium labs,
-`initial.mjs` has the starting shapes and `catalogue.mjs` the list of labs. The
-rest are the foundations. Add the new lab's table to `tests/table.mjs`.
+`initial.mjs` and `plane.mjs` have the starting shapes, `modes2d.mjs` and
+`spectral.mjs` sum exact solutions mode by mode, and `catalogue.mjs` is the list
+of labs. The rest are the foundations. Add the new lab's table to `tests/table.mjs`.

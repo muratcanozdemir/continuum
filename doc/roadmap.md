@@ -1,7 +1,8 @@
 # Roadmap
 
-Three layers. **Foundations** are methods that many equations share, each a
-module with a page and tests of its own. **Equations** each take the foundations
+Three layers. **Foundations** are the methods behind the equations, each a
+module with a page and tests of its own, shared by the labs or showing the method
+at its simplest. **Equations** each take the foundations
 they need and add a lab. **Capstones** are the large problems, made from both.
 A box is ticked when the thing is published with its page, tests and, for an
 equation, its lab.
