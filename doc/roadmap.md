@@ -28,6 +28,7 @@ Diffusion
 - [x] [Heat](heat.md)
 - [x] [Fokker-Planck, which is also the Kolmogorov forward equation](fokker-planck.md)
 - [x] [Black-Scholes](black-scholes.md)
+- [x] [Stefan](stefan.md): melting, with a boundary that is itself unknown
 
 Waves
 
@@ -78,7 +79,6 @@ Equilibrium
 
 ## Next
 
-- [ ] The Stefan problem: melting, with a boundary that is itself unknown
 - [ ] Compressible gas dynamics: shock tubes, then rolls where two streams meet
 - [ ] A neural network against a classical solver: accuracy and cost
 

@@ -585,6 +585,29 @@ lab('kuramoto-sivashinsky', async ({ run, text, click, set, until, shot }) => {
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.3);
 });
 
+lab('stefan', async ({ run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  await click('play');
+  await until(`Number(document.getElementById('front').textContent) > 0.3`);
+  await click('play');
+  assert.ok(Math.abs(Number(await text('front')) - Number(await text('exact'))) < 1e-3);
+  assert.ok(Number(await text('error')) < 1e-3);
+  await shot('running');
+  await set('speed', 0.5);
+  await click('play');
+  await until(`document.getElementById('status').textContent.includes('over')`);
+  await click('play');
+  await set('scheme', 'enthalpy');
+  await set('step', 4);
+  assert.match(await text('status'), /^Unstable/);
+  await set('step', 1);
+  await set('initial', 'freezing');
+  await set('scheme', 'tracking');
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
+  assert.ok(Number(await text('order')) > 1.3);
+});
+
 lab('membrane', async ({ send, run, text, click, set, until, shot }) => {
   assert.equal(await text('status'), 'Stable.');
   const picture = () => run(`document.getElementById('profile').toDataURL()`);

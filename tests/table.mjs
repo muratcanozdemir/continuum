@@ -57,7 +57,11 @@ import { study as lattice } from '../doc/lab/lattice.mjs';
 
 import { study as flames } from '../doc/lab/kuramoto-sivashinsky/problem.mjs';
 
+import { study as melting } from '../doc/lab/stefan/problem.mjs';
+
 export const TABLES = {
+  'stefan.md': () =>
+    markdown(['Enthalpy, explicit', 'Enthalpy, implicit', 'Front tracking'], ['enthalpy', 'enthalpy-implicit', 'tracking'].map((scheme) => melting({ scheme }))),
   'kuramoto-sivashinsky.md': () =>
     markdown(
       ['ETDRK4', 'Crank-Nicolson, Adams-Bashforth'],
