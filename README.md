@@ -104,11 +104,11 @@ for the browser test. `make help` lists the targets; `make ci` runs what CI runs
 
 ```sh
 make test      # solvers, exact solution and the book's claims
-make browser   # the built lab, driven in headless Chrome
+make browser   # the built labs, driven in headless Chrome
 make serve     # preview the site
 ```
 
-The lab is in `doc/lab/`, the pages in `doc/`, and the tests in `tests/`.
+The labs are in `doc/lab/`, the pages in `doc/`, and the tests in `tests/`.
 [CONTRIBUTING.md](CONTRIBUTING.md) says how to add an equation.
 
 ## License

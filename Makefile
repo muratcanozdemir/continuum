@@ -10,7 +10,7 @@ test: ## unit and book tests
 cover: ## tests with coverage; fails below 95% of lines
 	node --test --experimental-test-coverage --test-coverage-lines=95 --test-coverage-exclude='tests/**' tests/*.test.mjs
 
-browser: ## build the book and drive the lab in headless Chrome
+browser: ## build the book and drive the labs in headless Chrome
 	mdbook build
 	SITE=book node --test tests/browser.mjs
 

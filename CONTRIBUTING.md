@@ -1,7 +1,7 @@
 # Adding to Continuum
 
-[The roadmap](doc/roadmap.md) says what comes next. Before writing a helper, look
-at the foundations and use or extend what is there.
+[The roadmap](doc/roadmap.md) lists what is here and what comes next. Before
+writing a helper, look at the foundations and use or extend what is there.
 
 ## An equation
 
@@ -36,8 +36,10 @@ row in the README. It comes before the first equation that needs it.
 
 Each equation has a folder in `doc/lab/` with its page and what only it needs:
 usually a solver, a problem that describes its cases and its exact solution. What
-they share is beside the
-folders: `app.mjs` runs a lab's page, `plot.mjs` draws, `run.mjs` steps a run,
-`measure.mjs` compares, `problem.mjs` runs and
-refines a problem described on a grid, `tridiagonal.mjs` solves, and `initial.mjs` has the
-starting shapes. Add the new lab's table to `tests/table.mjs`.
+they share is beside the folders. `app.mjs` runs a lab's page, with `plot.mjs`
+and `plane.mjs` to draw, `url.mjs` to keep the settings in the address and
+`nav.mjs` to move between labs. `run.mjs` steps a run, `measure.mjs` compares,
+and `problem.mjs` runs and refines a problem described on a grid.
+`stationary.mjs` and `stationary-ui.mjs` serve the equilibrium labs,
+`initial.mjs` has the starting shapes and `catalogue.mjs` the list of labs. The
+rest are the foundations. Add the new lab's table to `tests/table.mjs`.

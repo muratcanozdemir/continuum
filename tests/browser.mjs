@@ -1,4 +1,4 @@
-// Drives the lab in headless Chrome over the DevTools protocol, using only what
+// Drives the labs in headless Chrome over the DevTools protocol, using only what
 // Node provides. Run with: node --test tests/browser.mjs
 // CHROME names the browser; SHOTS, if set, is a directory for screenshots.
 import test from 'node:test';
