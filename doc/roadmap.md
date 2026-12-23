@@ -73,6 +73,7 @@ Equilibrium
 - [x] [Gas dynamics: shock tubes, the compressible Euler equations](gas-dynamics.md)
 - [x] [Kelvin-Helmholtz: rolls where two streams of gas meet](kelvin-helmholtz.md)
 - [x] [Navier-Stokes, with Euler: flow round an obstacle](navier-stokes.md)
+- [x] [Lattice Boltzmann: the same flows from colliding particles](lattice-flow.md)
 - [x] [Maxwell, with the electromagnetic wave equation: fields on a staggered grid](maxwell.md)
 - [x] [Schrödinger: a packet meeting a barrier](schrodinger.md)
 - [x] [Dirac](dirac.md)

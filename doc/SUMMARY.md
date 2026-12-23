@@ -67,6 +67,7 @@
 - [Gas dynamics](gas-dynamics.md)
 - [Kelvin-Helmholtz instability](kelvin-helmholtz.md)
 - [Navier-Stokes and Euler equations](navier-stokes.md)
+- [Lattice Boltzmann flow](lattice-flow.md)
 - [Maxwell's equations](maxwell.md)
 - [Schrödinger equation](schrodinger.md)
 - [Dirac equation](dirac.md)

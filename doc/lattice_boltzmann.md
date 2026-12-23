@@ -75,5 +75,6 @@ As `tau` comes near 1/2 the viscosity goes to nothing and the collisions no
 longer damp anything: a fast shear then blows up. The speed must also stay well
 below that of sound on the lattice, `1/√3`.
 
-No lab is built on this module: the [Navier-Stokes lab](navier-stokes.md) solves
-the equations by projection instead.
+The [lattice Boltzmann lab](lattice-flow.md) puts obstacles and open sides on
+this module, adds a collision that lasts longer on coarse grids, and runs it
+beside the [projection method](navier-stokes.md).
