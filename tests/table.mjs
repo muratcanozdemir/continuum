@@ -67,7 +67,14 @@ import { study as gridded, trained } from '../doc/lab/neural-network/problem.mjs
 
 import { study as collisions } from '../doc/lab/lattice-flow/problem.mjs';
 
+import { study as shapes } from '../doc/lab/domains/problem.mjs';
+
 export const TABLES = {
+  'domains.md': () =>
+    markdown(
+      ['L, uniform', 'L, graded', 'Ring', 'Hole'],
+      [['corner', 'uniform'], ['corner', 'graded'], ['ring'], ['hole']].map(([initial, mesh]) => shapes({ initial, mesh }, [4, 8, 16, 32, 64])),
+    ),
   'lattice-flow.md': () =>
     markdown(['Regularised', 'BGK', 'Two relaxation times'], ['regularised', 'bgk', 'two-times'].map((collision) => collisions({ collision }))),
   'neural-network.md': () =>

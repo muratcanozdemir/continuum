@@ -15,6 +15,8 @@ export function startStationaryLab({
   // The method of the convergence study and the steps it is given.
   solve = { scheme: 'multigrid', steps: 30, grids: [16, 32, 64, 128] },
   methods = METHOD_CHOICES,
+  // A convergence study of the lab's own, (config) -> rows.
+  study,
   // (config) -> a remark to add to the message, and what to say on blowing up.
   remark = () => '',
   blownUpText = 'Blown up.',
@@ -40,6 +42,6 @@ export function startStationaryLab({
       if (residual < 1e-6) document.getElementById('status').textContent = `Solved. What error remains is the grid’s. ${remark(run.config)}`.trim();
       return { steps: run.steps, residual: residual.toExponential(2), error: error.toExponential(2) };
     },
-    measure: (config) => converge(problem, { ...config, scheme: solve.scheme }, solve.steps, solve.grids),
+    measure: (config) => (study ? study(config) : converge(problem, { ...config, scheme: solve.scheme }, solve.steps, solve.grids)),
   });
 }

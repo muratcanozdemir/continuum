@@ -243,6 +243,32 @@ export function drawMesh(canvas, { x, y, values, columns, box, low, high }) {
 }
 
 /**
+ * A mesh of triangles over the square from -1 to 1, each filled with the mean of
+ * its corners' values and outlined, so that the mesh can be seen.
+ */
+export function drawTriangles(canvas, { x, y, triangles }, values, low, high) {
+  const { g, width, height, colour } = prepare(canvas);
+  const px = (k) => ((x[k] + 1) / 2) * width;
+  const py = (k) => ((1 - y[k]) / 2) * height;
+  g.lineWidth = 0.25;
+  g.strokeStyle = colour('--initial');
+  for (let t = 0; t < triangles.length; t += 3) {
+    const [a, b, c] = [triangles[t], triangles[t + 1], triangles[t + 2]];
+    const mean = (values[a] + values[b] + values[c]) / 3;
+    const heat = Math.min(Math.max((mean - low) / (high - low), 0), 1) * (STOPS.length - 1);
+    const s = Math.min(Math.floor(heat) || 0, STOPS.length - 2);
+    g.fillStyle = `rgb(${[0, 1, 2].map((q) => Math.round(STOPS[s][q] + (STOPS[s + 1][q] - STOPS[s][q]) * (heat - s))).join()})`;
+    g.beginPath();
+    g.moveTo(px(a), py(a));
+    g.lineTo(px(b), py(b));
+    g.lineTo(px(c), py(c));
+    g.closePath();
+    g.fill();
+    g.stroke();
+  }
+}
+
+/**
  * Paths in a plane around a black disc. `box` is [left, right, bottom, top] and
  * should be square on a square canvas; `rings` are radii of dashed circles.
  */

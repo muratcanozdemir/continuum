@@ -27,6 +27,7 @@ export const FAMILIES = [
     labs: [
       ['laplace', "Laplace's equation"],
       ['poisson', "Poisson's equation"],
+      ['domains', 'Poisson on other domains'],
       ['helmholtz', 'Helmholtz equation'],
       ['biharmonic', 'Biharmonic equation'],
       ['monge-ampere', 'Monge-Ampère equation'],

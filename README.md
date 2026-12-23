@@ -27,6 +27,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Iterative solvers](doc/iterative.md) | over-relaxation, conjugate gradients and multigrid |
 | [Staggered grids](doc/staggered.md) | two quantities that drive each other, half a cell and half a step apart |
 | [Finite elements](doc/finite_elements.md) | hat functions on uneven nodes, assembled and solved |
+| [Triangles](doc/triangles.md) | linear elements on triangle meshes of any shape, assembled into a sparse matrix |
 | [The method of characteristics](doc/characteristics.md) | following paths back: semi-Lagrangian steps of any length |
 | [Lattice Boltzmann](doc/lattice_boltzmann.md) | a viscous fluid from particles that collide and move on |
 | [Measuring convergence](doc/convergence.md) | norms of the error and the observed order |
@@ -82,6 +83,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 |---|---|
 | [Laplace's](doc/laplace.md) | steady temperature; Jacobi, Gauss-Seidel, SOR, conjugate gradients and multigrid, sweep by sweep; exact harmonic functions |
 | [Poisson's](doc/poisson.md) | sources inside; the sweeps of the Laplace lab; exact sine modes; paint your own source |
+| [Poisson on other domains](doc/domains.md) | an L, a ring and a square with a hole on triangle meshes; a corner that costs accuracy and a mesh that wins it back |
 | [Helmholtz](doc/helmholtz.md) | driven vibration and resonance; sweeps that diverge, conjugate gradients and a direct solve; exact sine modes |
 | [Biharmonic](doc/biharmonic.md) | a clamped or simply supported plate; sweeps and conjugate gradients, preconditioned or not; textbook deflections |
 | [Monge-Ampère](doc/monge-ampere.md) | a fully nonlinear equation; convex and concave solutions; a stencil sweep and repeated Poisson solves |

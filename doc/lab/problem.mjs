@@ -13,6 +13,7 @@
 //     band?     -> [from, to] to shade behind the line, as fractions of it
 //     mesh?(u)  -> {x, y, box}: where the nodes of a moving body now are
 //     picture?(u) -> what drawPaths() in plot.mjs takes, in place of a line
+//     triangles?  -> {x, y, triangles}: a mesh with a value at each node
 //   }
 
 import { maxError } from './measure.mjs';
@@ -39,6 +40,7 @@ export function simulate(problem, config) {
     columns: p.columns,
     band: p.band,
     mesh: p.mesh,
+    triangles: p.triangles,
     picture: p.picture,
     problem: p,
     reference,

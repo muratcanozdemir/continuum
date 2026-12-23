@@ -929,6 +929,33 @@ lab('lattice-flow', async ({ text, click, set, until, shot }) => {
   assert.ok(Number(await text('order')) > 1.8);
 });
 
+lab('domains', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /Press Play/);
+  const picture = () => run(`document.getElementById('profile').toDataURL()`);
+  const before = await picture();
+  await set('speed', 200);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Solved')`);
+  await click('play');
+  assert.notEqual(await picture(), before);
+  const uniform = Number(await text('error'));
+  await shot('running');
+  await set('mesh', 'graded');
+  await set('speed', 2000);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Solved')`);
+  await click('play');
+  assert.ok(Number(await text('error')) < uniform / 2);
+  await set('initial', 'hole');
+  await set('show', 'error');
+  await set('scheme', 'gauss-seidel');
+  await click('step');
+  await shot('hole');
+  await set('initial', 'ring');
+  await click('refine');
+  assert.ok(Number(await text('order')) > 1.8);
+});
+
 lab('navier-stokes', async ({ run, text, click, set, until, shot }) => {
   assert.match(await text('status'), /shed/);
   await click('play');

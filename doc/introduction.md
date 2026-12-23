@@ -55,6 +55,7 @@ and a page that explains both. Everything runs in the browser.
 |---|---|---|
 | Laplace's | [Laplace's equation](laplace.md) | [Lab](lab/laplace/index.html) |
 | Poisson's | [Poisson's equation](poisson.md) | [Lab](lab/poisson/index.html) |
+| Poisson on other domains | [Poisson on other domains](domains.md) | [Lab](lab/domains/index.html) |
 | Helmholtz | [Helmholtz equation](helmholtz.md) | [Lab](lab/helmholtz/index.html) |
 | Biharmonic | [Biharmonic equation](biharmonic.md) | [Lab](lab/biharmonic/index.html) |
 | Monge-Ampère | [Monge-Ampère equation](monge-ampere.md) | [Lab](lab/monge-ampere/index.html) |

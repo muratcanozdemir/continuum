@@ -21,6 +21,7 @@ equation, its lab.
 - [x] [The method of characteristics](characteristics.md): semi-Lagrangian stepping
 - [x] [Lattice Boltzmann](lattice_boltzmann.md): a fluid from colliding particles
 - [x] [Finite elements](finite_elements.md), in one dimension; the elasticity capstone extends them to two
+- [x] [Finite elements on triangles](triangles.md): shapes that no square grid fits
 
 ## Equations
 
@@ -63,6 +64,7 @@ Equilibrium
 
 - [x] [Laplace](laplace.md)
 - [x] [Poisson](poisson.md)
+- [x] [Poisson on other domains](domains.md): inward corners and holes
 - [x] [Helmholtz](helmholtz.md)
 - [x] [Biharmonic](biharmonic.md)
 - [x] [Monge-Ampère](monge-ampere.md)
