@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden source lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Hidden source lab</h1>
+  <p>A square plate, its edges held at zero, is heated somewhere inside. A few sensors read its steady temperature, with noise. Where are the sources? <a href="../../hidden-source.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<form id="controls" class="row">
+  <label>Sources <select name="initial"></select></label>
+  <label>Sensors <select name="sensors"></select></label>
+  <label>Placed <select name="layout"></select></label>
+  <label><span>Noise = <output id="noise-value"></output></span>
+    <input name="noise" type="range" min="-4" max="-1" step="0.1"></label>
+  <label>Sample of noise <select name="seed"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
+</form>
+<p id="status" role="status"></p>
+<p class="legend">Rings: where the sources are, strength <output id="truth"></output> in all. Dots: sensors. Colour: from nothing to the largest value in each picture.</p>
+<div id="panels">
+  <figure>
+    <h2>Temperature</h2>
+    <canvas id="temperature" class="square" role="img" aria-label="The temperature of the plate and the places of the sensors"></canvas>
+  </figure>
+  <figure>
+    <h2>Tikhonov</h2>
+    <canvas id="tikhonov" class="square" role="img" aria-label="Source strengths found with the Tikhonov penalty"></canvas>
+    <figcaption>Found <span id="tikhonov-found"></span>, missing by <span id="tikhonov-missed"></span>, strength <span id="tikhonov-total"></span></figcaption>
+  </figure>
+  <figure>
+    <h2>Sparsity</h2>
+    <canvas id="sparse" class="square" role="img" aria-label="Source strengths found with the sparsity penalty"></canvas>
+    <figcaption>Found <span id="sparse-found"></span>, missing by <span id="sparse-missed"></span>, strength <span id="sparse-total"></span></figcaption>
+  </figure>
+</div>
+<section>
+  <h2>Convergence as sensors are added</h2>
+  <p>The mean distance from each true source to the nearest one found, on a plate of side 1.</p>
+  <button type="button" id="refine">Measure</button>
+  <div id="convergence-result" hidden>
+    <table><thead><tr><th>Sensors</th><th>Tikhonov</th><th>Sparsity</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</section>
+<script type="module" src="../nav.mjs"></script>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

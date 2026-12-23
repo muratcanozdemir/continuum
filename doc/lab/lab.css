@@ -66,3 +66,4 @@ td, th { padding: 0.15rem 1rem 0.15rem 0; text-align: right; font-variant-numeri
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 0.75rem; font-size: 0.9rem; }
 .history { height: 16rem; margin-top: 1rem; image-rendering: pixelated; }
 .second { height: 9rem; }
+#panels canvas.square { height: auto; aspect-ratio: 1; }

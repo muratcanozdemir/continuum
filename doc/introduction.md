@@ -83,6 +83,7 @@ and a page that explains both. Everything runs in the browser.
 | Problem | Read | Play |
 |---|---|---|
 | Heat backwards | [Heat backwards](heat-backwards.md) | [Lab](lab/heat-backwards/index.html) |
+| Hidden sources | [Hidden sources](hidden-source.md) | [Lab](lab/hidden-source/index.html) |
 
 A lab's settings are kept in its address, so a copied link opens it as you left
 it. A start you have drawn is not kept.

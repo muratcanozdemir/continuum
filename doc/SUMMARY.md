@@ -83,3 +83,4 @@
 # Inverse problems
 
 - [Heat backwards](heat-backwards.md)
+- [Hidden sources](hidden-source.md)

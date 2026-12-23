@@ -1180,3 +1180,19 @@ lab('heat-backwards', async ({ run, text, click, set, until, shot }) => {
   await run(`location.hash = 'method=cg&initial=sine'`);
   await until(`document.getElementById('strength').textContent === '1 step'`);
 });
+
+lab('hidden-source', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /finds every source/);
+  assert.equal(await text('sparse-found'), '2 of 2');
+  assert.ok(Number(await text('sparse-missed')) < Number(await text('tikhonov-missed')));
+  await shot('running');
+  await set('initial', 'three');
+  await set('layout', 'half');
+  assert.match(await text('status'), /do not settle/);
+  await set('layout', 'spread');
+  await set('sensors', 36);
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 5);
+  await run(`location.hash = 'initial=one&sensors=9'`);
+  await until(`document.getElementById('sparse-found').textContent === '1 of 1'`);
+});

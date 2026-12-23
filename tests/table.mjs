@@ -72,8 +72,16 @@ import { study as shapes } from '../doc/lab/domains/problem.mjs';
 
 import { study as inverted } from '../doc/lab/inverse.mjs';
 import { study as reversed } from '../doc/lab/heat-backwards/problem.mjs';
+import { study as located } from '../doc/lab/hidden-source/problem.mjs';
 
 export const TABLES = {
+  'hidden-source.md': () =>
+    [
+      '| Sensors | Two sources, Tikhonov | Two, sparsity | Three, Tikhonov | Three, sparsity |',
+      '|---|---|---|---|---|',
+      ...located().map(({ label, errors }) => `| ${label} | ${errors.map((e) => e.toFixed(3)).join(' | ')} |`),
+      '',
+    ].join('\n'),
   'heat-backwards.md': () =>
     [
       '| Method | Gaussian, 1% | Gaussian, 0.1% | Box, 1% | Two peaks, 1% | Sine, 1% |',
