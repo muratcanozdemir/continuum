@@ -17,6 +17,13 @@ What one cell loses the next gains, so totals are kept to rounding.
 {{#include lab/finitevolume.mjs:hll}}
 ```
 
+The speeds say how far news can travel from the face. If all of it goes one way,
+the flux is that of the side it comes from. Otherwise the whole fan between the
+slowest and fastest waves is taken as one state. That is sturdy, and it smears
+whatever lies inside the fan and moves slower than its edges, such as the contact
+between two gases; [gas dynamics](gas-dynamics.md) puts it back with a flux of
+its own.
+
 ## Second order without oscillation
 
 A straight line in each cell is second order, and at a jump it overshoots. A
@@ -54,3 +61,21 @@ const error = (limiter) => {
 assert.ok(error('minmod') < error('none') / 2);
 assert.ok(error('monotonized-central') < error('minmod'));
 ```
+
+## Limits
+
+A time step must not let the fastest wave cross more than one cell: the Courant
+number, that speed times `Δt/Δx`, must be at most 1, and the labs say when it is
+not.
+
+At a jump the limiter lays the slope flat, and the error there falls no faster
+than first order, whatever the scheme does where the solution is smooth.
+
+At the ends the line may be a ring, be **open**, so that waves leave, or end in a
+**wall**, which reflects them.
+
+Used by [shallow water](shallow-water.md) and [gas dynamics](gas-dynamics.md).
+The limiters alone are used by [continuity](continuity.md),
+[Hamilton-Jacobi](hamilton-jacobi.md),
+[Kelvin-Helmholtz](kelvin-helmholtz.md) and
+[Navier-Stokes](navier-stokes.md).

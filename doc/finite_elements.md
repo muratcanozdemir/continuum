@@ -9,15 +9,23 @@ hat. For `-(a u')' = f` this moves one derivative onto the hat:
 ∫ a u' φ' dx = ∫ f φ dx
 ```
 
-Only neighbouring hats overlap, so the system is tridiagonal:
+The boundary terms from integrating by parts vanish, because the hats used are
+those of the inner nodes; the values at the two ends are given. This **weak
+form** asks only for one derivative of `u`, which a sum of hats has.
+
+An element of length `h` with constant `a` adds `a/h` to the diagonal entry of
+each of its two nodes and `-a/h` between them. Only neighbouring hats overlap, so
+the system is tridiagonal:
 
 ```js
 {{#include lab/fem.mjs:assemble}}
 ```
 
-The nodes need not be evenly spaced, and `a` may jump from one element to the
-next, which a difference of `a u'` cannot take. In one dimension with constant
-`a` the values at the nodes come out exact:
+The integrals are taken at two Gauss points in each element, exactly for a
+cubic. The nodes need not be evenly spaced, and `a` may jump from one element to
+the next, provided the jump is at a node: a plain difference of `a u'` needs care
+there. In one dimension with constant `a`, and `f` simple enough to be
+integrated exactly, the values at the nodes come out exact:
 
 ```js
 import assert from 'node:assert/strict';
@@ -30,3 +38,7 @@ nodes.forEach((x, i) => assert.ok(Math.abs(u[i] - x * (1 - x)) < 1e-12));
 
 The [elasticity](elasticity.md) capstone takes the same idea to two dimensions,
 with bilinear squares in place of hats.
+
+Between the nodes the answer is a straight line, so there the error is second
+order in `h`, and its slope only first order. Nodes may be crowded where the
+solution bends most.

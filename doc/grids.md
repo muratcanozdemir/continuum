@@ -17,6 +17,9 @@ then to every column:
 {{#include lab/grid2d.mjs:laplacian2d}}
 ```
 
+Each direction brings the error of the [second difference](differences.md), so
+the sum is second order in both spacings.
+
 ## Implicit steps without a large system
 
 An implicit step in two dimensions links each node to four neighbours, and the
@@ -39,5 +42,10 @@ for (let i = 0; i < 50; i++) u = adiStep(u, 50, 50, 'dirichlet');
 assert.ok(Math.max(...u.data.map(Math.abs)) <= 1);
 ```
 
+Each step costs a few operations for each node, as an explicit one does, and is
+second order in time. Stable is not the same as accurate: with a very long step
+the sharp features ring, as with Crank-Nicolson on a line.
+
+Used by the [vibrating membrane](membrane.md) and [Gray-Scott](gray-scott.md).
 To solve for a whole field at once there are the [iterative
 solvers](iterative.md).

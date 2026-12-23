@@ -2,7 +2,11 @@
 
 Equilibrium problems, `-(u_xx + u_yy) = f`, link every node to its neighbours and
 so to every other. On a fine grid elimination costs too much, and the answer is
-approached instead. Here the sides are held at 0.
+approached instead. The values on the sides are held at whatever the field has
+there to begin with.
+
+What is left over, `f + u_xx + u_yy`, is the **residual**. It can be computed
+without knowing the answer, and says when to stop.
 
 ## Relaxation
 
@@ -15,6 +19,11 @@ Set each node to what its equation says, given its neighbours, and repeat:
 `omega = 1` is Gauss and Seidel's method. Over-relaxing with the best `omega`
 takes about `N` sweeps instead of `N²`.
 
+The two colours of a chequerboard are taken in turn, so that each node uses its
+neighbours' newest values. How fast the error goes depends on the longest wave in
+it. On `N` cells a side, a sweep of Gauss and Seidel multiplies that by about
+`1 - π²/N²`, and the best over-relaxation by about `1 - 2π/N`.
+
 ## Conjugate gradients
 
 For a symmetric matrix, search each time in a direction that does not undo the
@@ -23,6 +32,10 @@ ones before:
 ```js
 {{#include lab/iterative.mjs:cg}}
 ```
+
+In exact arithmetic it ends after as many steps as there are unknowns, and in
+practice long before: the number needed grows like `N`. It needs a matrix that is
+symmetric and positive, as this one is.
 
 ## Multigrid
 
@@ -50,3 +63,10 @@ for (const n of [32, 128]) {
   assert.ok(size() < 1e-6, `${n}: ${size()}`);
 }
 ```
+
+So the work to solve is in proportion to the number of nodes. The price is that
+the number of cells a side must be a power of two here.
+
+Used by [Laplace's](laplace.md) and [Poisson's](poisson.md) equations. The
+[Helmholtz](helmholtz.md) equation shows where these methods stop working, when
+the matrix is no longer positive.
