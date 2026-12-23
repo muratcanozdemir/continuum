@@ -92,5 +92,5 @@ Working back from noisy measurements to their cause, with
 [regularisation](regularisation.md).
 
 - [x] [Heat backwards](heat-backwards.md): the start, from a later temperature
-- [ ] A hidden source, from a few sensors
+- [x] [A hidden source](hidden-source.md), from a few sensors
 - [ ] An unknown material: the conductivity, from the temperature

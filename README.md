@@ -112,6 +112,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | Problem | What it shows |
 |---|---|
 | [Heat backwards](doc/heat-backwards.md) | the start from a noisy later temperature; why it is lost and eight ways to regain some of it; the wave equation for contrast |
+| [Hidden sources](doc/hidden-source.md) | heat sources from a few sensors; smallest against sparsest; where the sensors must be |
 
 ## Development
 

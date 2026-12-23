@@ -49,6 +49,6 @@ export const FAMILIES = [
   },
   {
     name: 'Inverse problems',
-    labs: [['heat-backwards', 'Heat backwards']],
+    labs: [['heat-backwards', 'Heat backwards'], ['hidden-source', 'Hidden sources']],
   },
 ];
