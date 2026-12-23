@@ -65,3 +65,12 @@ Cubic reaches the second order of the path tracing, which then limits it.
 | 256 | 6.40e-3 | 2.19e-4 |
 | 512 | 3.11e-3 | 5.65e-5 |
 <!-- end convergence table -->
+
+## Limits
+
+The scheme reads values off the old field and does not count what flows where, so
+the total of `u` is not kept, unlike with [finite volumes](finite_volumes.md).
+Cubic interpolation can overshoot at a jump. And stable at any step is not
+accurate at any step: the path must still be traced well.
+
+No lab is built on this module. It is here as the plainest form of the idea.

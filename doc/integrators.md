@@ -8,6 +8,10 @@ lines, and these step it:
 {{#include lab/integrators.mjs:steps}}
 ```
 
+The order is how many terms of Taylor's series a step gets right: halve `dt`
+and the error at a fixed time falls by `2`, `4` or `16`. Each extra order here is
+paid for with more evaluations of `f`, one, two and four.
+
 ## Stability
 
 On `du/dt = z u` a step multiplies `u` by the start of the series of `exp(z dt)`:
@@ -38,6 +42,12 @@ for (const name of ['euler', 'heun']) {
 }
 ```
 
+For diffusion this gives Euler's `dt ≤ Δx² / (2α)`, the limit the explicit
+schemes of the [heat](heat.md) equation have, and it is why they grow costly on
+fine grids: halve `Δx` and `dt` must fall fourfold. Where only the slow waves
+matter for accuracy but the fastest set the limit, the system is **stiff**, and
+an implicit scheme pays.
+
 ## Splitting
 
 Where an equation is a sum of two parts that are each easy, such as diffusion,
@@ -46,6 +56,10 @@ which is stiff and linear, and a reaction, which is neither, take them in turn:
 ```js
 {{#include lab/integrators.mjs:strang}}
 ```
+
+Taking the parts in turn is wrong only as far as the order of taking them
+matters. The half steps at each end make the error symmetric in time, which
+removes its first-order term.
 
 The implicit schemes of the [linear solvers](linear_solvers.md) are integrators
 too, for the case where the explicit limit is too small to live with.

@@ -15,6 +15,9 @@ made of the transforms of its two halves, which gives `O(n log n)`:
 {{#include lab/fft.mjs:fft}}
 ```
 
+The length here has to be a power of two, so that it can be halved all the way
+down.
+
 ## Spectral derivatives
 
 ```js
@@ -41,3 +44,23 @@ assert.ok(worst(centred) > 0.01);
 
 A jump loses all of this: the series overshoots it by the same fraction however
 many terms are taken.
+
+## What the grid cannot tell apart
+
+On `n` nodes, `cos((n - m) x)` takes the same values as `cos(m x)`. So the waves
+a grid holds run only up to `n/2` to the period, and anything shorter shows up as
+something longer: **aliasing**. A linear equation with constant coefficients
+never makes new waves. A product such as `u u_x` does, and those past the limit
+fold back onto ones already there. The
+[Korteweg-de Vries](kdv.md) and
+[Kuramoto-Sivashinsky](kuramoto-sivashinsky.md) solvers drop the top third of
+the waves from such products, so that what folds back is not kept.
+
+The method needs a period. A function that does not join up with itself has a
+jump, to the transform, at the seam.
+
+Used by the [Korteweg-de Vries](kdv.md),
+[Kuramoto-Sivashinsky](kuramoto-sivashinsky.md),
+[Cahn-Hilliard](cahn-hilliard.md), [Schrödinger](schrodinger.md) and
+[Dirac](dirac.md) solvers, and for the exact solution of
+[Klein-Gordon](klein-gordon.md).

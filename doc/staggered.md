@@ -10,8 +10,20 @@ other, and half a step off in time, takes every slope over one cell:
 {{#include lab/staggered.mjs:leapfrog}}
 ```
 
-It is second order, stable for `C ≤ 1`, and exact at `C = 1`. This is Yee's
-arrangement in one dimension.
+It is second order, stable for `C ≤ 1`, and exact at `C = 1`. A wave
+`exp(i(kx - ωt))` passes through it with
+
+```text
+sin(ω Δt / 2) = C sin(k Δx / 2)
+```
+
+Above `C = 1` the right side can exceed 1, no real `ω` satisfies it, and the
+wave grows. At `C = 1` the two sines have the same argument, so every wave moves
+at the true speed. Below it the short waves lag.
+
+This is Yee's arrangement in one dimension. [Maxwell](maxwell.md) uses it in two,
+and [Navier-Stokes](navier-stokes.md) staggers velocity and pressure the same way
+in space; each has its own solver.
 
 ```js
 import assert from 'node:assert/strict';

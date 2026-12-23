@@ -33,6 +33,18 @@ assert.ok(Math.abs(mass() - before) < 1e-10);
 assert.ok(moments(f).u.some((u) => u > 1e-4));
 ```
 
+## Why it is a fluid
+
+The sum of the nine densities is the density of the fluid, and their sum weighted
+by velocity is its momentum. Collisions keep both. Expanding in small gradients
+(Chapman and Enskog) shows that these two obey the Navier-Stokes equations, with
+pressure `ρ/3` and viscosity `(τ - 1/2)/3`, up to errors that grow with the
+square of the speed over that of sound.
+
+Each node needs only its own nine numbers and its neighbours', and there is no
+equation to solve for the pressure. The price is that the fluid is slightly
+compressible, and that the time step is tied to the grid spacing.
+
 ## Against exact flows
 
 Vortices that only fade solve Navier-Stokes exactly:
@@ -62,3 +74,6 @@ spacing and vanishes altogether at `tau = 1/2 + √3/4`.
 As `tau` comes near 1/2 the viscosity goes to nothing and the collisions no
 longer damp anything: a fast shear then blows up. The speed must also stay well
 below that of sound on the lattice, `1/√3`.
+
+No lab is built on this module: the [Navier-Stokes lab](navier-stokes.md) solves
+the equations by projection instead.
