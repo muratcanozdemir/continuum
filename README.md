@@ -91,6 +91,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | Equation | What it shows |
 |---|---|
 | [Shallow water](doc/shallow-water.md) | dam breaks and bores; HLL finite volumes against the exact Riemann solution; what goes wrong without momentum |
+| [Gas dynamics](doc/gas-dynamics.md) | shock tubes: shocks, contacts and fans; HLL and HLLC finite volumes against the exact Riemann solution |
 | [Navier-Stokes and Euler](doc/navier-stokes.md) | flow past a cylinder, a lid-driven box and fading vortices; projection on a staggered grid |
 | [Maxwell](doc/maxwell.md) | glass, slits and a lens on Yee’s grid; energy and divergence kept exactly; Fresnel and cavity modes |
 | [Schrödinger](doc/schrodinger.md) | packets, tunnelling and a well; split-step, Crank-Nicolson and an unstable explicit scheme; exact packets and transmission |

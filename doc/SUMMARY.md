@@ -64,6 +64,7 @@
 # Capstones
 
 - [Shallow water equations](shallow-water.md)
+- [Gas dynamics](gas-dynamics.md)
 - [Navier-Stokes and Euler equations](navier-stokes.md)
 - [Maxwell's equations](maxwell.md)
 - [Schrödinger equation](schrodinger.md)

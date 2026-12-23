@@ -69,6 +69,7 @@ Equilibrium
 ## Capstones
 
 - [x] [Shallow water: a channel, from finite volumes](shallow-water.md)
+- [x] [Gas dynamics: shock tubes, the compressible Euler equations](gas-dynamics.md)
 - [x] [Navier-Stokes, with Euler: flow round an obstacle](navier-stokes.md)
 - [x] [Maxwell, with the electromagnetic wave equation: fields on a staggered grid](maxwell.md)
 - [x] [Schrödinger: a packet meeting a barrier](schrodinger.md)
@@ -79,7 +80,7 @@ Equilibrium
 
 ## Next
 
-- [ ] Compressible gas dynamics: shock tubes, then rolls where two streams meet
+- [ ] Kelvin-Helmholtz: rolls where two streams of gas meet
 - [ ] A neural network against a classical solver: accuracy and cost
 
 ## Later

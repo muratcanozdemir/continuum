@@ -75,7 +75,7 @@ export function startLab({
       drawField(profileCanvas, u, low, high, run.columns);
       drawField($('rod'), reference, low, high, run.columns);
     } else {
-      drawProfile(profileCanvas, { start, u, reference, length: config.length, origin: run.origin, low, high, band: run.band });
+      drawProfile(profileCanvas, { start, u, reference, length: config.length ?? 1, origin: run.origin, low, high, band: run.band });
       drawRod($('rod'), u, low, high);
     }
     for (const [id, text] of Object.entries(readouts(run))) $(id).textContent = text;

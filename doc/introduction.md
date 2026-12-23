@@ -64,6 +64,7 @@ and a page that explains both. Everything runs in the browser.
 | Equation | Read | Play |
 |---|---|---|
 | Shallow water | [Shallow water equations](shallow-water.md) | [Lab](lab/shallow-water/index.html) |
+| Gas dynamics | [Gas dynamics](gas-dynamics.md) | [Lab](lab/gas-dynamics/index.html) |
 | Navier-Stokes and Euler | [Navier-Stokes and Euler equations](navier-stokes.md) | [Lab](lab/navier-stokes/index.html) |
 | Maxwell | [Maxwell's equations](maxwell.md) | [Lab](lab/maxwell/index.html) |
 | Schrödinger | [Schrödinger equation](schrodinger.md) | [Lab](lab/schrodinger/index.html) |

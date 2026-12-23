@@ -6,6 +6,8 @@
 // A law may also give waves: (left, right) => [slowest, fastest] where the two
 // states' own speeds do not bound what happens between them, and trusts(cell)
 // to say where a sloped face value may be used instead of the cell's average.
+// To slope other quantities than the conserved ones, it gives both
+// primitive(cell) and conserved(values).
 
 import { INTEGRATORS } from './integrators.mjs';
 
@@ -59,12 +61,17 @@ function cellAt(i, n, boundary) {
  * dq/dt in every cell: what flows in less what flows out. `odd` marks the parts
  * that change sign in a wall's mirror, the momenta.
  */
-export function rate(law, q, { dx, boundary, limiter = 'minmod', odd = [] }) {
+export function rate(law, q, { dx, boundary, limiter = 'minmod', odd = [], flux = hll }) {
   const n = q[0].length;
   const slope = LIMITERS[limiter];
+  let held = q;
+  if (law.primitive) {
+    held = q.map(() => new Float64Array(n));
+    for (let i = 0; i < n; i++) law.primitive(q.map((part) => part[i])).forEach((v, k) => (held[k][i] = v));
+  }
   const value = (k, i) => {
     const flipped = boundary === 'wall' && (i < 0 || i >= n) && odd[k];
-    return (flipped ? -1 : 1) * q[k][cellAt(i, n, boundary)];
+    return (flipped ? -1 : 1) * held[k][cellAt(i, n, boundary)];
   };
   // The state of cell i at its right face (side 1) or its left (side -1).
   const face = (i, side) => {
@@ -72,9 +79,12 @@ export function rate(law, q, { dx, boundary, limiter = 'minmod', odd = [] }) {
       const here = value(k, i);
       return here + (side / 2) * slope(here - value(k, i - 1), value(k, i + 1) - here);
     });
-    return !law.trusts || law.trusts(sloped) ? sloped : q.map((_, k) => value(k, i));
+    const cell = law.conserved ? law.conserved(sloped) : sloped;
+    if (!law.trusts || law.trusts(cell)) return cell;
+    const flat = q.map((_, k) => value(k, i));
+    return law.conserved ? law.conserved(flat) : flat;
   };
-  const fluxes = Array.from({ length: n + 1 }, (_, i) => hll(law, face(i - 1, 1), face(i, -1)));
+  const fluxes = Array.from({ length: n + 1 }, (_, i) => flux(law, face(i - 1, 1), face(i, -1)));
   return q.map((_, k) => Float64Array.from({ length: n }, (__, i) => (fluxes[i][k] - fluxes[i + 1][k]) / dx));
 }
 // ANCHOR_END: rate

@@ -35,7 +35,7 @@ export const FAMILIES = [
   {
     name: 'Capstones',
     labs: [
-      ['shallow-water', 'Shallow water equations'],
+      ['shallow-water', 'Shallow water equations'], ['gas-dynamics', 'Gas dynamics'],
       ['navier-stokes', 'Navier-Stokes and Euler equations'],
       ['maxwell', "Maxwell's equations"],
       ['schrodinger', 'Schrödinger equation'],
