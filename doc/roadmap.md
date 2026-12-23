@@ -91,6 +91,6 @@ Equilibrium
 Working back from noisy measurements to their cause, with
 [regularisation](regularisation.md).
 
-- [ ] Heat backwards: the start, from a later temperature
+- [x] [Heat backwards](heat-backwards.md): the start, from a later temperature
 - [ ] A hidden source, from a few sensors
 - [ ] An unknown material: the conductivity, from the temperature

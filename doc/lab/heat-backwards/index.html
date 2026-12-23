@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat backwards lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Heat backwards lab</h1>
+  <p>A rod was measured some time after it was set going, with noise. What was it like at the start? Both ends are held at zero. <a href="../../heat-backwards.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" role="img" aria-label="The recovered temperature, the true one and the measurement"></canvas>
+    <p class="legend"><span class="numerical">Recovered</span> <span class="exact">True</span> <span class="initial">Measured, later</span></p>
+    <div class="buttons">
+      <button type="button" id="play">Run it forward</button>
+      <button type="button" id="reset">Back to the start</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Error of the start</dt><dd id="error"></dd></div>
+      <div><dt>Strength used</dt><dd id="strength"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Start <select name="initial"></select></label>
+    <label>Method <select name="method"></select></label>
+    <label><span>Time passed, αt = <output id="spread-value"></output></span>
+      <input name="spread" type="range" min="-3" max="-1.3" step="0.05"></label>
+    <label><span>Noise = <output id="noise-value"></output></span>
+      <input name="noise" type="range" min="-4" max="-1" step="0.1"></label>
+    <label><span>Regularisation <output id="factor-value"></output> the automatic choice</span>
+      <input name="factor" type="range" min="-3" max="3" step="0.1"></label>
+    <label>Sample of noise <select name="seed"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <label><span>Time shown, as a fraction = <output id="clock-value"></output></span>
+      <input name="clock" type="range" min="0" max="1" step="0.01" value="0"></label>
+  </form>
+  <section class="wide">
+    <h2>The fit to the measurement</h2>
+    <p>Where the recovered start leads. A good answer and a useless one can fit about equally well, which is the trouble.</p>
+    <p class="legend"><span class="numerical">Led to by the recovered start</span> <span class="exact">Without noise</span> <span class="initial">Measured</span></p>
+    <canvas id="fit" class="second" role="img" aria-label="The temperature the recovered start leads to, against the measurement"></canvas>
+  </section>
+  <section class="wide">
+    <h2>The wave equation, backwards from the same noise</h2>
+    <p>A string measured at two instants a step apart, after its wave has gone 0.625 of its length, each with noise of the same level. No regularisation: error <strong id="wave-error"></strong>.</p>
+    <p class="legend"><span class="numerical">Recovered</span> <span class="exact">True</span> <span class="initial">Measured, later</span></p>
+    <canvas id="wave" class="second" role="img" aria-label="The wave recovered backwards, against the true start"></canvas>
+  </section>
+  <section class="wide">
+    <h2>Convergence as the noise goes</h2>
+    <p>Recover the same start by the same method from less and less noisy measurements, at the automatic strength.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <table><thead><tr><th>Noise</th><th>Strength used</th><th>Error of the start</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="../nav.mjs"></script>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

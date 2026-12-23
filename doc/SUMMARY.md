@@ -79,3 +79,7 @@
 - [Geodesics](geodesics.md)
 - [Physics-informed network](neural-network.md)
 - [One Gaussian, many equations](gaussian.md)
+
+# Inverse problems
+
+- [Heat backwards](heat-backwards.md)
