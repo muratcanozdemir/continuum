@@ -32,6 +32,11 @@ solution is the initial density smeared by those:
 {{#include lab/fokker-planck/exact.mjs:kernel}}
 ```
 
+This is the solution on the whole line, while the grid lets nothing through its
+ends. Where the pull is weak, the diffusivity large or the centre near an end,
+the probability reaches an end, the two part, and refining the grid no longer
+reduces the difference.
+
 ## The numerical method
 
 Finite volumes, with the face value chosen by Chang and Cooper so that the grid's
