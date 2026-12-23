@@ -13,6 +13,7 @@ import { bestOmega, conjugateGradient, multigrid, relax, residual } from '../doc
 import { advance, fastestWave, hll } from '../doc/lab/finitevolume.mjs';
 import { derivative, fft } from '../doc/lab/fft.mjs';
 import { INTEGRATORS, growth, strang } from '../doc/lab/integrators.mjs';
+import * as inverse from '../doc/lab/inverse.mjs';
 
 // A small seeded generator, so that a failure can be repeated.
 function random(seed) {
@@ -293,4 +294,87 @@ test('the address is written again when a browser refuses it', (t) => {
   t.mock.timers.tick(1000);
   t.mock.timers.tick(1000);
   assert.equal(location.hash, '#cells=20');
+});
+
+test('the singular values of the running integral are those of the formula', () => {
+  const n = 40;
+  const { A } = inverse.differentiation(n);
+  const { s, u, v } = inverse.svd(A);
+  s.forEach((value, k) => {
+    const exact = 1 / n / (2 * Math.sin(((2 * k + 1) * Math.PI) / (4 * n + 2)));
+    assert.ok(Math.abs(value / exact - 1) < 1e-10, `value ${k}`);
+    inverse.multiply(A, v[k]).forEach((a, i) => assert.ok(Math.abs(a - value * u[k][i]) < 1e-12, `pair ${k}`));
+  });
+  for (const set of [u, v]) {
+    set.forEach((a, k) => set.forEach((b, l) => assert.ok(Math.abs(a.reduce((sum, x, i) => sum + x * b[i], 0) - (k === l ? 1 : 0)) < 1e-10)));
+  }
+});
+
+/** The example with noise, and a way to compare two answers. */
+function noisy(n = 30, level = 0.01) {
+  const problem = inverse.differentiation(n);
+  const e = inverse.noise(problem.exact, level);
+  const b = problem.exact.map((value, i) => value + e[i]);
+  return { ...problem, e, b, parts: inverse.svd(problem.A) };
+}
+const agree = (a, b, within, what) => a.forEach((value, i) => assert.ok(Math.abs(value - b[i]) < within, `${what} at ${i}`));
+
+test('the filters agree with the same answers reached other ways', () => {
+  const { A, b, parts } = noisy();
+  // All terms kept is the solution of the system, which here is a difference.
+  const plain = Float64Array.from(b, (value, i) => (value - (i ? b[i - 1] : 0)) * b.length);
+  agree(inverse.naive(parts, b), plain, 1e-9, 'naive');
+  agree(inverse.truncated(parts, b, b.length), plain, 1e-9, 'truncated');
+  for (const lambda of [1e-3, 0.03, 0.5]) {
+    agree(inverse.tikhonov(parts, b, lambda), inverse.penalised(A, b, lambda, inverse.differences(b.length, 0)), 1e-8, `lambda ${lambda}`);
+  }
+  const step = 1 / parts.s[0] ** 2;
+  const filter = inverse.filtered(parts, b, (s) => 1 - (1 - step * s * s) ** 50);
+  agree(inverse.landweber(A, b, { step, limit: 50 }).x, filter, 1e-9, 'Landweber');
+  agree(inverse.cgls(A, b).x, plain, 1e-6, 'conjugate gradients');
+});
+
+test('a penalty on differences leaves alone what has none', () => {
+  const line = Float64Array.from({ length: 9 }, (_, i) => 2 - 3 * i);
+  agree(inverse.multiply(inverse.differences(9, 2), line), new Float64Array(7), 1e-12, 'second differences');
+  // So however heavy the penalty, the data of a straight line are fitted exactly.
+  const { A } = inverse.differentiation(9);
+  agree(inverse.penalised(A, inverse.multiply(A, line), 100, inverse.differences(9, 2)), line, 1e-8, 'penalised');
+});
+
+test('the noise has the size asked for, and repeats from its seed', () => {
+  const values = Float64Array.from({ length: 2000 }, (_, i) => Math.sin(i));
+  const e = inverse.noise(values, 0.05, 3);
+  assert.ok(Math.abs(inverse.norm(e) / inverse.norm(values) - 0.05) < 1e-12);
+  assert.ok(Math.abs(e.reduce((a, b) => a + b, 0) / e.length) < inverse.norm(e) / e.length ** 0.5 / 10);
+  assert.deepEqual(e, inverse.noise(values, 0.05, 3));
+  assert.notDeepEqual(e, inverse.noise(values, 0.05, 4));
+});
+
+test('the discrepancy principle and early stopping fit as closely as the noise and no closer', () => {
+  const { A, b, e, parts } = noisy();
+  const target = inverse.norm(e);
+  const lambda = inverse.byDiscrepancy((l) => inverse.misfit(A, inverse.tikhonov(parts, b, l), b), target);
+  assert.ok(Math.abs(inverse.misfit(A, inverse.tikhonov(parts, b, lambda), b) / target - 1) < 1e-6);
+  for (const run of [inverse.landweber(A, b, { step: 1 / parts.s[0] ** 2, target }), inverse.cgls(A, b, { target })]) {
+    assert.ok(inverse.misfit(A, run.x, b) <= target && run.iterations > 1);
+  }
+  const step = 1 / parts.s[0] ** 2;
+  assert.ok(inverse.cgls(A, b, { target }).iterations < inverse.landweber(A, b, { step, target }).iterations / 3);
+});
+
+test('the corner of an L is found', () => {
+  // Down the upright, then along the foot, on logarithmic axes.
+  const points = [[1, 100], [1.05, 30], [1.1, 10], [1.2, 3], [4, 2.8], [15, 2.6], [50, 2.5]].map(([misfit, size]) => ({ misfit, size }));
+  assert.equal(inverse.corner(points), 3);
+});
+
+test('every regulariser beats the plain solution, and does better with less noise', () => {
+  const rows = inverse.study([0.1, 0.01, 0.001], 60);
+  for (const name of ['truncated', 'tikhonov', 'smooth', 'landweber', 'cg', 'lcurve']) {
+    for (const [i, row] of rows.entries()) {
+      assert.ok(row[name] < row.naive || row.level < 0.005, `${name} at ${row.level}`);
+      if (i > 0) assert.ok(row[name] < rows[i - 1][name], `${name} falls`);
+    }
+  }
 });

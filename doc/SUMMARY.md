@@ -17,6 +17,7 @@
 - [Triangles](triangles.md)
 - [The method of characteristics](characteristics.md)
 - [Lattice Boltzmann](lattice_boltzmann.md)
+- [Regularisation](regularisation.md)
 - [Measuring convergence](convergence.md)
 
 # Diffusion
