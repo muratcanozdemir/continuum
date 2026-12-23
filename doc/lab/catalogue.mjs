@@ -41,7 +41,7 @@ export const FAMILIES = [
       ['schrodinger', 'Schrödinger equation'],
       ['dirac', 'Dirac equation'],
       ['elasticity', 'Elasticity'],
-      ['geodesics', 'Geodesics'],
+      ['geodesics', 'Geodesics'], ['neural-network', 'Physics-informed network'],
       ['gaussian', 'One Gaussian, many equations'],
     ],
   },

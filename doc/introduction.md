@@ -72,6 +72,7 @@ and a page that explains both. Everything runs in the browser.
 | Dirac | [Dirac equation](dirac.md) | [Lab](lab/dirac/index.html) |
 | Elasticity | [Elasticity](elasticity.md) | [Lab](lab/elasticity/index.html) |
 | Geodesics | [Geodesics](geodesics.md) | [Lab](lab/geodesics/index.html) |
+| Physics-informed network | [Physics-informed network](neural-network.md) | [Lab](lab/neural-network/index.html) |
 | One Gaussian, many equations | [One Gaussian, many equations](gaussian.md) | [Lab](lab/gaussian/index.html) |
 
 A lab's settings are kept in its address, so a copied link opens it as you left
