@@ -22,6 +22,7 @@ equation, its lab.
 - [x] [Lattice Boltzmann](lattice_boltzmann.md): a fluid from colliding particles
 - [x] [Finite elements](finite_elements.md), in one dimension; the elasticity capstone extends them to two
 - [x] [Finite elements on triangles](triangles.md): shapes that no square grid fits
+- [x] [Regularisation](regularisation.md): answers from noisy data that hold still
 
 ## Equations
 
@@ -85,7 +86,11 @@ Equilibrium
 - [x] [A neural network against a classical solver: accuracy and cost](neural-network.md)
 - [x] [One Gaussian, many equations: the same start under each, side by side](gaussian.md)
 
-## Later
+## Inverse problems
 
-- [ ] Inverse problems: running equations backwards from noisy measurements,
-  such as the start from a later temperature, or a hidden source
+Working back from noisy measurements to their cause, with
+[regularisation](regularisation.md).
+
+- [ ] Heat backwards: the start, from a later temperature
+- [ ] A hidden source, from a few sensors
+- [ ] An unknown material: the conductivity, from the temperature

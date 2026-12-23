@@ -70,7 +70,16 @@ import { study as collisions } from '../doc/lab/lattice-flow/problem.mjs';
 
 import { study as shapes } from '../doc/lab/domains/problem.mjs';
 
+import { study as inverted } from '../doc/lab/inverse.mjs';
+
 export const TABLES = {
+  'regularisation.md': () =>
+    [
+      '| Noise | Plain | Truncated | Tikhonov | Smooth | Landweber | Conjugate gradients | L-curve |',
+      '|---|---|---|---|---|---|---|---|',
+      ...inverted().map(({ level, ...errors }) => `| ${100 * level}% | ${Object.values(errors).map((e) => e.toFixed(3)).join(' | ')} |`),
+      '',
+    ].join('\n'),
   'domains.md': () =>
     markdown(
       ['L, uniform', 'L, graded', 'Ring', 'Hole'],

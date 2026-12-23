@@ -30,6 +30,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Triangles](doc/triangles.md) | linear elements on triangle meshes of any shape, assembled into a sparse matrix |
 | [The method of characteristics](doc/characteristics.md) | following paths back: semi-Lagrangian steps of any length |
 | [Lattice Boltzmann](doc/lattice_boltzmann.md) | a viscous fluid from particles that collide and move on |
+| [Regularisation](doc/regularisation.md) | inverting noisy data: truncation, Tikhonov, early stopping and how to choose their strength |
 | [Measuring convergence](doc/convergence.md) | norms of the error and the observed order |
 
 ### Diffusion
