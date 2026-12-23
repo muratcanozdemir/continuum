@@ -64,6 +64,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | [Sine-Gordon](doc/sine-gordon.md) | kinks, breathers and collisions; leapfrog and a semi-implicit scheme; four exact solutions |
 | [Eikonal](doc/eikonal.md) | arrival times of fronts; fast marching and fast sweeping; bending rays and diffraction through a gap |
 | [Hamilton-Jacobi](doc/hamilton-jacobi.md) | corners from smooth starts; Godunov, Lax-Friedrichs, ENO and central schemes; the Hopf-Lax formula |
+| [Kuramoto-Sivashinsky](doc/kuramoto-sivashinsky.md) | order breaking into chaos; exponential time stepping against a mode-by-mode reference; history in space and time |
 
 ### Reaction and diffusion
 

@@ -48,6 +48,7 @@ Nonlinear waves and fronts
 - [x] [Sine-Gordon](sine-gordon.md)
 - [x] [Eikonal](eikonal.md)
 - [x] [Hamilton-Jacobi](hamilton-jacobi.md)
+- [x] [Kuramoto-Sivashinsky](kuramoto-sivashinsky.md): chaos from a short equation
 
 Reaction and diffusion
 
@@ -77,7 +78,6 @@ Equilibrium
 
 ## Next
 
-- [ ] Kuramoto-Sivashinsky: chaos from a short equation
 - [ ] The Stefan problem: melting, with a boundary that is itself unknown
 - [ ] Compressible gas dynamics: shock tubes, then rolls where two streams meet
 - [ ] A neural network against a classical solver: accuracy and cost

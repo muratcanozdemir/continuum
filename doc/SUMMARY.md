@@ -43,6 +43,7 @@
 - [Sine-Gordon equation](sine-gordon.md)
 - [Eikonal equation](eikonal.md)
 - [Hamilton-Jacobi equation](hamilton-jacobi.md)
+- [Kuramoto-Sivashinsky equation](kuramoto-sivashinsky.md)
 
 # Reaction and diffusion
 

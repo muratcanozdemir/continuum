@@ -37,6 +37,7 @@ and a page that explains both. Everything runs in the browser.
 | Sine-Gordon | [Sine-Gordon equation](sine-gordon.md) | [Lab](lab/sine-gordon/index.html) |
 | Eikonal | [Eikonal equation](eikonal.md) | [Lab](lab/eikonal/index.html) |
 | Hamilton-Jacobi | [Hamilton-Jacobi equation](hamilton-jacobi.md) | [Lab](lab/hamilton-jacobi/index.html) |
+| Kuramoto-Sivashinsky | [Kuramoto-Sivashinsky equation](kuramoto-sivashinsky.md) | [Lab](lab/kuramoto-sivashinsky/index.html) |
 
 ## Reaction and diffusion
 
