@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>American options lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>American options lab</h1>
+  <p>An option that may be exercised at any time, stepped back from its expiry. The strike is 1. <a href="../../american-options.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" role="img" aria-label="Option value against share price; the shaded prices are those at which to exercise"></canvas>
+    <canvas id="rod" role="img" aria-label="Value coloured along the prices"></canvas>
+    <p class="legend"><span class="numerical">Numerical</span> <span class="exact">Tree</span> <span class="initial">Payoff</span> · shaded: exercise now</p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Time left</dt><dd id="time"></dd></div>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Δτ</dt><dd id="dt"></dd></div>
+      <div><dt>Value at the strike</dt><dd id="atStrike"></dd></div>
+      <div><dt>Exercise price</dt><dd id="boundary"></dd></div>
+      <div><dt>Sweeps a step</dt><dd id="sweeps"></dd></div>
+      <div><dt>Max error</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Option <select name="initial"></select></label>
+    <label>Scheme <select name="scheme"></select></label>
+    <label><span>Volatility σ = <output id="sigma-value"></output></span>
+      <input name="sigma" type="range" min="0.05" max="0.8" step="0.05"></label>
+    <label><span>Interest rate r = <output id="rate-value"></output></span>
+      <input name="rate" type="range" min="0" max="0.2" step="0.01"></label>
+    <label><span>Dividend yield q = <output id="dividend-value"></output></span>
+      <input name="dividend" type="range" min="0" max="0.2" step="0.01"></label>
+    <label><span>Time step at 160 cells = <output id="step-value"></output></span>
+      <input name="step" type="range" min="0.0001" max="0.2" step="0.0001"></label>
+    <label><span>Grid cells N = <output id="cells-value"></output></span>
+      <input name="cells" type="range" min="40" max="320" step="8"></label>
+    <label>Highest price <select name="rod"><option selected>4</option><option>8</option></select></label>
+    <label>Speed (time units per second) <select name="speed"><option>0.1</option><option selected>0.5</option><option>1</option><option>4</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Where to exercise</h2>
+    <p>The exercise price against the time left, up to 2: <span class="legend"><span class="numerical">Numerical</span> <span class="exact">Tree</span> <span class="initial">Never expiring</span></span></p>
+    <canvas id="history" role="img" aria-label="Exercise price against time left"></canvas>
+    <p id="history-note"></p>
+  </section>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Solve to time 1 on finer and finer grids and compare each with the tree.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Max error</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="../nav.mjs"></script>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

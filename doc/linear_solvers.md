@@ -33,7 +33,8 @@ three unknowns, or its corners fall on the diagonals beside the main one.
 
 Used by the implicit steps of [differences and boundaries](differences.md), and
 through them by most equations in one dimension; directly by
-[Black-Scholes](black-scholes.md), [Fokker-Planck](fokker-planck.md), the
+[Black-Scholes](black-scholes.md), [American options](american-options.md) (which
+also bends the algorithm to respect a floor), [Fokker-Planck](fokker-planck.md), the
 [Stefan problem](stefan.md) and [finite elements](finite_elements.md). In two
 dimensions the matrix is no longer tridiagonal: see
 [grids](grids.md) and [iterative solvers](iterative.md).

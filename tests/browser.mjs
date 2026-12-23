@@ -589,6 +589,45 @@ lab('kuramoto-sivashinsky', async ({ run, text, click, set, until, shot }) => {
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.3);
 });
 
+lab('american-options', async ({ run, text, click, set, until, shot }) => {
+  assert.match(await text('status'), /shaded/);
+  assert.match(await text('history-note'), /^At expiry 1\.000/);
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.5`);
+  await click('play');
+  assert.ok(Number(await text('boundary')) > 0.6 && Number(await text('boundary')) < 0.9);
+  assert.ok(Number(await text('error')) < 2e-3);
+  await shot('running');
+  await set('initial', 'butterfly');
+  assert.match(await text('status'), /wrong/);
+  assert.match(await text('history-note'), /no single/);
+  assert.equal(await run(`document.getElementById('history').hidden`), true);
+  await set('scheme', 'raise');
+  assert.match(await text('status'), /poor/);
+  await set('scheme', 'psor');
+  await click('step');
+  assert.ok(Number(await text('sweeps')) > 1);
+  await set('initial', 'call');
+  assert.match(await text('status'), /European call/);
+  await set('dividend', 0.05);
+  assert.equal(await run(`document.getElementById('history').hidden`), false);
+  await set('initial', 'put');
+  await set('rate', 0);
+  assert.match(await text('status'), /European put/);
+  await set('rate', 0.05);
+  await set('dividend', 0);
+  await set('sigma', 0.6);
+  assert.match(await text('status'), /longer grid/);
+  await set('sigma', 0.3);
+  await set('scheme', 'explicit');
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'brennan-schwartz');
+  await click('refine');
+  assert.ok(Number(await text('order')) > 1.3);
+});
+
 lab('stefan', async ({ run, text, click, set, until, shot }) => {
   assert.equal(await text('status'), 'Stable.');
   await click('play');

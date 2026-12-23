@@ -30,6 +30,7 @@ Diffusion
 - [x] [Heat](heat.md)
 - [x] [Fokker-Planck, which is also the Kolmogorov forward equation](fokker-planck.md)
 - [x] [Black-Scholes](black-scholes.md)
+- [x] [American options](american-options.md): Black-Scholes with an unknown exercise boundary
 - [x] [Stefan](stefan.md): melting, with a boundary that is itself unknown
 
 Waves

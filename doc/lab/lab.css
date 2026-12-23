@@ -30,6 +30,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 1.5rem; 
 canvas { display: block; width: 100%; }
 #profile { height: 22rem; touch-action: none; cursor: crosshair; }
 #rod { height: 1.5rem; }
+#history { height: 16rem; }
 #convergence { height: 16rem; max-width: 36rem; }
 .legend, dt, th { color: var(--muted); font-size: 0.85rem; }
 .legend span::before { content: ''; display: inline-block; width: 1.2em; margin-right: 0.3em; vertical-align: middle; border-top: 3px solid var(--initial); }
