@@ -2,7 +2,7 @@
 // the density.
 
 import { startLab } from '../app.mjs';
-import { simulate } from '../problem.mjs';
+import { simulate, stableConfig } from '../problem.mjs';
 import { drawProfile } from '../plot.mjs';
 import { CASES } from './initial.mjs';
 import { DEFAULTS, densityError, problem, study } from './problem.mjs';
@@ -44,5 +44,5 @@ startLab({
       drawProfile(document.getElementById(name), { start: start[name], u: u[name], reference: reference[name], length: 1, low, high });
     }
   },
-  measure: (config) => study(config),
+  measure: (config) => study(stableConfig(problem, config, 400, 'courant', DEFAULTS.courant)),
 });

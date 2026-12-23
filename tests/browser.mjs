@@ -517,6 +517,10 @@ lab('black-scholes', async ({ run, text, click, set, until, shot }) => {
   await set('initial', 'call');
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+  // The study of the explicit scheme takes steps it is stable for.
+  await set('scheme', 'explicit');
+  await click('refine');
+  assert.ok(Number(await text('order')) > 0.9);
 });
 
 lab('continuity', async ({ run, text, click, set, until, shot }) => {
@@ -728,6 +732,10 @@ lab('laplace', async ({ run, text, click, set, until, shot }) => {
   await set('initial', 'sine');
   await click('refine');
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
+  // The grid is exact for this one, so there is no order to measure.
+  await set('initial', 'saddle');
+  await click('refine');
+  assert.match(await text('order'), /rounding/);
 });
 
 lab('poisson', async ({ send, run, text, click, set, until, shot }) => {

@@ -79,7 +79,7 @@ function tank(c, n) {
   const m = 1600;
   // The reference has no reference of its own.
   if (n >= m) return () => new Float64Array(2 * n);
-  const fine = problem({ ...c, scheme: 'monotonized-central' }, m);
+  const fine = problem({ ...c, scheme: 'monotonized-central', courant: Math.min(c.courant, DEFAULTS.courant) }, m);
   const every = m / n;
   let state = fine.start;
   let now = 0;

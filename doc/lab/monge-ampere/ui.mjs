@@ -20,5 +20,5 @@ startStationaryLab({
     const values = [...run.reference(), ...run.u];
     return { low: Math.min(...values), high: Math.max(...values) };
   },
-  remark: ({ branch }) => (branch === 'concave' ? 'This is the other solution: concave, with the same edges and the same determinant.' : ''),
+  remark: ({ branch }) => (branch === 'concave' ? 'This is the other solution: concave, with the same edges and the same determinant. The exact solution shown, and the error, are the convex one.' : ''),
 });

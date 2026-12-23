@@ -1,7 +1,7 @@
 // What the Hamilton-Jacobi lab adds to the shared page.
 
 import { initialChoices, startLab } from '../app.mjs';
-import { converge, simulate } from '../problem.mjs';
+import { converge, simulate, stableConfig } from '../problem.mjs';
 import { SHAPES } from './initial.mjs';
 import { DEFAULTS, problem } from './problem.mjs';
 
@@ -23,5 +23,5 @@ startLab({
     if (config.courant > 1) return { warn, text: 'Unstable: C is above 1.' };
     return { warn, text: 'Stable. Compared with the Hopf-Lax formula.' };
   },
-  measure: (config) => converge(problem, config, 0.5, [50, 100, 200, 400]),
+  measure: (config) => converge(problem, stableConfig(problem, config, 400, 'courant', DEFAULTS.courant), 0.5, [50, 100, 200, 400]),
 });
