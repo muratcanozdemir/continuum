@@ -27,3 +27,6 @@ const nodes = [0, 0.1, 0.15, 0.4, 0.8, 1];
 const u = solve(nodes, { f: () => 2 });
 nodes.forEach((x, i) => assert.ok(Math.abs(u[i] - x * (1 - x)) < 1e-12));
 ```
+
+The [elasticity](elasticity.md) capstone takes the same idea to two dimensions,
+with bilinear squares in place of hats.

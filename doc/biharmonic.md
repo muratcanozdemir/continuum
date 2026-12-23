@@ -70,7 +70,7 @@ The maximum error for the clamped plate with the known answer:
 
 ## Things to try
 
-1. Switch between **clamped** and **simply supported**: the free edge sags three
+1. Switch between **clamped** and **simply supported**: the edge free to tilt sags three
    times as far.
 2. Race the three methods.
 3. Paint a load.

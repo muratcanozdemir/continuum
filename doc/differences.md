@@ -31,8 +31,8 @@ so has a system to solve, `(1 - k D2) x = rhs`:
 ## What it does to a wave
 
 On a ring, `cos(θi)` is turned into itself times `-4 sin²(θ/2)`, where the true
-second derivative would give `-θ²`. Every stability and dispersion result in the
-equation pages comes from this number:
+second derivative would give `-θ²`. The stability and dispersion of the difference
+schemes in the equation pages come from this number:
 
 ```js
 import assert from 'node:assert/strict';
@@ -46,4 +46,7 @@ for (let i = 0; i <= 24; i++) {
 }
 ```
 
-Used by the [heat](heat.md) and [wave](wave.md) equations.
+Used by the [heat](heat.md), [wave](wave.md), [membrane](membrane.md),
+[telegraph](telegraph.md), [sine-Gordon](sine-gordon.md),
+[Fisher-KPP](fisher.md), [Allen-Cahn](allen-cahn.md) and
+[Gray-Scott](gray-scott.md) equations.

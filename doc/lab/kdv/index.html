@@ -17,7 +17,7 @@
   <section>
     <canvas id="profile" role="img" aria-label="Wave height round the ring. Drag to draw the initial wave."></canvas>
     <canvas id="rod" role="img" aria-label="The ring coloured by height"></canvas>
-    <p class="legend"><span class="numerical">Numerical</span> <span class="exact">Exact</span> <span class="initial">Initial</span> · drag on the plot to draw your own start</p>
+    <p class="legend"><span class="numerical">Numerical</span> <span class="exact">Reference</span> <span class="initial">Initial</span> · drag on the plot to draw your own start</p>
     <div class="buttons">
       <button type="button" id="play">Play</button>
       <button type="button" id="step">Step</button>
@@ -46,7 +46,7 @@
   </form>
   <section class="wide">
     <h2>Convergence</h2>
-    <p>Solve to time 1 on finer and finer grids and compare each with the exact solution.</p>
+    <p>Solve to time 1 on finer and finer grids and compare each with the reference.</p>
     <button type="button" id="refine">Measure</button>
     <div id="convergence-result" hidden>
       <p>Observed order on the finest grids: <strong id="order"></strong></p>

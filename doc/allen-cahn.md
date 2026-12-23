@@ -19,7 +19,8 @@ Give each state a cost, the free energy
 
 and let `u` run downhill on it as fast as it can. The result is the equation
 above. Allen and Cahn wrote it for the boundaries between grains in a metal. It
-does not conserve `u`; its conserving cousin is Cahn-Hilliard.
+does not conserve `u`; its conserving cousin is
+[Cahn-Hilliard](cahn-hilliard.md).
 
 ## Walls
 

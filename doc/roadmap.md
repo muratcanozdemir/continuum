@@ -19,7 +19,7 @@ equation, its lab.
 - [x] [Staggered grids](staggered.md)
 - [x] [The method of characteristics](characteristics.md): semi-Lagrangian stepping
 - [x] [Lattice Boltzmann](lattice_boltzmann.md): a fluid from colliding particles
-- [x] [Finite elements](finite_elements.md), in one dimension; the plate capstone extends them to two
+- [x] [Finite elements](finite_elements.md), in one dimension; the elasticity capstone extends them to two
 
 ## Equations
 
@@ -71,6 +71,18 @@ Equilibrium
 - [x] [Maxwell, with the electromagnetic wave equation: fields on a staggered grid](maxwell.md)
 - [x] [Schrödinger: a packet meeting a barrier](schrodinger.md)
 - [x] [Dirac](dirac.md)
-- [x] [Elasticity, moving and static: a loaded plate, from finite elements](elasticity.md)
+- [x] [Elasticity, moving and static: a loaded beam, from finite elements](elasticity.md)
 - [x] [Einstein: geodesics in a curved spacetime, which is where a browser can start](geodesics.md)
 - [x] [One Gaussian, many equations: the same start under each, side by side](gaussian.md)
+
+## Next
+
+- [ ] Kuramoto-Sivashinsky: chaos from a short equation
+- [ ] The Stefan problem: melting, with a boundary that is itself unknown
+- [ ] Compressible gas dynamics: shock tubes, then rolls where two streams meet
+- [ ] A neural network against a classical solver: accuracy and cost
+
+## Later
+
+- [ ] Inverse problems: running equations backwards from noisy measurements,
+  such as the start from a later temperature, or a hidden source

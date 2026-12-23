@@ -40,7 +40,7 @@ function frame(g, width, height, colour, xTicks, yTicks, x, y) {
   }
 }
 
-/** The mapping between a pointer on the profile plot and (position, temperature). */
+/** The mapping between a pointer on the profile plot and (position, value). */
 export function profileScale(canvas, low, high) {
   const { width, height } = canvas.getBoundingClientRect();
   const w = width - PAD.left - PAD.right;
@@ -99,7 +99,7 @@ export function drawProfile(canvas, { start, u, reference, length, origin = 0, l
   g.restore();
 }
 
-/** The rod seen as a strip, coloured from cold to hot. */
+/** The line seen as a strip, coloured from cold to hot. */
 export function drawRod(canvas, u, low, high) {
   const { g, width, height } = prepare(canvas);
   const w = width - PAD.left - PAD.right;
