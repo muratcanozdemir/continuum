@@ -84,6 +84,7 @@ and a page that explains both. Everything runs in the browser.
 |---|---|---|
 | Heat backwards | [Heat backwards](heat-backwards.md) | [Lab](lab/heat-backwards/index.html) |
 | Hidden sources | [Hidden sources](hidden-source.md) | [Lab](lab/hidden-source/index.html) |
+| Unknown materials | [Unknown materials](conductivity.md) | [Lab](lab/conductivity/index.html) |
 
 A lab's settings are kept in its address, so a copied link opens it as you left
 it. A start you have drawn is not kept.

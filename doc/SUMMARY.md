@@ -84,3 +84,4 @@
 
 - [Heat backwards](heat-backwards.md)
 - [Hidden sources](hidden-source.md)
+- [Unknown materials](conductivity.md)

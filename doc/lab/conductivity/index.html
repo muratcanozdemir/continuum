@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unknown material lab - Continuum</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Unknown material lab</h1>
+  <p>A rod is heated evenly and its ends are held. Its temperature is read along it, with noise. How well does each part of it conduct? <a href="../../conductivity.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" role="img" aria-label="The recovered conductivity and the true one; the shaded stretch is hardly heard"></canvas>
+    <p class="legend"><span class="numerical">Recovered a</span> <span class="exact">True</span> <span class="initial">First guess</span> · shaded: hardly heard</p>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Error of a</dt><dd id="error"></dd></div>
+      <div><dt>Misfit</dt><dd id="misfit"></dd></div>
+      <div><dt>Passes</dt><dd id="passes"></dd></div>
+      <div><dt>λ</dt><dd id="lambda"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Material <select name="initial"></select></label>
+    <label>Experiments <select name="experiment"></select></label>
+    <label>Method <select name="method"></select></label>
+    <label><span>Noise = <output id="noise-value"></output></span>
+      <input name="noise" type="range" min="-4" max="-2" step="0.1"></label>
+    <label><span>Regularisation <output id="factor-value"></output> the automatic choice</span>
+      <input name="factor" type="range" min="-2" max="2" step="0.1"></label>
+    <label>Sample of noise <select name="seed"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>The temperature</h2>
+    <p>Of the last experiment: what was read, and what the recovered material would give.</p>
+    <p class="legend"><span class="numerical">Recovered material</span> <span class="exact">Without noise</span> <span class="initial">Read</span></p>
+    <canvas id="reading" class="second" role="img" aria-label="The temperature readings and the fit to them"></canvas>
+  </section>
+  <section class="wide">
+    <h2>What the readings hear</h2>
+    <p>How much all the readings together change with a at each place, as a fraction of the most. Below the thin line they are all but deaf.</p>
+    <canvas id="heard" class="second" role="img" aria-label="Sensitivity of the readings to the conductivity along the rod"></canvas>
+  </section>
+  <section class="wide">
+    <h2>Convergence as the noise goes</h2>
+    <p>The same experiments and method with less and less noise.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <table><thead><tr><th>Noise</th><th>Error of a</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="../nav.mjs"></script>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>
