@@ -1274,3 +1274,34 @@ lab('conductivity', async ({ run, text, click, set, until, shot }) => {
   await run(`location.hash = 'initial=layer&method=newton-smooth'`);
   await until(`document.getElementById('passes').textContent === '15'`);
 });
+
+lab('heat-plate', async ({ send, run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  const picture = () => run(`document.getElementById('profile').toDataURL()`);
+  const before = await picture();
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.3`);
+  await click('play');
+  assert.notEqual(await picture(), before);
+  assert.ok(Number(await text('error')) < 0.05);
+  await shot('running');
+  const box = await run(`JSON.parse(JSON.stringify(document.getElementById('profile').getBoundingClientRect()))`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, x: box.x + 0.7 * box.width, y: box.y + 0.3 * box.height, button: 'left', buttons: 1, clickCount: 1 });
+  }
+  assert.equal(await run(`document.getElementById('controls').elements.initial.value`), 'drawn');
+  await set('initial', 'square');
+  await set('r', Math.log10(0.4));
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'adi');
+  await set('r', Math.log10(5));
+  assert.match(await text('status'), /rings/);
+  await set('r', Math.log10(0.2));
+  await set('initial', 'gaussian');
+  await set('boundary', 'neumann');
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
+  assert.ok(Math.abs(Number(await text('order')) - 2) < 0.3);
+});

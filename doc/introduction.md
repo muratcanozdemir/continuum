@@ -9,6 +9,7 @@ and a page that explains both. Everything runs in the browser.
 | Equation | Read | Play |
 |---|---|---|
 | Heat | [Heat equation](heat.md) | [Lab](lab/heat/index.html) |
+| Heat on a plate | [Heat on a plate](heat-plate.md) | [Lab](lab/heat-plate/index.html) |
 | Fokker-Planck | [Fokker-Planck equation](fokker-planck.md) | [Lab](lab/fokker-planck/index.html) |
 | Black-Scholes | [Black-Scholes equation](black-scholes.md) | [Lab](lab/black-scholes/index.html) |
 | American options | [American options](american-options.md) | [Lab](lab/american-options/index.html) |
