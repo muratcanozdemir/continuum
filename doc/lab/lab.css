@@ -1,27 +1,32 @@
+/* Colours and fonts come from the main site's /theme/v1/tokens.css; the
+   fallbacks are for a preview served without it. */
 :root {
   color-scheme: light dark;
-  --bg: #fff;
-  --text: #1c1e21;
-  --muted: #62676e;
-  --grid: #e3e5e8;
-  --numerical: #1f6feb;
+  --bg: var(--color-paper, #fff);
+  --text: var(--color-ink, #1c1e21);
+  --muted: var(--color-muted, #62676e);
+  --grid: var(--color-rule, #e3e5e8);
+  --numerical: var(--color-accent, #1f6feb);
   --exact: #d1540b;
   --initial: #9aa0a8;
-  --warn: #c62828;
+  --warn: var(--color-error, #c62828);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #15171a;
-    --text: #e6e8eb;
-    --muted: #9aa0a8;
-    --grid: #2c3036;
-    --numerical: #6ea8ff;
+    --bg: var(--color-graphite, #15171a);
+    --text: var(--color-graphite-ink, #e6e8eb);
+    --muted: var(--color-graphite-muted, #9aa0a8);
+    --grid: var(--color-graphite-glyph-1, #2c3036);
+    --numerical: var(--color-accent-2, #6ea8ff);
     --exact: #ff9a5c;
     --initial: #5f666f;
     --warn: #ff7b72;
   }
+  /* The labs follow the system, so the shared bar is darkened here rather than by data-mco-dark. */
+  html .mco-bar { --mco-paper: var(--color-graphite); --mco-hover: var(--color-graphite-2); --mco-ink: var(--color-graphite-ink); --mco-rule: var(--color-graphite-glyph-1); --mco-accent: var(--color-accent-2); }
 }
-body { margin: 0 auto; max-width: 62rem; padding: 1rem; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+body { margin: 0 auto; max-width: 62rem; padding: 1rem; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font-body, system-ui, sans-serif); }
+h1, h2 { font-family: var(--font-display, system-ui, sans-serif); }
 a { color: var(--numerical); }
 h1 { margin: 0; font-size: 1.5rem; }
 h2 { font-size: 1.15rem; }
