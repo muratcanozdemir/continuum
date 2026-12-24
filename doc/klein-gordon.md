@@ -31,7 +31,9 @@ The lab draws the frequency of the equation and of the scheme together.
 
 ## The exact solution
 
-Mode by mode, with the [fast transform](fourier.md):
+Mode by mode, with the [fast transform](fourier.md). It takes one thing from the
+code it checks: the dispersion relation `frequency`, `ω² = c²k² + m²`, is the
+solver module's. It is therefore a check of the schemes, not of that formula.
 
 ```js
 {{#include lab/spectral.mjs:evolve}}

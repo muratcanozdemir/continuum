@@ -1,5 +1,9 @@
 // The exact solution mode by mode, from the initial condition alone.
 
+// Shared with what it checks: the dispersion relation, frequency(), comes from the
+// solver's module. A mistake there would move both, so this reference tests the
+// schemes' stepping and not that formula.
+
 import { evolve } from '../spectral.mjs';
 import { frequency } from './solver.mjs';
 

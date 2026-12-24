@@ -1,4 +1,9 @@
 // What the schemes are compared with.
+//
+// The fine reference is not wholly independent of the solver: both take the
+// second difference from stencil.mjs and their time integrators, though different
+// ones, from integrators.mjs.
+// The front formula below shares nothing.
 
 import { secondDifference } from '../stencil.mjs';
 import { INTEGRATORS } from '../integrators.mjs';
