@@ -52,7 +52,10 @@ where the diffusion does. The explicit step is first order in time and needs
 The front, where the start is the front and the line has ends. The formula is
 for the whole line, so on a short domain or with a wide front the ends show up as
 an error that no grid removes. For any other start, and on a ring, the reference
-is a different method on a finer grid:
+is a different method on a finer grid. It shares two parts with the schemes it
+checks, the [second difference](differences.md) and the module of
+[integrators](integrators.md), though it uses a different one from it. A mistake in the difference would not show here;
+the front formula shares neither.
 
 ```js
 {{#include lab/fisher/exact.mjs:reference}}

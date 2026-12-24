@@ -10,6 +10,8 @@ writing a helper, look at the foundations and use or extend what is there.
 1. **The solver** in `doc/lab/<name>/`, with no dependencies and no access to the page,
    so that Node can test it.
 2. **An exact or independent reference** that shares no code with the solver.
+   Where it does share some, a comment in the reference and a sentence on the page
+   say what, and what the comparison therefore cannot catch.
 3. **Tests** in `tests/`: what the scheme conserves, where it is stable and where
    it is not, and its observed order of convergence.
 4. **The study** in `doc/lab/<name>/study.mjs`, where the page has a Measure
