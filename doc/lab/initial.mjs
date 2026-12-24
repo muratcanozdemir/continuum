@@ -24,3 +24,6 @@ export function interpolate(values) {
 export function sample(f, n) {
   return Float64Array.from({ length: n + 1 }, (_, i) => f(i / n));
 }
+
+/** The start a config names, as a function: one of the shapes or the drawing. */
+export const profileOf = ({ initial, drawn }, shapes) => (initial === 'drawn' ? interpolate(drawn) : shapes[initial].f);

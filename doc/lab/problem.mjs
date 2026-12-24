@@ -16,6 +16,7 @@
 //     triangles?  -> {x, y, triangles}: a mesh with a value at each node
 //   }
 
+import { eachGrid } from './progress.mjs';
 import { maxError } from './measure.mjs';
 import { createRun } from './run.mjs';
 
@@ -63,7 +64,7 @@ export function stableConfig(problem, config, n, key, from) {
 
 /** The maximum error at the given time on each grid. */
 export function converge(problem, config, time, grids) {
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const p = problem(config, n);
     const steps = Math.max(1, Math.ceil(time / p.dt - 1e-9));
     const next = p.stepper(time / steps);

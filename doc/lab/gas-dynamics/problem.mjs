@@ -1,6 +1,7 @@
 // A gas tube as a problem for problem.mjs. The state is the density in every
 // cell, then the momentum, then the energy.
 
+import { eachGrid } from '../progress.mjs';
 import { EULER, SCHEMES, pressure, velocity } from './solver.mjs';
 import { riemann } from './exact.mjs';
 import { CASES } from './initial.mjs';
@@ -77,7 +78,7 @@ export function densityError(a, b) {
 /** The mean error in density on finer and finer grids, at the case's own time. */
 export function study(config, grids = [50, 100, 200, 400]) {
   const { time } = CASES[{ ...DEFAULTS, ...config }.initial];
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const p = problem(config, n);
     const steps = Math.ceil(time / p.dt - 1e-9);
     const next = p.stepper(time / steps);

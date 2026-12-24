@@ -5,7 +5,7 @@ import { initialChoices, startLab } from '../app.mjs';
 import { simulate } from '../problem.mjs';
 import { drawField } from '../plot.mjs';
 import { SHAPES } from './initial.mjs';
-import { DEFAULTS, problem, study } from './problem.mjs';
+import { DEFAULTS, problem } from './problem.mjs';
 
 const ROWS = 200;
 const EVERY = 0.5; // time between the rows of the history
@@ -51,5 +51,4 @@ startLab({
     // Newest at the top. The top row of drawField is the last one given.
     drawField(document.getElementById('history'), run.history, -3, 3, run.config.cells);
   },
-  measure: (config) => study(config),
 });

@@ -1,7 +1,7 @@
 // What the Schrodinger lab adds to the shared page.
 
 import { startLab } from '../app.mjs';
-import { converge, simulate } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { CASES, DEFAULTS, problem } from './problem.mjs';
 
 startLab({
@@ -35,6 +35,4 @@ startLab({
       error: run.blownUp ? '-' : error.toExponential(2),
     };
   },
-  // Split-step is exact for a free packet, so the study is of Crank-Nicolson.
-  measure: (config) => converge(problem, { ...config, initial: 'free', scheme: 'crank-nicolson', step: 0.005 }, 5, [256, 512, 1024, 2048]),
 });

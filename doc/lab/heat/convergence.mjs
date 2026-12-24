@@ -1,5 +1,6 @@
 // How fast the error falls as the grid is refined.
 
+import { eachGrid } from '../progress.mjs';
 import { SCHEMES, applyBoundary, step } from './solver.mjs';
 import { exactSolution } from './exact.mjs';
 import { sample } from '../initial.mjs';
@@ -13,7 +14,7 @@ import { GRIDS, maxError } from '../measure.mjs';
 export function convergence({ scheme, initial, boundary, length, alpha, time, left = 0, right = 0, grids = GRIDS }) {
   const theta = SCHEMES[scheme];
   const exact = exactSolution({ initial: (x) => initial(x / length), boundary, length, alpha, left, right });
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const dx = length / n;
     const target = theta === 0 ? (0.4 * dx * dx) / alpha : (time * 8) / (10 * n);
     const steps = Math.max(1, Math.ceil(time / target));

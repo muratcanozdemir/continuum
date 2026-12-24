@@ -1,7 +1,7 @@
 // What the lattice Boltzmann lab adds to the shared page.
 
 import { startLab } from '../app.mjs';
-import { CASES, COLLISIONS, DEFAULTS, race, study } from './problem.mjs';
+import { CASES, COLLISIONS, DEFAULTS, race } from './problem.mjs';
 
 const VORTICITY = { cylinder: 15, cavity: 5, vortex: 2 };
 const SPEED = { cylinder: 2, cavity: 1, vortex: 1 };
@@ -46,5 +46,4 @@ startLab({
       centre: initial === 'cavity' ? `${pair(measured.centre, measured.otherCentre)}${run.ghia ? ` (published ${run.ghia})` : ''}` : '-',
     };
   },
-  measure: (config) => study(config),
 });

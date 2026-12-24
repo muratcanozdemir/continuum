@@ -1,5 +1,6 @@
 // How fast the error falls as the grid is refined.
 
+import { eachGrid } from '../progress.mjs';
 import { step } from './solver.mjs';
 import { exactSolution } from './exact.mjs';
 import { startState } from './start.mjs';
@@ -18,7 +19,7 @@ export const FTCS_GRIDS = [16, 32, 64, 128, 256];
  */
 export function convergence({ scheme, profile, boundary, length, velocity, inflow = 0, time, grids }) {
   const exact = exactSolution({ initial: (x) => profile(x / length), boundary, length, velocity, inflow });
-  return (grids ?? (scheme === 'ftcs' ? FTCS_GRIDS : FINE_GRIDS)).map((n) => {
+  return eachGrid(grids ?? (scheme === 'ftcs' ? FTCS_GRIDS : FINE_GRIDS), (n) => {
     const dx = length / n;
     const target = scheme === 'ftcs' ? (dx * dx) / (2 * velocity * velocity) : (0.8 * dx) / Math.abs(velocity);
     const steps = Math.max(1, Math.ceil(time / target));

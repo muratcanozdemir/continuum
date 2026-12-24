@@ -1,7 +1,7 @@
 // What the continuity lab adds to the shared page.
 
 import { initialChoices, startLab } from '../app.mjs';
-import { converge, simulate, stableConfig } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { DEFAULTS, problem } from './problem.mjs';
 
 startLab({
@@ -18,5 +18,4 @@ startLab({
     if (!stable) return { warn, text: 'Unstable: C is above 1.' };
     return { warn, text: 'Stable. The total is kept, and the density piles up where the flow is slow.' };
   },
-  measure: (config) => converge(problem, stableConfig(problem, config, 2048, 'courant', DEFAULTS.courant), 1, [256, 512, 1024, 2048]),
 });

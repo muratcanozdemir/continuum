@@ -2,11 +2,11 @@
 // ripple grows, beside how fast theory says it should.
 
 import { startLab } from '../app.mjs';
-import { simulate, stableConfig } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { drawProfile } from '../plot.mjs';
 import { MICHALKE } from './exact.mjs';
 import { CASES } from './initial.mjs';
-import { DEFAULTS, WIDTH, amplitude, problem, study } from './problem.mjs';
+import { DEFAULTS, WIDTH, amplitude, problem } from './problem.mjs';
 
 const EVERY = 0.1; // time between samples of the ripple's size
 const SPAN = 6; // the time the growth plot covers
@@ -91,5 +91,4 @@ startLab({
     const line = run.sizes.map((_, i) => run.sizes[at] + (theory(speed0) * (i - at) * EVERY) / Math.LN10);
     drawProfile(document.getElementById('growth'), { start: line.map(() => NaN), u: run.sizes, reference: line, length: SPAN, low: -3.5, high: -0.5 });
   },
-  measure: (config) => study(stableConfig(problem, config, 64, 'courant', DEFAULTS.courant)),
 });

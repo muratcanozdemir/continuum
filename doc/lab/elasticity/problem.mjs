@@ -1,5 +1,6 @@
 // The cases as problems for problem.mjs.
 
+import { eachGrid } from '../progress.mjs';
 import { apply, elementStiffness, gradients, leapfrog, lumpedMass, material, nodes, strains } from './solver.mjs';
 import { boxMode, cantilever, manufactured, speeds } from './exact.mjs';
 
@@ -140,7 +141,7 @@ export function problem(config, cells = DEFAULTS.cells) {
 
 /** The largest error on finer and finer grids, for the square with a known answer. */
 export function study(config, grids = [8, 16, 32, 64]) {
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const p = problem({ ...config, initial: 'known' }, n);
     const next = p.stepper(1);
     let u = p.start;

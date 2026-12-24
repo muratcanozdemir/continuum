@@ -1,5 +1,6 @@
 // The two streams as a problem on n by n cells.
 
+import { eachGrid } from '../progress.mjs';
 import { GAMMA, primitives, step } from './solver.mjs';
 import { MICHALKE, ripple } from './exact.mjs';
 import { CASES } from './initial.mjs';
@@ -69,7 +70,7 @@ export function problem(config, n = DEFAULTS.cells) {
 // ANCHOR: study
 /** The mean error in the density of the carried ripple on finer and finer grids. */
 export function study(config, grids = [16, 32, 64]) {
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const p = problem({ ...config, initial: 'ripple' }, n);
     const steps = Math.ceil(0.5 / p.dt - 1e-9);
     const next = p.stepper(0.5 / steps);

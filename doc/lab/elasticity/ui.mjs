@@ -2,7 +2,7 @@
 
 import { startLab } from '../app.mjs';
 import { simulate } from '../problem.mjs';
-import { CASES, DEFAULTS, problem, study } from './problem.mjs';
+import { CASES, DEFAULTS, problem } from './problem.mjs';
 
 startLab({
   plane: true,
@@ -50,5 +50,4 @@ startLab({
       error: run.config.initial === 'beam' ? '-' : show(error, (x) => x.toExponential(2)),
     };
   },
-  measure: (config) => study(config),
 });

@@ -97,12 +97,16 @@ function lab(name, drive) {
       return result.value;
     };
     const text = (id) => run(`document.getElementById('${id}').textContent`);
-    const click = (id) => run(`document.getElementById('${id}').click()`);
+    const click = async (id) => {
+      await run(`document.getElementById('${id}').click()`);
+      // Measure works away from the page: wait for its answer.
+      if (id === 'refine') await until(`!document.getElementById('refine').dataset.busy`, 1200);
+    };
     const set = (name, value) =>
       run(`(() => { const e = document.getElementById('controls').elements['${name}']; e.value = '${value}';
         e.dispatchEvent(new Event('input', { bubbles: true })); })()`);
-    const until = async (expression) => {
-      for (let i = 0; i < 200; i++) {
+    const until = async (expression, tries = 200) => {
+      for (let i = 0; i < tries; i++) {
         if (await run(expression)) return;
         await new Promise((done) => setTimeout(done, 50));
       }
@@ -822,6 +826,23 @@ const worstFrame = `new Promise((done) => {
 })`;
 
 lab('helmholtz', async ({ run, text, click, set, until, shot }) => {
+  // Measure leaves the page free, says how far it is and can be cancelled.
+  const button = () => text('refine');
+  const busy = () => run(`!document.getElementById('measuring').hidden`);
+  await set('cells', 16);
+  await run(`document.getElementById('refine').click()`);
+  assert.equal(await button(), 'Cancel');
+  assert.equal(await busy(), true);
+  assert.match(await run(`document.getElementById('measuring').textContent`), /^ Measuring/);
+  await run(`document.getElementById('refine').click()`);
+  assert.equal(await button(), 'Measure');
+  assert.equal(await busy(), false);
+  assert.equal(await run(`document.getElementById('convergence-result').hidden`), true);
+  await click('refine');
+  assert.equal(await busy(), false);
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
+  await set('cells', 32);
+
   // The dearest steps asked for fastest: a direct solve each, and the page stays awake.
   await set('cells', 128);
   await set('speed', 2000);

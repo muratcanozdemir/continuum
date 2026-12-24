@@ -2,7 +2,7 @@
 
 import { startLab } from '../app.mjs';
 import { simulate } from '../problem.mjs';
-import { CASES, DEFAULTS, electricError, problem, study } from './problem.mjs';
+import { CASES, DEFAULTS, electricError, problem } from './problem.mjs';
 
 startLab({
   plane: true,
@@ -33,5 +33,4 @@ startLab({
       error: show(electricError(n, run.u, run.reference()), (x) => x.toExponential(2)),
     };
   },
-  measure: (config) => study(config, 0.5, [64, 128, 256]),
 });

@@ -3,7 +3,6 @@
 import { initialChoices, startLab } from '../app.mjs';
 import { BOUNDARIES, SCHEMES, stabilityLimit } from './solver.mjs';
 import { DEFAULTS, createSimulation } from './simulation.mjs';
-import { convergence } from './convergence.mjs';
 
 const BOUNDARY_LABELS = { fixed: 'Fixed ends (reflect upside down)', free: 'Free ends (reflect upright)', periodic: 'Periodic (a ring)' };
 
@@ -58,6 +57,4 @@ startLab({
       error: run.blownUp ? '-' : error.toExponential(2),
     };
   },
-  measure: ({ scheme, motion, boundary, speed, length }, profile) =>
-    convergence({ scheme, profile, motion, boundary, length, speed, time: 1 }),
 });

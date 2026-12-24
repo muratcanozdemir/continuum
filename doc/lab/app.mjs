@@ -1,8 +1,9 @@
 // What every lab does with its page: reads the controls, plays the run in time,
 // lets a start be drawn, and measures convergence. Each lab says what is its own.
 
-import { INITIAL, interpolate, sample } from './initial.mjs';
+import { INITIAL, sample } from './initial.mjs';
 import { observedOrder } from './measure.mjs';
+import { createMeasure } from './measuring.mjs';
 import { createPace } from './pace.mjs';
 import { drawConvergence, drawField, drawMesh, drawPaths, drawProfile, drawRod, drawTriangles, profileScale } from './plot.mjs';
 import { DRAWN, brush, samplePlane } from './plane.mjs';
@@ -21,7 +22,6 @@ const DRAWN_NODES = 128;
  * limits       (config, run) -> { low, high } of the plot
  * describe     (run) -> { text, warn }; also shows what depends on the controls
  * readouts     run -> { id of an element: text }
- * measure      (config, profile) -> convergence rows
  * redraw       optional (run), for drawings of the lab's own, on each reset
  * frame        optional (run), for those that change as it runs
  * plane        true where the state is a field over the unit square
@@ -36,7 +36,6 @@ export function startLab({
   limits,
   describe,
   readouts = plainReadouts,
-  measure,
   redraw = () => {},
   frame = () => {},
   // A lab over a square draws fields, not lines, and paints with a brush.
@@ -102,6 +101,7 @@ export function startLab({
   }
 
   function forget() {
+    stopMeasuring();
     measured = null;
     $('convergence-result').hidden = true;
   }
@@ -150,10 +150,7 @@ export function startLab({
     requestAnimationFrame(tick);
   }
 
-  function refine() {
-    const { config } = run;
-    const profile = config.initial === 'drawn' ? interpolate(drawn) : shapes[config.initial].f;
-    const rows = measure(config, profile);
+  function refined(rows) {
     measured = rows;
     $('convergence-result').hidden = false;
     drawConvergence($('convergence'), rows);
@@ -170,6 +167,8 @@ export function startLab({
       }),
     );
   }
+
+  const stopMeasuring = createMeasure($('refine'), () => run.config, refined);
 
   // Drawing: dragging over the plot sets the initial condition.
   let stroke = null;
@@ -256,7 +255,6 @@ export function startLab({
     setPlaying(false);
     reset();
   });
-  $('refine').addEventListener('click', refine);
   // The canvases take their colours when drawn, so a change of theme redraws.
   const repaint = () => {
     draw();

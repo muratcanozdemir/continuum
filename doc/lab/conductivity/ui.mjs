@@ -2,8 +2,9 @@
 // afresh from the same experiments.
 
 import { drawProfile } from '../plot.mjs';
+import { createMeasure } from '../measuring.mjs';
 import { keepInAddress } from '../url.mjs';
-import { DEFAULTS, EXPERIMENTS, METHODS, SHAPES, againstNoise, solve } from './problem.mjs';
+import { DEFAULTS, EXPERIMENTS, METHODS, SHAPES, solve } from './problem.mjs';
 
 const DEAF = 0.1; // of the most any element is heard
 
@@ -72,13 +73,14 @@ function update() {
   const { text, warn } = status(settings);
   $('status').classList.toggle('warn', warn);
   $('status').textContent = text;
+  stopMeasuring();
   $('convergence-result').hidden = true;
   draw();
 }
 
-function measure() {
+function show(rows) {
   $('rows').replaceChildren(
-    ...againstNoise(config()).map(({ level, error }) => {
+    ...rows.map(({ level, error }) => {
       const tr = document.createElement('tr');
       for (const text of [percent(level), percent(error)]) tr.append(Object.assign(document.createElement('td'), { textContent: text }));
       return tr;
@@ -106,7 +108,7 @@ form.addEventListener('input', () => {
   address.remember();
   update();
 });
-$('refine').addEventListener('click', measure);
+const stopMeasuring = createMeasure($('refine'), config, show);
 // The canvases take their colours when drawn, so a change of theme redraws.
 window.addEventListener('resize', draw);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);

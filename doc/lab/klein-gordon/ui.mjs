@@ -1,7 +1,7 @@
 // What the Klein-Gordon lab adds to the shared page.
 
 import { initialChoices, startLab } from '../app.mjs';
-import { converge, simulate, stableConfig } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { drawCurves } from '../plot.mjs';
 import { SCHEMES, frequency, groupSpeed, schemeFrequency } from './solver.mjs';
 import { SHAPES } from './initial.mjs';
@@ -39,7 +39,6 @@ startLab({
     const speed = groupSpeed((2 * Math.PI * 12) / config.length, config.speed, config.m);
     return { warn, text: `Stable. The packet should travel at ${speed.toFixed(3)}.` };
   },
-  measure: (config) => converge(problem, stableConfig(problem, config, 512, 'courant', DEFAULTS.courant), 1, [64, 128, 256, 512]),
   redraw({ config, dt, dx }) {
     const { speed, m, courant, scheme } = config;
     const thetas = Array.from({ length: 101 }, (_, i) => (Math.PI * i) / 100);

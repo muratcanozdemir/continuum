@@ -4,7 +4,7 @@
 import { startLab } from '../app.mjs';
 import { drawField, drawProfile } from '../plot.mjs';
 import { CASES } from './initial.mjs';
-import { DEFAULTS, errorField, grounds, loss, simulation, study } from './problem.mjs';
+import { DEFAULTS, errorField, grounds, loss, simulation } from './problem.mjs';
 
 const EVERY = 50; // iterations between samples of the loss
 const SAMPLES = 200;
@@ -64,5 +64,4 @@ startLab({
     const blank = run.losses.map(() => NaN);
     drawProfile(document.getElementById('losses'), { start: blank, u: run.losses, reference: blank, length: EVERY * SAMPLES, low: -7, high: 3 });
   },
-  measure: (config) => study(config),
 });

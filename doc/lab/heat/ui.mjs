@@ -3,7 +3,6 @@
 import { initialChoices, startLab } from '../app.mjs';
 import { BOUNDARIES, SCHEMES, stabilityLimit } from './solver.mjs';
 import { DEFAULTS, createSimulation } from './simulation.mjs';
-import { convergence } from './convergence.mjs';
 
 const BOUNDARY_LABELS = { dirichlet: 'Fixed ends (Dirichlet)', neumann: 'Insulated (Neumann)', periodic: 'Periodic (a ring)' };
 
@@ -55,6 +54,4 @@ startLab({
       error: run.blownUp ? '-' : error.toExponential(2),
     };
   },
-  measure: ({ scheme, boundary, alpha, length, left, right }, initial) =>
-    convergence({ scheme, initial, boundary, length, alpha, time: 1, left, right }),
 });

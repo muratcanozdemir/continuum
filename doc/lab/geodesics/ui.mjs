@@ -3,7 +3,7 @@
 import { startLab } from '../app.mjs';
 import { simulate } from '../problem.mjs';
 import { CRITICAL } from './exact.mjs';
-import { CASES, DEFAULTS, problem, study } from './problem.mjs';
+import { CASES, DEFAULTS, problem } from './problem.mjs';
 
 startLab({
   drawable: false,
@@ -45,5 +45,4 @@ startLab({
       error: error.toExponential(2),
     };
   },
-  measure: (config) => study(config),
 });

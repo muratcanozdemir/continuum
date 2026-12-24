@@ -4,7 +4,6 @@ import { initialChoices, startLab } from '../app.mjs';
 import { drawModes } from '../plot.mjs';
 import { BOUNDARIES, SCHEMES, modes } from './solver.mjs';
 import { DEFAULTS, createSimulation } from './simulation.mjs';
-import { convergence } from './convergence.mjs';
 
 const BOUNDARY_LABELS = { periodic: 'Periodic (a ring)', inflow: 'Inflow upstream, open downstream' };
 const SCHEME_LABELS = { upwind: 'Upwind', 'lax-friedrichs': 'Lax-Friedrichs', 'lax-wendroff': 'Lax-Wendroff', ftcs: 'Centred in space (FTCS)' };
@@ -56,8 +55,6 @@ startLab({
       error: shown(error.toExponential(2)),
     };
   },
-  measure: ({ scheme, boundary, velocity, inflow, length }, profile) =>
-    convergence({ scheme, profile, boundary, length, velocity, inflow, time: 1 }),
   redraw({ nu, config }) {
     // From just above 0, where the speed is a ratio of two small numbers, to
     // the zigzag of two nodes to a wave.

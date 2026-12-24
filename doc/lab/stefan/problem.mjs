@@ -1,6 +1,7 @@
 // The Stefan problem on n cells, started part way through Neumann's solution,
 // since at time 0 the front moves infinitely fast.
 
+import { eachGrid } from '../progress.mjs';
 import { explicitStep, frontOf, implicitStep, temperature, trackingStep } from './solver.mjs';
 import { neumann } from './exact.mjs';
 import { maxError } from '../measure.mjs';
@@ -103,7 +104,7 @@ export function study(config, grids = [16, 32, 64, 128]) {
   const { stefan, initial } = { ...DEFAULTS, ...config };
   const { lambda } = neumann({ stefan, cold: CASES[initial].cold });
   const time = (0.6 ** 2 - START ** 2) / (4 * lambda * lambda);
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const p = problem(config, n);
     const steps = Math.ceil(time / p.dt);
     const next = p.stepper(time / steps);

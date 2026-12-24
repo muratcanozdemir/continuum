@@ -2,9 +2,10 @@
 // recovers the start afresh, and the clock shows that start led forward again.
 
 import { drawProfile } from '../plot.mjs';
+import { createMeasure } from '../measuring.mjs';
 import { keepInAddress } from '../url.mjs';
 import { forward, METHODS } from './solver.mjs';
-import { DEFAULTS, SHAPES, againstNoise, modesAboveNoise, solve, waveContrast } from './problem.mjs';
+import { DEFAULTS, SHAPES, modesAboveNoise, solve, waveContrast } from './problem.mjs';
 
 const PER_SECOND = 0.3; // of the time of measurement, while playing
 
@@ -71,6 +72,7 @@ function update() {
     kept = key;
     result = solve(settings);
     contrast = waveContrast(settings);
+    stopMeasuring();
     $('convergence-result').hidden = true;
     $('error').textContent = percent(result.error);
     $('strength').textContent = strengthText(settings.method, result.strength);
@@ -102,10 +104,10 @@ function tick(now) {
   } else requestAnimationFrame(tick);
 }
 
-function measure() {
+function show(rows) {
   const settings = config();
   $('rows').replaceChildren(
-    ...againstNoise(settings).map(({ level, error, strength }) => {
+    ...rows.map(({ level, error, strength }) => {
       const tr = document.createElement('tr');
       for (const text of [percent(level), strengthText(settings.method, strength), percent(error)]) {
         tr.append(Object.assign(document.createElement('td'), { textContent: text }));
@@ -145,7 +147,7 @@ $('reset').addEventListener('click', () => {
   address.remember();
   update();
 });
-$('refine').addEventListener('click', measure);
+const stopMeasuring = createMeasure($('refine'), config, show);
 // The canvases take their colours when drawn, so a change of theme redraws.
 window.addEventListener('resize', draw);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);

@@ -83,6 +83,13 @@ test('every module of the labs is loaded by a page or by another module', () => 
     }
   }
   for (const { path } of includes) loaded.add(join(doc, path));
+  // The worker is named by its address, and each lab's study by the lab.
+  loaded.add(join(lab, 'worker.mjs'));
+  for (const name of sources.filter((name) => name.endsWith('index.html') && source(name).includes('id="refine"'))) {
+    const study = join(lab, name, '..', 'study.mjs');
+    assert.ok(existsSync(study), `${name} measures, so it needs a study.mjs`);
+    loaded.add(study);
+  }
   for (const page of pages) for (const [, path] of read(page).matchAll(/\]\((lab\/[^)#]+)\)/g)) loaded.add(join(doc, path));
   for (const name of sources) {
     if (name !== 'index.html') assert.ok(loaded.has(join(lab, name)), name);

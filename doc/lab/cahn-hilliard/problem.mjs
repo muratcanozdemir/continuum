@@ -1,5 +1,6 @@
 // Cahn-Hilliard as a problem.
 
+import { eachGrid } from '../progress.mjs';
 import { energy, stepper } from './solver.mjs';
 import { SHAPES } from './initial.mjs';
 import { interpolatePlane } from '../plane.mjs';
@@ -47,7 +48,7 @@ export function gridStudy(config, grids = [16, 32, 64], time = 0.005) {
   const c = { ...DEFAULTS, ...config };
   const at = (n) => follow(starting(c, n), n, c.eps, 5e-5)(time);
   const fine = at(128);
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const coarse = at(n);
     const every = 128 / n;
     let error = 0;

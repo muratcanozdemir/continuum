@@ -1,7 +1,7 @@
 // What the Dirac lab adds to the shared page.
 
 import { startLab } from '../app.mjs';
-import { converge, simulate } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { CASES, DEFAULTS, problem } from './problem.mjs';
 
 startLab({
@@ -30,6 +30,4 @@ startLab({
       error: error.toExponential(2),
     };
   },
-  // The exact scheme has no error to study when free.
-  measure: (config) => converge(problem, { ...config, initial: 'packet', scheme: config.scheme === 'wilson' ? 'wilson' : 'central' }, 5, [256, 512, 1024, 2048]),
 });

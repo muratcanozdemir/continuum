@@ -4,7 +4,6 @@ import { initialChoices, startLab } from '../app.mjs';
 import { BOUNDARIES, SCHEMES } from './solver.mjs';
 import { SHAPES } from './initial.mjs';
 import { DEFAULTS, createSimulation } from './simulation.mjs';
-import { convergence } from './convergence.mjs';
 
 const BOUNDARY_LABELS = { periodic: 'Periodic (a ring)', open: 'Open ends (what arrives leaves)' };
 const SCHEME_LABELS = {
@@ -60,6 +59,4 @@ startLab({
       error: shown(error.toExponential(2)),
     };
   },
-  measure: ({ scheme, boundary, viscosity, length, until }, profile) =>
-    convergence({ scheme, profile, boundary, length, viscosity, time: until }),
 });

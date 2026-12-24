@@ -14,7 +14,6 @@ startStationaryLab({
   methods: [['poisson', 'Repeated Poisson solves'], ['gauss-seidel', 'Gauss-Seidel']],
   problem,
   drawable: false,
-  solve: { scheme: 'poisson', steps: 800, grids: [8, 16, 32] },
   // The colours span the answer and what has been found so far.
   limits(config, run) {
     const values = [...run.reference(), ...run.u];
