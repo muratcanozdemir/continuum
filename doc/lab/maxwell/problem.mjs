@@ -88,7 +88,13 @@ export function problem(config, n = DEFAULTS.cells) {
       return samplePlane(() => 0, n).map((_, k) => u[2 * Math.floor(k / (n + 1)) * (m + 1) + 2 * (k % (n + 1))]);
     };
     const exact = atGlass(c.index);
-    reference = initial === 'glass' ? (t) => (t <= 0.6 ? samplePlane((x) => (x > 0 && x < 1 ? exact(x, t) : 0), n) : finer(t)) : finer;
+    // The formula holds until the reflections come back. The finer grid is run
+    // from the start all the same: caught up in one go it would stop the page.
+    const early = (t) => {
+      const beside = finer(t);
+      return t <= 0.6 ? samplePlane((x) => (x > 0 && x < 1 ? exact(x, t) : 0), n) : beside;
+    };
+    reference = initial === 'glass' ? early : finer;
   }
 
   return {

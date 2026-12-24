@@ -3,12 +3,12 @@
 
 import { INITIAL, interpolate, sample } from './initial.mjs';
 import { observedOrder } from './measure.mjs';
+import { createPace } from './pace.mjs';
 import { drawConvergence, drawField, drawMesh, drawPaths, drawProfile, drawRod, drawTriangles, profileScale } from './plot.mjs';
 import { DRAWN, brush, samplePlane } from './plane.mjs';
 import { keepInAddress } from './url.mjs';
 
 const DRAWN_NODES = 128;
-const MAX_STEPS_PER_FRAME = 2000;
 
 /**
  * Starts a lab.
@@ -53,6 +53,11 @@ export function startLab({
   let playing = false;
   let owed = 0; // simulated time not yet stepped through
   let last = null;
+  const pace = createPace();
+  // Said where the device cannot keep up with the speed asked for.
+  const lag = Object.assign(document.createElement('p'), { id: 'lag', className: 'note', hidden: true });
+  lag.textContent = 'Running slower than the speed chosen: these steps are as fast as this device manages.';
+  $('status').after(lag);
 
   const value = (name) => form.elements[name].value;
   const number = (name) => Number(value(name));
@@ -104,6 +109,8 @@ export function startLab({
   function reset() {
     run = create(options ? options(number, value, drawn) : controls(form, drawn));
     owed = 0;
+    pace.reset();
+    lag.hidden = true;
     status();
     draw();
     redraw(run);
@@ -121,9 +128,16 @@ export function startLab({
     const elapsed = last === null ? 0 : Math.min((now - last) / 1000, 0.1);
     last = now;
     owed += elapsed * number('speed');
-    const count = Math.min(Math.floor(owed / run.dt), MAX_STEPS_PER_FRAME);
+    const wanted = Math.floor(owed / run.dt);
+    const count = Math.min(wanted, pace.allowed);
     if (count > 0) {
+      const began = performance.now();
       run.advance(count);
+      const stepped = performance.now();
+      // Some references are runs of their own, and cost as the steps do.
+      run.reference();
+      pace.record(count, stepped - began, performance.now() - stepped);
+      lag.hidden = count === wanted;
       // Drop what a capped frame could not do, so the debt does not grow.
       owed = Math.min(owed - count * run.dt, run.dt);
       draw();

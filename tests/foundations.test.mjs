@@ -6,6 +6,7 @@ import { KINDS, secondDifference, solveImplicit } from '../doc/lab/stencil.mjs';
 import { solveCyclic, solveTridiagonal } from '../doc/lab/tridiagonal.mjs';
 import { l1Error, maxError, observedOrder } from '../doc/lab/measure.mjs';
 import { createRun } from '../doc/lab/run.mjs';
+import { createPace } from '../doc/lab/pace.mjs';
 import * as staggered from '../doc/lab/staggered.mjs';
 import { solve as elements } from '../doc/lab/fem.mjs';
 import { adiStep, field, laplacian } from '../doc/lab/grid2d.mjs';
@@ -377,4 +378,25 @@ test('every regulariser beats the plain solution, and does better with less nois
       if (i > 0) assert.ok(row[name] < rows[i - 1][name], `${name} falls`);
     }
   }
+});
+
+test('a frame takes as many steps as fit its budget', () => {
+  const pace = createPace({ budget: 30, most: 100 });
+  assert.equal(pace.allowed, 1);
+  // Cheap steps: double up to the most.
+  for (let i = 0; i < 10; i++) pace.record(pace.allowed, 0.01, 0);
+  assert.equal(pace.allowed, 100);
+  // A frame that was asked for less says nothing about more.
+  pace.reset();
+  pace.record(0.5, 0.01, 0);
+  assert.equal(pace.allowed, 1);
+  // Slow steps: back to what fits, but never to none.
+  for (let i = 0; i < 10; i++) pace.record(pace.allowed, pace.allowed * 10, 0);
+  assert.ok(pace.allowed >= 2 && pace.allowed <= 3, `${pace.allowed}`);
+  pace.record(1, 500, 0);
+  assert.equal(pace.allowed, 1);
+  // A dear reference that does not grow with the steps does not starve them.
+  pace.reset();
+  for (let i = 0; i < 10; i++) pace.record(pace.allowed, pace.allowed * 0.1, 50);
+  assert.ok(pace.allowed >= 100, `${pace.allowed}`);
 });

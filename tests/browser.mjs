@@ -804,7 +804,34 @@ lab('poisson', async ({ send, run, text, click, set, until, shot }) => {
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.2);
 });
 
-lab('helmholtz', async ({ text, click, set, until, shot }) => {
+/** The longest wait between two frames over two seconds of playing, in ms. */
+const worstFrame = `new Promise((done) => {
+  let last = performance.now();
+  let worst = 0;
+  const end = last + 2000;
+  document.getElementById('play').click();
+  const frame = () => {
+    const now = performance.now();
+    worst = Math.max(worst, now - last);
+    last = now;
+    if (now < end) return requestAnimationFrame(frame);
+    document.getElementById('play').click();
+    done(worst);
+  };
+  requestAnimationFrame(frame);
+})`;
+
+lab('helmholtz', async ({ run, text, click, set, until, shot }) => {
+  // The dearest steps asked for fastest: a direct solve each, and the page stays awake.
+  await set('cells', 128);
+  await set('speed', 2000);
+  const worst = await run(worstFrame);
+  assert.ok(worst < 1500, `${worst.toFixed(0)} ms without a frame`);
+  assert.equal(await run(`document.getElementById('lag').hidden`), false);
+  await set('cells', 32);
+  await set('speed', 25);
+  assert.equal(await run(`document.getElementById('lag').hidden`), true);
+
   await click('step');
   assert.match(await text('status'), /Press Play|Solved/);
   assert.ok(Number(await text('residual')) < 1e-6);
