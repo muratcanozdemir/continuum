@@ -94,3 +94,12 @@ wrong places, and nothing in the fit says so. The strengths it finds are a littl
 low, since the penalty draws every value towards zero.
 
 **[Open the lab](lab/hidden-source/index.html)**
+
+## Things to try
+
+1. Place the sensors **round the rim**: Tikhonov moves the heat towards them.
+2. Watch the **left half only**: Tikhonov reports one source where there are two.
+3. Choose **a close pair**, which Tikhonov runs together and sparsity tells
+   apart.
+4. Raise the noise to 10%: sparsity may report a source that is not there.
+5. Press **Measure** to see what more sensors buy.

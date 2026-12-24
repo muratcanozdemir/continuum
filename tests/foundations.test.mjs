@@ -9,6 +9,7 @@ import { createRun } from '../doc/lab/run.mjs';
 import { createPace } from '../doc/lab/pace.mjs';
 import { eachGrid, onProgress } from '../doc/lab/progress.mjs';
 import { profileOf } from '../doc/lab/initial.mjs';
+import { ARROWS, STRIDE, moved, raise } from '../doc/lab/keys.mjs';
 import * as staggered from '../doc/lab/staggered.mjs';
 import { solve as elements } from '../doc/lab/fem.mjs';
 import { adiStep, field, laplacian } from '../doc/lab/grid2d.mjs';
@@ -415,4 +416,15 @@ test('the start a config names is a shape or the drawing', () => {
   const shapes = { one: { f: () => 1 } };
   assert.equal(profileOf({ initial: 'one' }, shapes)(0.5), 1);
   assert.equal(profileOf({ initial: 'drawn', drawn: [0, 2] }, shapes)(0.5), 1);
+});
+
+test('the arrows move a cursor within the picture and raise a line', () => {
+  assert.deepEqual(moved([0.5, 0.5], ARROWS.ArrowRight), [0.5 + STRIDE, 0.5]);
+  assert.deepEqual(moved([0, 1], ARROWS.ArrowLeft), [0, 1]);
+  assert.deepEqual(moved([0, 1], ARROWS.ArrowUp), [0, 1]);
+  const line = raise(new Float64Array(21), 2, 1, -1, 1, 4);
+  assert.equal(line[2], 1);
+  assert.ok(line[1] > line[0] && line[0] > 0 && line[6] > 0);
+  assert.equal(line[7], 0);
+  assert.equal(raise(line, 2, 1, -1, 1, 4)[2], 1, 'held at the top');
 });

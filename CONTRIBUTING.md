@@ -27,7 +27,8 @@ writing a helper, look at the foundations and use or extend what is there.
    definition, assumptions, derivation, interpretation and method. Include code
    from the lab with `{{#include lab/file.mjs:anchor}}`, marked in the source by
    `// ANCHOR: anchor` and `// ANCHOR_END: anchor`. Numbers quoted from the code
-   are checked by a test.
+   are checked by a test. It ends with things to try in the lab, and the lab's
+   `index.html` has a description of its own.
 7. **A place in the lists**: its family in `doc/lab/catalogue.mjs`, and the same
    place in `doc/lab/index.html`, `doc/SUMMARY.md` and the tables of `README.md`
    and `doc/introduction.md`. The page loads `../nav.mjs`, and links the main
@@ -43,7 +44,7 @@ row in the README. It comes before the first equation that needs it.
 
 Each equation has a folder in `doc/lab/` with its page and what only it needs:
 usually a solver, a problem that describes its cases and its exact solution. What
-they share is beside the folders. `app.mjs` runs a lab's page, with `plot.mjs`
+they share is beside the folders. `app.mjs` runs a lab's page, with `keys.mjs` for drawing from the keyboard, `plot.mjs`
 and `plane.mjs` to draw, `url.mjs` to keep the settings in the address and
 `nav.mjs` to move between labs. `run.mjs` steps a run, `pace.mjs` says how many steps a frame can take,
 `measure.mjs` compares,

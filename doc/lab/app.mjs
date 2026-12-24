@@ -2,6 +2,7 @@
 // lets a start be drawn, and measures convergence. Each lab says what is its own.
 
 import { INITIAL, sample } from './initial.mjs';
+import { ARROWS, moved, raise } from './keys.mjs';
 import { observedOrder } from './measure.mjs';
 import { createMeasure } from './measuring.mjs';
 import { createPace } from './pace.mjs';
@@ -87,6 +88,7 @@ export function startLab({
     }
     for (const [id, text] of Object.entries(readouts(run))) $(id).textContent = text;
     frame(run);
+    if (drawable && document.activeElement === profileCanvas) showCursor();
   }
 
   function status() {
@@ -198,14 +200,89 @@ export function startLab({
     reset();
   }
 
-  profileCanvas.addEventListener('pointerdown', (event) => {
-    if (!drawable) return;
+  /** Turns the start now shown into one that can be drawn on. */
+  function takeUp() {
     setPlaying(false);
     const { initial } = run.config;
     // On a square a drawing starts from nothing.
     drawn = initial === 'drawn' ? drawn : plane ? samplePlane(() => 0, DRAWN) : sample(shapes[initial].f, DRAWN_NODES);
     form.elements.initial.value = 'drawn';
     address.remember();
+  }
+
+  // The same from the keyboard. The cursor is [across, up], each from 0 to 1.
+  let cursor = [0.5, 0.5];
+  let told = null;
+
+  /** The height of the start at the cursor, on a line. */
+  function heightAtCursor() {
+    const { initial } = run.config;
+    return initial === 'drawn' ? drawn[Math.round(cursor[0] * DRAWN_NODES)] : shapes[initial].f(cursor[0]);
+  }
+
+  function showCursor() {
+    const box = profileCanvas.getBoundingClientRect();
+    let at;
+    if (plane) at = [cursor[0] * box.width, (1 - cursor[1]) * box.height];
+    else {
+      const { low, high } = limits(run.config, run);
+      const scale = profileScale(profileCanvas, low, high);
+      at = [scale.x(cursor[0]), scale.y(Math.min(Math.max(heightAtCursor(), low), high))];
+    }
+    const g = profileCanvas.getContext('2d');
+    for (const [width, colour] of [[4, 'black'], [2, 'white']]) {
+      g.lineWidth = width;
+      g.strokeStyle = colour;
+      g.beginPath();
+      g.arc(at[0], at[1], 8, 0, 2 * Math.PI);
+      g.stroke();
+    }
+    const place = cursor[0].toFixed(2);
+    told.textContent = plane ? `Cursor at x ${place}, y ${cursor[1].toFixed(2)}.` : `Cursor at ${place}, height ${heightAtCursor().toFixed(2)}.`;
+  }
+
+  if (drawable) {
+    const hint = Object.assign(document.createElement('p'), { id: 'keys', className: 'note' });
+    hint.textContent = plane
+      ? 'From the keyboard: go to the picture with Tab, move with the arrows and paint with Space. '
+      : 'From the keyboard: go to the plot with Tab, move along with ← →, raise and lower with ↑ ↓. ';
+    told = Object.assign(document.createElement('span'), { id: 'cursor' });
+    told.setAttribute('role', 'status');
+    hint.append(told);
+    profileCanvas.after(hint);
+    profileCanvas.tabIndex = 0;
+    profileCanvas.setAttribute('role', 'application');
+    profileCanvas.setAttribute('aria-describedby', 'keys');
+    profileCanvas.addEventListener('focus', () => draw());
+    profileCanvas.addEventListener('blur', () => {
+      told.textContent = '';
+      draw();
+    });
+    profileCanvas.addEventListener('keydown', (event) => {
+      const arrow = ARROWS[event.key];
+      const paints = plane && (event.key === ' ' || event.key === 'Enter');
+      if (!arrow && !paints) return;
+      event.preventDefault();
+      if (paints) {
+        takeUp();
+        brush(drawn, ...cursor);
+      } else if (!plane && arrow[1] !== 0) {
+        takeUp();
+        const { low, high } = limits(run.config, run);
+        raise(drawn, Math.round(cursor[0] * DRAWN_NODES), (arrow[1] * (high - low)) / 20, low, high);
+      } else {
+        cursor = moved(cursor, arrow);
+        draw();
+        return;
+      }
+      forget();
+      reset();
+    });
+  }
+
+  profileCanvas.addEventListener('pointerdown', (event) => {
+    if (!drawable) return;
+    takeUp();
     profileCanvas.setPointerCapture(event.pointerId);
     stroke = null;
     paint(event);

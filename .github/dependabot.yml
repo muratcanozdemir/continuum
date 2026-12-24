@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Moves the pinned commits of the actions on. mdBook is pinned in the workflow
+  # by version and digest, and is moved by hand.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

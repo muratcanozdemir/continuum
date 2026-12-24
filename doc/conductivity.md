@@ -107,3 +107,15 @@ Smoothing suits a material that varies gently; a layer with sharp faces comes
 back with soft ones.
 
 **[Open the lab](lab/conductivity/index.html)**
+
+## Things to try
+
+1. Choose **Divide by the slope** and compare its error with the smoothed
+   methods.
+2. Take **both experiments**: the shaded, hardly heard stretches of one are
+   covered by the other.
+3. Drop the penalty (**Gauss-Newton, no penalty**) and see it follow the noise.
+4. Turn the regularisation to a hundred times the automatic choice: the material
+   comes back far too smooth.
+5. Study **a poor patch in the middle** with both ends at 0, where it sits on
+   the silent stretch, and then with the right end at 0.25.

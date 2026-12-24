@@ -81,6 +81,13 @@ async function launch() {
   return { send, errors, close };
 }
 
+/** Presses and releases a key on whatever has the focus. */
+async function press(send, key) {
+  const code = key === ' ' ? 'Space' : key;
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code });
+}
+
 /** Opens one lab, hands `drive` the means to work it, then checks the phone width and the console. */
 function lab(name, drive) {
   test(`the ${name} lab works in a browser`, { timeout: 60_000 }, async (t) => {
@@ -142,6 +149,26 @@ function lab(name, drive) {
 }
 
 lab('heat', async ({ send, run, text, click, set, until, shot }) => {
+  // A start drawn from the keyboard.
+  const starts = () => run(`document.getElementById('controls').elements.initial.value`);
+  const first = await starts();
+  await run(`document.getElementById('profile').focus()`);
+  assert.equal(await run(`document.getElementById('profile').tabIndex`), 0);
+  await press(send, 'ArrowRight');
+  assert.match(await text('cursor'), /^Cursor at 0\.53, height/);
+  assert.equal(await starts(), first, 'moving draws nothing');
+  const height = async () => Number((await text('cursor')).match(/height (-?[\d.]+)\./)[1]);
+  const level = await height();
+  await press(send, 'ArrowDown');
+  assert.equal(await starts(), 'drawn');
+  assert.ok((await height()) < level || level <= -0.14, `${level} ${await height()}`);
+  await press(send, 'ArrowUp');
+  await press(send, 'ArrowUp');
+  assert.ok((await height()) > level);
+  await run(`document.getElementById('profile').blur()`);
+  assert.equal(await text('cursor'), '');
+  await set('initial', first);
+
   assert.equal(await text('time'), '0.000');
   assert.equal(await text('status'), 'Stable.');
 
@@ -1290,6 +1317,15 @@ lab('heat-plate', async ({ send, run, text, click, set, until, shot }) => {
     await send('Input.dispatchMouseEvent', { type, x: box.x + 0.7 * box.width, y: box.y + 0.3 * box.height, button: 'left', buttons: 1, clickCount: 1 });
   }
   assert.equal(await run(`document.getElementById('controls').elements.initial.value`), 'drawn');
+  // From the keyboard: Space paints where the cursor is.
+  await set('initial', 'gaussian');
+  await run(`document.getElementById('profile').focus()`);
+  await press(send, 'ArrowUp');
+  assert.match(await text('cursor'), /x 0\.50, y 0\.53/);
+  await press(send, ' ');
+  assert.equal(await run(`document.getElementById('controls').elements.initial.value`), 'drawn');
+  assert.ok(Number(await text('centre')) > 0.5);
+  await run(`document.getElementById('profile').blur()`);
   await set('initial', 'square');
   await set('r', Math.log10(0.4));
   assert.match(await text('status'), /^Unstable/);
