@@ -24,7 +24,8 @@ writing a helper, look at the foundations and use or extend what is there.
    are checked by a test.
 6. **A place in the lists**: its family in `doc/lab/catalogue.mjs`, and the same
    place in `doc/lab/index.html`, `doc/SUMMARY.md` and the tables of `README.md`
-   and `doc/introduction.md`. The page loads `../nav.mjs`.
+   and `doc/introduction.md`. The page loads `../nav.mjs`, and links the main
+   site's `/theme/v1/` tokens and top bar as the other labs do.
 
 ## A foundation
 

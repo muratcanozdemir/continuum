@@ -11,11 +11,17 @@ import { extname, join, resolve, sep } from 'node:path';
 
 // SITE is the built book in CI; without it the sources are served.
 const root = resolve(import.meta.dirname, '..', process.env.SITE ?? 'doc');
-const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.css': 'text/css' };
+const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css' };
 
 function serve() {
   const server = createServer(async (request, response) => {
     const path = join(root, new URL(request.url, 'http://x').pathname);
+    // The main site serves the shared look; an empty file stands in for it here.
+    if (request.url.startsWith('/theme/v1/')) {
+      const type = types[extname(path)] ?? 'application/octet-stream';
+      response.writeHead(200, { 'content-type': type }).end();
+      return;
+    }
     try {
       if (!path.startsWith(root + sep)) throw new Error('outside');
       const body = await readFile(path);

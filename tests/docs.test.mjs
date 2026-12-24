@@ -134,3 +134,13 @@ test('a lab offers drawing only where it can be done', () => {
     assert.ok(!/drag on|Drag to/i.test(source(join(entry.name, 'index.html'))), `${entry.name} cannot be drawn on`);
   }
 });
+
+test('every lab page and the book carry the main site\'s look and top bar', () => {
+  const bar = '<script src="/theme/v1/bar.js" defer></script>';
+  for (const name of sources.filter((source) => source.endsWith('.html'))) {
+    for (const file of ['tokens.css', 'bar.css']) assert.ok(source(name).includes(`href="/theme/v1/${file}"`), `${name}: ${file}`);
+    assert.ok(source(name).includes(bar), name);
+  }
+  const head = readFileSync(join(root, 'theme', 'head.hbs'), 'utf8');
+  assert.ok(head.includes('href="/theme/v1/mdbook.css"') && head.includes(bar));
+});
