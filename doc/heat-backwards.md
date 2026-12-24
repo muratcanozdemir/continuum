@@ -134,3 +134,14 @@ Noise in the measurement comes through at one and a half to three times its own
 size, whatever the shape, and needs no regularising.
 
 **[Open the lab](lab/heat-backwards/index.html)**
+
+## Things to try
+
+1. Choose **March backwards** and see how little is left of the start.
+2. Recover **a box** with Tikhonov, then with total variation: the corners come
+   back only when the method is told to expect them.
+3. Turn the regularisation far below the automatic choice, and the noise takes
+   over; far above it, and the start is flattened away.
+4. Let more time pass before the measurement: less can be recovered.
+5. **Run it forward** and compare the fit. A good answer and a useless one can
+   both explain the measurement.

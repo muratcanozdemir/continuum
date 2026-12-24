@@ -134,6 +134,12 @@ test('every list of labs follows the catalogue', async () => {
   }
 });
 
+test('every page of the labs says what it is for those who search', () => {
+  const said = sources.filter((name) => name.endsWith('.html')).map((name) => source(name).match(/<meta name="description" content="([^"]{40,})">/)?.[1] ?? name);
+  for (const text of said) assert.ok(text.length > 40, text);
+  assert.equal(new Set(said).size, said.length, 'each its own');
+});
+
 test('a lab offers drawing only where it can be done', () => {
   for (const entry of readdirSync(lab, { withFileTypes: true })) {
     const script = join(entry.name, 'ui.mjs');
