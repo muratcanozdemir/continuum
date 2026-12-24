@@ -46,6 +46,7 @@ Transport
 
 - [x] [Advection](advection.md)
 - [x] [Continuity](continuity.md)
+- [x] [A tracer in a flow](tracer.md), in two dimensions
 
 Nonlinear waves and fronts
 

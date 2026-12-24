@@ -30,6 +30,7 @@ and a page that explains both. Everything runs in the browser.
 |---|---|---|
 | Advection | [Advection equation](advection.md) | [Lab](lab/advection/index.html) |
 | Continuity | [Continuity equation](continuity.md) | [Lab](lab/continuity/index.html) |
+| Tracer in a flow | [Tracer in a flow](tracer.md) | [Lab](lab/tracer/index.html) |
 
 ## Nonlinear waves and fronts
 
