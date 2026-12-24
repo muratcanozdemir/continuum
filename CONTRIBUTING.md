@@ -39,7 +39,8 @@ Each equation has a folder in `doc/lab/` with its page and what only it needs:
 usually a solver, a problem that describes its cases and its exact solution. What
 they share is beside the folders. `app.mjs` runs a lab's page, with `plot.mjs`
 and `plane.mjs` to draw, `url.mjs` to keep the settings in the address and
-`nav.mjs` to move between labs. `run.mjs` steps a run, `measure.mjs` compares,
+`nav.mjs` to move between labs. `run.mjs` steps a run, `pace.mjs` says how many steps a frame can take,
+`measure.mjs` compares,
 and `problem.mjs` runs and refines a problem described on a grid.
 `stationary.mjs` and `stationary-ui.mjs` serve the equilibrium labs,
 `initial.mjs` and `plane.mjs` have the starting shapes, `modes2d.mjs` and
