@@ -1305,3 +1305,40 @@ lab('heat-plate', async ({ send, run, text, click, set, until, shot }) => {
   assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 4);
   assert.ok(Math.abs(Number(await text('order')) - 2) < 0.3);
 });
+
+lab('tracer', async ({ send, run, text, click, set, until, shot }) => {
+  assert.equal(await text('status'), 'Stable.');
+  const picture = () => run(`document.getElementById('profile').toDataURL()`);
+  const before = await picture();
+  await click('play');
+  await until(`Number(document.getElementById('time').textContent) > 0.5`);
+  await click('play');
+  assert.notEqual(await picture(), before);
+  assert.ok(Number(await text('error')) < 0.1);
+  await shot('running');
+  for (const flow of ['uniform', 'shear', 'swirl']) {
+    await set('flow', flow);
+    await click('step');
+    assert.equal(await text('steps'), '1');
+  }
+  const box = await run(`JSON.parse(JSON.stringify(document.getElementById('profile').getBoundingClientRect()))`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, x: box.x + 0.7 * box.width, y: box.y + 0.3 * box.height, button: 'left', buttons: 1, clickCount: 1 });
+  }
+  assert.equal(await run(`document.getElementById('controls').elements.initial.value`), 'drawn');
+  await set('initial', 'square');
+  await set('flow', 'uniform');
+  await set('scheme', 'upwind');
+  await set('courant', 2);
+  assert.match(await text('status'), /^Unstable/);
+  await click('play');
+  await until(`document.getElementById('status').textContent.startsWith('Blown up')`);
+  await set('scheme', 'cubic');
+  assert.equal(await text('status'), 'Stable.');
+  await set('courant', 0.8);
+  await set('flow', 'rotation');
+  await set('initial', 'gaussian');
+  await click('refine');
+  assert.equal(await run(`document.querySelectorAll('#rows tr').length`), 3);
+  assert.ok(Number(await text('order')) > 1.7);
+});

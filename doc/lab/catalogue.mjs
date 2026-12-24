@@ -7,7 +7,7 @@ export const FAMILIES = [
     name: 'Waves',
     labs: [['wave', 'Wave equation'], ['membrane', 'Vibrating membrane'], ['telegraph', 'Telegraph equation'], ['klein-gordon', 'Klein-Gordon equation']],
   },
-  { name: 'Transport', labs: [['advection', 'Advection equation'], ['continuity', 'Continuity equation']] },
+  { name: 'Transport', labs: [['advection', 'Advection equation'], ['continuity', 'Continuity equation'], ['tracer', 'Tracer in a flow']] },
   {
     name: 'Nonlinear waves and fronts',
     labs: [

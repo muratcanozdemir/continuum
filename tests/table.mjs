@@ -19,6 +19,7 @@ import { problem as p_continuity } from '../doc/lab/continuity/problem.mjs';
 import { problem as p_kdv } from '../doc/lab/kdv/problem.mjs';
 import { problem as p_membrane } from '../doc/lab/membrane/problem.mjs';
 import { problem as p_plate } from '../doc/lab/heat-plate/problem.mjs';
+import { problem as p_tracer } from '../doc/lab/tracer/problem.mjs';
 import { problem as p_laplace } from '../doc/lab/laplace/problem.mjs';
 import { problem as p_poisson } from '../doc/lab/poisson/problem.mjs';
 import { problem as p_helmholtz } from '../doc/lab/helmholtz/problem.mjs';
@@ -241,6 +242,11 @@ export const TABLES = {
     markdown(
       ['Explicit', 'ADI'],
       ['explicit', 'adi'].map((scheme) => converge(p_plate, { scheme, initial: 'gaussian' }, 1, [16, 32, 64, 128])),
+    ),
+  'tracer.md': () =>
+    markdown(
+      ['Upwind', 'Linear', 'Cubic'],
+      ['upwind', 'linear', 'cubic'].map((scheme) => converge(p_tracer, { scheme }, 0.25, [32, 64, 128])),
     ),
   'membrane.md': () =>
     markdown(

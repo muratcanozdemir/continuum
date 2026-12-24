@@ -40,6 +40,7 @@
 
 - [Advection equation](advection.md)
 - [Continuity equation](continuity.md)
+- [Tracer in a flow](tracer.md)
 
 # Nonlinear waves and fronts
 

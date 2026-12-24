@@ -59,6 +59,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 |---|---|
 | [Advection](doc/advection.md) | transport, numerical diffusion and dispersion; upwind, Lax-Friedrichs, Lax-Wendroff and the unstable centred scheme; periodic and inflow |
 | [Continuity](doc/continuity.md) | conservation of mass in a flow of varying speed; finite volumes with limiters; exact along the paths |
+| [Tracer in a flow](doc/tracer.md) | dye carried round, sheared and swirled in two dimensions; upwind and semi-Lagrangian schemes; paths traced back |
 
 ### Nonlinear waves and fronts
 
