@@ -1,9 +1,9 @@
 // What the shallow water lab adds to the shared page.
 
 import { initialChoices, startLab } from '../app.mjs';
-import { simulate, stableConfig } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { SHAPES } from './initial.mjs';
-import { DEFAULTS, depthError, problem, study } from './problem.mjs';
+import { DEFAULTS, depthError, problem } from './problem.mjs';
 
 startLab({
   shapes: SHAPES,
@@ -32,5 +32,4 @@ startLab({
     const show = (x) => (run.blownUp ? '-' : x.toPrecision(4));
     return { time: run.time.toFixed(3), steps: run.steps, dt: run.dt.toPrecision(3), volume: show(volume), momentum: show(momentum), error: run.blownUp ? '-' : error.toExponential(2) };
   },
-  measure: (config) => study(stableConfig(problem, config, 800, 'courant', DEFAULTS.courant)),
 });

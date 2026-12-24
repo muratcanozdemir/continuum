@@ -3,7 +3,7 @@
 import { initialChoices, startLab } from '../app.mjs';
 import { simulate } from '../problem.mjs';
 import { SHAPES } from './initial.mjs';
-import { DEFAULTS, gridStudy, problem } from './problem.mjs';
+import { DEFAULTS, problem } from './problem.mjs';
 
 startLab({
   plane: true,
@@ -21,5 +21,4 @@ startLab({
     if (!stable) return { warn, text: 'Unstable: an explicit step must shrink as the fourth power of the spacing.' };
     return { warn, text: 'Stable. The total stays; the energy falls.' };
   },
-  measure: (config) => gridStudy(config),
 });

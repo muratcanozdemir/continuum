@@ -1,5 +1,6 @@
 // The cases the lab offers: where the sources are and where the sensors are.
 
+import { eachGrid } from '../progress.mjs';
 import { noise, norm } from '../inverse.mjs';
 import { exactTemperature } from './exact.mjs';
 import { CELLS, findSources, sensorMatrix, smallest, sparsest, wide } from './solver.mjs';
@@ -90,7 +91,7 @@ export function solve(config) {
 
 /** How far each method misses by, as the number of sensors grows. */
 export const againstSensors = (config, counts = COUNTS) =>
-  counts.map((sensors) => {
+  eachGrid(counts, (sensors) => {
     const { tikhonov, sparse } = solve({ ...config, sensors });
     return { sensors, tikhonov: tikhonov.missed, sparse: sparse.missed };
   });

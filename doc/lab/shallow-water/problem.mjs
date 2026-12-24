@@ -1,6 +1,7 @@
 // A channel as a problem for problem.mjs. The state is the depth in every cell
 // and then the momentum, or for the primitive scheme the velocity.
 
+import { eachGrid } from '../progress.mjs';
 import { G, SCHEMES } from './solver.mjs';
 import { riemann } from './exact.mjs';
 import { SHAPES } from './initial.mjs';
@@ -104,7 +105,7 @@ export const depthError = (a, b) => a.subarray(0, a.length / 2).reduce((sum, h, 
 
 /** The mean error in depth at `time` on finer and finer grids. */
 export function study(config, time = 2, grids = [100, 200, 400, 800]) {
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const p = problem(config, n);
     const steps = Math.ceil(time / p.dt - 1e-9);
     const next = p.stepper(time / steps);

@@ -1,7 +1,7 @@
 // What the Stefan lab adds to the shared page.
 
 import { startLab } from '../app.mjs';
-import { CASES, DEFAULTS, simulation, study } from './problem.mjs';
+import { CASES, DEFAULTS, simulation } from './problem.mjs';
 
 const OVER = 'Stable. The front has nearly reached the far wall: the run is over.';
 
@@ -29,5 +29,4 @@ startLab({
   frame(run) {
     if (run.over() && run.stable && !run.blownUp) document.getElementById('status').textContent = OVER;
   },
-  measure: (config) => study(config),
 });

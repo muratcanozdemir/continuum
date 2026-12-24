@@ -12,17 +12,21 @@ writing a helper, look at the foundations and use or extend what is there.
 2. **An exact or independent reference** that shares no code with the solver.
 3. **Tests** in `tests/`: what the scheme conserves, where it is stable and where
    it is not, and its observed order of convergence.
-4. **The lab page**, exposing initial conditions, domain, parameters, time
+4. **The study** in `doc/lab/<name>/study.mjs`, where the page has a Measure
+   button: a default export from the settings to the rows, run in a worker, so
+   with no access to the page. It goes through its grids with `eachGrid`, which
+   is how the page knows how far it has got.
+5. **The lab page**, exposing initial conditions, domain, parameters, time
    evolution, the reference beside the numerical solution, stability and
    convergence. Boundary conditions are a control where the choice teaches
    something; where the problem or its cases fix them, the page says what they
    are. Extend `tests/browser.mjs` to drive it.
-5. **The book page** in `doc/<name>.md`, with an entry in `doc/SUMMARY.md`:
+6. **The book page** in `doc/<name>.md`, with an entry in `doc/SUMMARY.md`:
    definition, assumptions, derivation, interpretation and method. Include code
    from the lab with `{{#include lab/file.mjs:anchor}}`, marked in the source by
    `// ANCHOR: anchor` and `// ANCHOR_END: anchor`. Numbers quoted from the code
    are checked by a test.
-6. **A place in the lists**: its family in `doc/lab/catalogue.mjs`, and the same
+7. **A place in the lists**: its family in `doc/lab/catalogue.mjs`, and the same
    place in `doc/lab/index.html`, `doc/SUMMARY.md` and the tables of `README.md`
    and `doc/introduction.md`. The page loads `../nav.mjs`, and links the main
    site's `/theme/v1/` tokens and top bar as the other labs do.
@@ -41,6 +45,7 @@ they share is beside the folders. `app.mjs` runs a lab's page, with `plot.mjs`
 and `plane.mjs` to draw, `url.mjs` to keep the settings in the address and
 `nav.mjs` to move between labs. `run.mjs` steps a run, `pace.mjs` says how many steps a frame can take,
 `measure.mjs` compares,
+`measuring.mjs` runs a study in `worker.mjs` and `progress.mjs` reports it,
 and `problem.mjs` runs and refines a problem described on a grid.
 `stationary.mjs` and `stationary-ui.mjs` serve the equilibrium labs,
 `initial.mjs` and `plane.mjs` have the starting shapes, `modes2d.mjs` and

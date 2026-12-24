@@ -2,7 +2,7 @@
 
 import { startLab } from '../app.mjs';
 import { simulate } from '../problem.mjs';
-import { CASES, DEFAULTS, problem, study, velocityError } from './problem.mjs';
+import { CASES, DEFAULTS, problem, velocityError } from './problem.mjs';
 
 const VORTICITY = { cylinder: 15, cavity: 5, vortex: 2 };
 const SPEED = { cylinder: 2, cavity: 1, vortex: 1 };
@@ -48,5 +48,4 @@ startLab({
       error: initial === 'vortex' ? velocityError(run.problem.flow, run.u, run.reference()).toExponential(2) : '-',
     };
   },
-  measure: (config) => study(config),
 });

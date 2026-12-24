@@ -1,5 +1,6 @@
 // The materials the lab offers, the experiments on them and the methods.
 
+import { eachGrid } from '../progress.mjs';
 import { differences, noise, norm, byDiscrepancy } from '../inverse.mjs';
 import { exactTemperature } from './exact.mjs';
 import { divide, fit, hearing, residual, temperature } from './solver.mjs';
@@ -95,7 +96,7 @@ export const LEVELS = [0.01, 0.003, 0.001, 0.0001];
 
 /** The error of one method as the noise goes. */
 export const againstNoise = (config, levels = LEVELS) =>
-  levels.map((level) => ({ level, error: solve({ ...config, noise: level, factor: 1 }).error }));
+  eachGrid(levels, (level) => ({ level, error: solve({ ...config, noise: level, factor: 1 }).error }));
 
 export const CASES = [['wave', 'level'], ['wave', 'both'], ['layer', 'both'], ['blind', 'tilted']];
 

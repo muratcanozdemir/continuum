@@ -1,7 +1,7 @@
 // What the KdV lab adds to the shared page.
 
 import { initialChoices, startLab } from '../app.mjs';
-import { converge, simulate } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { SHAPES } from './initial.mjs';
 import { DEFAULTS, problem } from './problem.mjs';
 
@@ -20,5 +20,4 @@ startLab({
     if (!stable) return { warn, text: 'Unstable: the step is too large.' };
     return { warn, text: 'Stable.' };
   },
-  measure: (config) => converge(problem, config, 1, config.scheme === 'spectral' ? [64, 128, 256] : [128, 256, 512]),
 });

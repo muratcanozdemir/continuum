@@ -2,6 +2,7 @@
 // the exact vortices, or else the projection method of that lab, which shares no
 // code with the lattice.
 
+import { eachGrid } from '../progress.mjs';
 import { atEquilibrium, moments, stepper } from '../lattice.mjs';
 import { createRun } from '../run.mjs';
 import { GHIA_CENTRE, taylorGreen } from '../navier-stokes/exact.mjs';
@@ -218,7 +219,7 @@ export function race(given) {
  */
 export function study(given, time = 0.5, grids = [16, 32, 64]) {
   const config = { ...DEFAULTS, ...given, initial: 'vortex' };
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const h = (2 * Math.PI) / n;
     const steps = Math.ceil(time / (((config.u0 * 16) / n) * h) - 1e-9);
     const fine = { ...config, cells: n, u0: time / steps / h };

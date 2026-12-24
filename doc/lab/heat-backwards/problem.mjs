@@ -1,6 +1,7 @@
 // The measurements the lab works from. They come from the sine series and, for
 // the wave, from d'Alembert's formula: not from the schemes that are inverted.
 
+import { eachGrid } from '../progress.mjs';
 import { exactSolution as heat } from '../heat/exact.mjs';
 import { exactSolution as wave } from '../wave/exact.mjs';
 import { INITIAL } from '../initial.mjs';
@@ -67,7 +68,7 @@ export const LEVELS = [0.1, 0.01, 0.001, 0.0001];
 
 /** The error of one method as the noise goes. */
 export const againstNoise = (config, levels = LEVELS) =>
-  levels.map((level) => {
+  eachGrid(levels, (level) => {
     const { error, strength } = solve({ ...config, noise: level, factor: 1 });
     return { level, error, strength };
   });

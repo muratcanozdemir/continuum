@@ -1,5 +1,6 @@
 // The cases as problems for problem.mjs, with what to draw of each.
 
+import { eachGrid } from '../progress.mjs';
 import { HORIZON, energy, stepper } from './solver.mjs';
 import { orbit, ray } from './exact.mjs';
 
@@ -144,7 +145,7 @@ export function study(config, grids = [200, 400, 800, 1600]) {
   const c = { ...DEFAULTS, ...config, initial: 'precess' };
   const known = orbit(c.periapsis, c.apoapsis);
   const exact = place([c.periapsis, 0, known.angle]);
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const next = stepper(c.scheme, { L: known.L, E: known.E, massive: true }, known.period / n);
     let u = Float64Array.of(c.periapsis, 0, 0, 0);
     for (let i = 0; i < n; i++) u = next(u);

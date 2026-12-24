@@ -7,6 +7,8 @@ import { solveCyclic, solveTridiagonal } from '../doc/lab/tridiagonal.mjs';
 import { l1Error, maxError, observedOrder } from '../doc/lab/measure.mjs';
 import { createRun } from '../doc/lab/run.mjs';
 import { createPace } from '../doc/lab/pace.mjs';
+import { eachGrid, onProgress } from '../doc/lab/progress.mjs';
+import { profileOf } from '../doc/lab/initial.mjs';
 import * as staggered from '../doc/lab/staggered.mjs';
 import { solve as elements } from '../doc/lab/fem.mjs';
 import { adiStep, field, laplacian } from '../doc/lab/grid2d.mjs';
@@ -399,4 +401,18 @@ test('a frame takes as many steps as fit its budget', () => {
   pace.reset();
   for (let i = 0; i < 10; i++) pace.record(pace.allowed, pace.allowed * 0.1, 50);
   assert.ok(pace.allowed >= 100, `${pace.allowed}`);
+});
+
+test('a study says how far it has got', () => {
+  const said = [];
+  onProgress((done, total) => said.push(`${done}/${total}`));
+  assert.deepEqual(eachGrid([8, 16], (n) => 2 * n), [16, 32]);
+  onProgress(() => {});
+  assert.deepEqual(said, ['0/2', '1/2']);
+});
+
+test('the start a config names is a shape or the drawing', () => {
+  const shapes = { one: { f: () => 1 } };
+  assert.equal(profileOf({ initial: 'one' }, shapes)(0.5), 1);
+  assert.equal(profileOf({ initial: 'drawn', drawn: [0, 2] }, shapes)(0.5), 1);
 });

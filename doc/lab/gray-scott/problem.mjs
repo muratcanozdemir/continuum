@@ -1,5 +1,6 @@
 // Gray-Scott as a problem on a periodic square.
 
+import { eachGrid } from '../progress.mjs';
 import { accurate, step } from './solver.mjs';
 import { SHAPES } from './initial.mjs';
 import { interpolatePlane } from '../plane.mjs';
@@ -55,7 +56,7 @@ export function gridStudy(config, grids = [32, 64, 128], time = 50) {
   const c = { ...DEFAULTS, ...config };
   const at = (n) => follow(starting(c, n), n, SIDE / n, 0.4, c)(time);
   const fine = at(256);
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const coarse = at(n);
     const every = 256 / n;
     let error = 0;

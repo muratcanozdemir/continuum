@@ -2,9 +2,10 @@
 // of their readings.
 
 import { drawField } from '../plot.mjs';
+import { createMeasure } from '../measuring.mjs';
 import { keepInAddress } from '../url.mjs';
 import { CELLS } from './solver.mjs';
-import { COUNTS, DEFAULTS, LAYOUTS, SHAPES, againstSensors, solve } from './problem.mjs';
+import { COUNTS, DEFAULTS, LAYOUTS, SHAPES, solve } from './problem.mjs';
 
 const SIDE = CELLS + 1;
 
@@ -84,13 +85,14 @@ function update() {
   const { text, warn } = status();
   $('status').classList.toggle('warn', warn);
   $('status').textContent = text;
+  stopMeasuring();
   $('convergence-result').hidden = true;
   draw();
 }
 
-function measure() {
+function show(rows) {
   $('rows').replaceChildren(
-    ...againstSensors(config()).map(({ sensors, tikhonov, sparse }) => {
+    ...rows.map(({ sensors, tikhonov, sparse }) => {
       const tr = document.createElement('tr');
       for (const text of [sensors, tikhonov.toFixed(3), sparse.toFixed(3)]) {
         tr.append(Object.assign(document.createElement('td'), { textContent: text }));
@@ -118,7 +120,7 @@ form.addEventListener('input', () => {
   address.remember();
   update();
 });
-$('refine').addEventListener('click', measure);
+const stopMeasuring = createMeasure($('refine'), config, show);
 window.addEventListener('resize', draw);
 
 update();

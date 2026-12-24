@@ -1,5 +1,6 @@
 // How fast the error falls as the grid is refined.
 
+import { eachGrid } from '../progress.mjs';
 import { step, timeStep } from './solver.mjs';
 import { exactSolution } from './exact.mjs';
 import { fastest } from './simulation.mjs';
@@ -17,7 +18,7 @@ export const GRIDS = [32, 64, 128, 256, 512];
 export function convergence({ scheme, profile, boundary, length, viscosity = 0, time, grids = GRIDS }) {
   const exact = exactSolution({ initial: (x) => profile(x / length), boundary, length, viscosity });
   const speed = fastest(profile);
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const dx = length / n;
     const steps = Math.max(1, Math.ceil(time / timeStep(0.8, speed, viscosity, dx)));
     const dt = time / steps;

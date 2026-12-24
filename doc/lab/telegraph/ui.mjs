@@ -1,9 +1,8 @@
 // What the telegraph lab adds to the shared page.
 
 import { initialChoices, startLab } from '../app.mjs';
-import { BOUNDARIES, constants } from './solver.mjs';
+import { BOUNDARIES } from './solver.mjs';
 import { DEFAULTS, createSimulation } from './simulation.mjs';
-import { convergence } from './convergence.mjs';
 
 const BOUNDARY_LABELS = { short: 'Shorted ends (V = 0)', open: 'Open ends (no current)', periodic: 'Periodic (a loop)' };
 
@@ -56,9 +55,5 @@ startLab({
       energy: shown(energy.toPrecision(4)),
       error: shown(error.toExponential(2)),
     };
-  },
-  measure: (config, profile) => {
-    const { scheme, motion, boundary, length } = config;
-    return convergence({ scheme, profile, motion, boundary, length, ...constants(config), time: 1 });
   },
 });

@@ -1,7 +1,7 @@
 // What the Black-Scholes lab adds to the shared page.
 
 import { initialChoices, startLab } from '../app.mjs';
-import { converge, simulate, stableConfig } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { SHAPES } from './initial.mjs';
 import { DEFAULTS, problem } from './problem.mjs';
 
@@ -23,5 +23,4 @@ startLab({
     }
     return { warn, text: 'Stable. Time here is time left before expiry.' };
   },
-  measure: (config) => converge(problem, stableConfig(problem, config, 320, 'step', DEFAULTS.step), 1, [40, 80, 160, 320]),
 });

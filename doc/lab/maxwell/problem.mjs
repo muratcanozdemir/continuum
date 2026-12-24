@@ -1,5 +1,6 @@
 // The cases as problems for problem.mjs.
 
+import { eachGrid } from '../progress.mjs';
 import { divergence, energy, magnetic, size, split, step } from './solver.mjs';
 import { PULSE, atGlass, cavityMode } from './exact.mjs';
 import { modes } from '../modes2d.mjs';
@@ -124,7 +125,7 @@ export function electricError(n, state, exact) {
 }
 
 export function study(config, time = 0.5, grids = [32, 64, 128]) {
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const p = problem(config, n);
     const steps = Math.ceil(time / p.dt - 1e-9);
     const next = p.stepper(time / steps);

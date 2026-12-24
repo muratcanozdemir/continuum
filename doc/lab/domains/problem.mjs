@@ -1,6 +1,7 @@
 // Poisson's equation on three domains that no square grid fits, as problems for
 // problem.mjs: one step of a run is one iteration of a solver.
 
+import { eachGrid } from '../progress.mjs';
 import { maxError } from '../measure.mjs';
 import { assemble, boundary, gradients, latticeMesh, residual, sweep } from '../triangles.mjs';
 import { HOLE, corner, hotHole, ring } from './exact.mjs';
@@ -102,7 +103,7 @@ export function problem(config, n = DEFAULTS.cells) {
 
 /** The largest error at the nodes on finer and finer meshes, each solved to the end. */
 export function study(config, grids = [4, 8, 16, 32]) {
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const p = problem({ ...config, scheme: 'cg' }, n);
     const next = p.stepper(p.dt);
     let u = p.start;

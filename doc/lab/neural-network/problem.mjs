@@ -2,6 +2,7 @@
 // and Crank-Nicolson on a grid. A run's state is the network's weights and a
 // step is one step of training.
 
+import { eachGrid } from '../progress.mjs';
 import { adam, backward, forward, initial, random, size } from './network.mjs';
 import { ALPHA, temperature } from './exact.mjs';
 import { CASES } from './initial.mjs';
@@ -155,7 +156,7 @@ export const simulation = (config) => simulate(problem, config);
 /** Crank-Nicolson's error at the shown time on finer and finer grids. */
 export function study(config, grids = [16, 32, 64, 128]) {
   const { modes } = CASES[{ ...DEFAULTS, ...config }.initial];
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const exact = grid(n, (x) => temperature(modes, x, SHOWN));
     return { n, dx: 1 / n, steps: Math.ceil(SHOWN * n), error: maxError(classical(modes, n, SHOWN), exact) };
   });

@@ -1,5 +1,6 @@
 // Kuramoto-Sivashinsky as a problem on a ring of n nodes.
 
+import { eachGrid } from '../progress.mjs';
 import { stepper } from './solver.mjs';
 import { galerkin } from './reference.mjs';
 import { SHAPES } from './initial.mjs';
@@ -55,7 +56,7 @@ const STEPS = { etdrk4: [1, 0.5, 0.25], cnab2: [0.25, 0.125, 0.0625], euler: [0.
  * steps. Explicit Euler is stable only for far shorter ones.
  */
 export function study(config, time = 5, steps = STEPS[config.scheme ?? DEFAULTS.scheme]) {
-  return steps.map((step) => {
+  return eachGrid(steps, (step) => {
     const p = problem({ ...config, step }, 128);
     const count = Math.round(time / step);
     const next = p.stepper(step);

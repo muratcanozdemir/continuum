@@ -1,5 +1,6 @@
 // The three flows as problems for problem.mjs.
 
+import { eachGrid } from '../progress.mjs';
 import { divergence, hold, layout, speed, split, step, vorticity } from './solver.mjs';
 import { GHIA_CENTRE, potentialFlow, taylorGreen } from './exact.mjs';
 
@@ -107,7 +108,7 @@ export function velocityError(flow, state, exact) {
 
 /** The largest error in u and v for the fading vortices, on finer grids. */
 export function study(config, time = 0.5, grids = [16, 32, 64]) {
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const p = problem({ ...config, initial: 'vortex' }, n);
     const steps = Math.ceil(time / p.dt - 1e-9);
     const next = p.stepper(time / steps);

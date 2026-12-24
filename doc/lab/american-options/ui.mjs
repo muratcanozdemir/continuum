@@ -1,7 +1,7 @@
 // What the American options lab adds to the shared page.
 
 import { startLab } from '../app.mjs';
-import { converge, simulate, stableConfig } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { drawProfile } from '../plot.mjs';
 import { CASES, DEFAULTS, boundaryHistory, problem } from './problem.mjs';
 import { boundaryAtExpiry, perpetual } from './exact.mjs';
@@ -94,5 +94,4 @@ startLab({
     };
   },
   redraw: drawHistory,
-  measure: (config) => converge(problem, stableConfig(problem, config, 320, 'step', DEFAULTS.step), 1, [40, 80, 160, 320]),
 });

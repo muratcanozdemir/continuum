@@ -1,5 +1,6 @@
 // How fast the error falls as the grid is refined.
 
+import { eachGrid } from '../progress.mjs';
 import { SCHEMES, firstStep, step } from './solver.mjs';
 import { exactSolution } from './exact.mjs';
 import { startState } from './start.mjs';
@@ -13,7 +14,7 @@ import { GRIDS, maxError } from '../measure.mjs';
 export function convergence({ scheme, profile, motion, boundary, length, speed, time, grids = GRIDS }) {
   const theta = SCHEMES[scheme];
   const exact = exactSolution({ shape: (x) => profile(x / length), motion, boundary, length, speed });
-  return grids.map((n) => {
+  return eachGrid(grids, (n) => {
     const dx = length / n;
     const steps = Math.max(1, Math.ceil((speed * time) / (0.8 * dx)));
     const courant = (speed * (time / steps)) / dx;

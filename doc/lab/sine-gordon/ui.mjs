@@ -1,7 +1,7 @@
 // What the sine-Gordon lab adds to the shared page.
 
 import { initialChoices, startLab } from '../app.mjs';
-import { converge, simulate, stableConfig } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { SHAPES } from './initial.mjs';
 import { DEFAULTS, problem } from './problem.mjs';
 
@@ -21,5 +21,4 @@ startLab({
     const exact = !['lump', 'drawn'].includes(config.initial);
     return { warn, text: exact ? 'Stable. Compared with the exact solution.' : 'Stable. No formula: compared with a finer Runge-Kutta.' };
   },
-  measure: (config) => converge(problem, stableConfig(problem, config, 800, 'courant', DEFAULTS.courant), 4, [100, 200, 400, 800]),
 });

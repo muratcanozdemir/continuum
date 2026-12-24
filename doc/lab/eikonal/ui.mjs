@@ -1,7 +1,7 @@
 // What the eikonal lab adds to the shared page.
 
 import { startLab } from '../app.mjs';
-import { converge, simulate } from '../problem.mjs';
+import { simulate } from '../problem.mjs';
 import { CASES } from './exact.mjs';
 import { DEFAULTS, problem } from './problem.mjs';
 
@@ -26,6 +26,4 @@ startLab({
     if (unreached === 0) document.getElementById('status').textContent = 'The front has been everywhere.';
     return { steps: run.steps, unreached, error: unreached > 0 ? '-' : error.toExponential(2) };
   },
-  // Fast marching has finished after as many steps as there are rows.
-  measure: (config) => converge(problem, { ...config, scheme: 'marching' }, 129, [16, 32, 64, 128]),
 });

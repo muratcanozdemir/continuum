@@ -1,7 +1,7 @@
 // What the lab of other domains adds to the shared page.
 
 import { startStationaryLab } from '../stationary-ui.mjs';
-import { CASES, DEFAULTS, problem, study } from './problem.mjs';
+import { CASES, DEFAULTS, problem } from './problem.mjs';
 
 startStationaryLab({
   defaults: DEFAULTS,
@@ -20,5 +20,4 @@ startStationaryLab({
     return { low: 0, high: run.view(run.u).reduce((a, v) => Math.max(a, v), 0) || 1 };
   },
   remark: ({ initial, mesh }) => (mesh === 'graded' && initial !== 'corner' ? 'Only the L has an inward corner: this mesh is the even one.' : ''),
-  study,
 });
