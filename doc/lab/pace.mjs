@@ -7,7 +7,7 @@ export const BUDGET = 30;
 export const MOST = 2000;
 
 /**
- * Starts at one step and doubles while there is time to spare. `record` is told
+ * Starts at one step and grows, doubling at most, while there is time to spare. `record` is told
  * how long the steps took and how long the reference took to follow them.
  */
 export function createPace({ budget = BUDGET, most = MOST } = {}) {
@@ -23,7 +23,8 @@ export function createPace({ budget = BUDGET, most = MOST } = {}) {
       const spent = stepping + following;
       if (spent <= budget) {
         // Only a frame that used what it was allowed says that more would fit.
-        if (count >= allowed) allowed = Math.min(2 * allowed, most);
+        // Twice as many at most, and no more than the time taken says will fit.
+        if (count >= allowed) allowed = Math.max(allowed, Math.min(2 * allowed, Math.floor((count * budget) / spent), most));
         return;
       }
       // A reference summed afresh costs the same however few the steps, so the

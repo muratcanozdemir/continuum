@@ -392,7 +392,7 @@ test('a frame takes as many steps as fit its budget', () => {
   assert.equal(pace.allowed, 1);
   // Slow steps: back to what fits, but never to none.
   for (let i = 0; i < 10; i++) pace.record(pace.allowed, pace.allowed * 10, 0);
-  assert.ok(pace.allowed >= 2 && pace.allowed <= 3, `${pace.allowed}`);
+  assert.equal(pace.allowed, 3);
   pace.record(1, 500, 0);
   assert.equal(pace.allowed, 1);
   // A dear reference that does not grow with the steps does not starve them.
