@@ -23,6 +23,7 @@
 # Diffusion
 
 - [Heat equation](heat.md)
+- [Heat on a plate](heat-plate.md)
 - [Fokker-Planck equation](fokker-planck.md)
 - [Black-Scholes equation](black-scholes.md)
 - [American options](american-options.md)

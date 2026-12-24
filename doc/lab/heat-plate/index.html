@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat on a plate lab - Continuum</title>
+<link rel="stylesheet" href="/theme/v1/tokens.css">
+<link rel="stylesheet" href="/theme/v1/bar.css">
+<script src="/theme/v1/bar.js" defer></script>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Heat on a plate lab</h1>
+  <p>u<sub>t</sub> = α(u<sub>xx</sub> + u<sub>yy</sub>): heat spreading over a square plate. <a href="../../heat-plate.html">How it works</a></p>
+</header>
+<noscript>The lab needs JavaScript.</noscript>
+<main>
+  <section>
+    <canvas id="profile" class="plane" role="img" aria-label="The temperature of the plate seen from above. Drag to draw a hot region."></canvas>
+    <p class="legend">Exact solution</p>
+    <canvas id="rod" class="plane-small" role="img" aria-label="The exact solution"></canvas>
+    <p class="legend">Above: numerical. Drag on it to draw a hot region on a cold plate. Blue is cold, red is hot.</p>
+    <div class="buttons">
+      <button type="button" id="play">Play</button>
+      <button type="button" id="step">Step</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <dl>
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Steps</dt><dd id="steps"></dd></div>
+      <div><dt>Δt</dt><dd id="dt"></dd></div>
+      <div><dt>Total heat</dt><dd id="heat"></dd></div>
+      <div><dt>Temperature at the centre</dt><dd id="centre"></dd></div>
+      <div><dt>Max error</dt><dd id="error"></dd></div>
+    </dl>
+  </section>
+  <form id="controls">
+    <label>Start <select name="initial"></select></label>
+    <label>Edges <select name="boundary"></select></label>
+    <label>Scheme <select name="scheme"></select></label>
+    <label><span>Time step, r = αΔt/Δx² = <output id="r-value"></output></span>
+      <input name="r" type="range" data-log min="-1.3" max="1" step="0.001"></label>
+    <label><span>Diffusivity α = <output id="alpha-value"></output></span>
+      <input name="alpha" type="range" min="0.002" max="0.05" step="0.001"></label>
+    <label>Cells a side <select name="cells"><option>32</option><option selected>64</option><option>128</option></select></label>
+    <label>Speed (time units per second) <select name="speed"><option>0.1</option><option selected>0.5</option><option>1</option><option>4</option></select></label>
+  </form>
+  <section class="wide">
+    <h2>Convergence</h2>
+    <p>Solve to time 1 on finer and finer grids and compare each with the exact solution.</p>
+    <button type="button" id="refine">Measure</button>
+    <div id="convergence-result" hidden>
+      <p>Observed order on the finest grids: <strong id="order"></strong></p>
+      <canvas id="convergence" role="img" aria-label="Error against grid size, logarithmic axes; the table below has the numbers"></canvas>
+      <table><thead><tr><th>Cells</th><th>Steps</th><th>Max error</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script type="module" src="../nav.mjs"></script>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

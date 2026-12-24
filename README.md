@@ -38,6 +38,7 @@ made from both. [The roadmap](doc/roadmap.md) lists all of them.
 | Equation | What it shows |
 |---|---|
 | [Heat](doc/heat.md) | diffusion; explicit, Crank-Nicolson and backward Euler; three kinds of boundary; stability and convergence |
+| [Heat on a plate](doc/heat-plate.md) | a hot region on a cold square; explicit and alternating-direction schemes; held or insulated edges; exact series |
 | [Fokker-Planck](doc/fokker-planck.md) | probability drifting and spreading; Chang-Cooper finite volumes; exact Ornstein-Uhlenbeck solution |
 | [Black-Scholes](doc/black-scholes.md) | option values; three schemes; the formula and the expectation; ringing at a jump |
 | [American options](doc/american-options.md) | when to exercise: a free boundary; Brennan-Schwartz, projected SOR and simpler schemes against a tree; the perpetual option |

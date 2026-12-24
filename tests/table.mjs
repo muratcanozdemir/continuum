@@ -18,6 +18,7 @@ import { problem as p_american } from '../doc/lab/american-options/problem.mjs';
 import { problem as p_continuity } from '../doc/lab/continuity/problem.mjs';
 import { problem as p_kdv } from '../doc/lab/kdv/problem.mjs';
 import { problem as p_membrane } from '../doc/lab/membrane/problem.mjs';
+import { problem as p_plate } from '../doc/lab/heat-plate/problem.mjs';
 import { problem as p_laplace } from '../doc/lab/laplace/problem.mjs';
 import { problem as p_poisson } from '../doc/lab/poisson/problem.mjs';
 import { problem as p_helmholtz } from '../doc/lab/helmholtz/problem.mjs';
@@ -235,6 +236,11 @@ export const TABLES = {
     markdown(
       ['Spectral', 'Zabusky-Kruskal'],
       ['spectral', 'zabusky-kruskal'].map((scheme) => converge(p_kdv, { scheme,  }, 1, [128, 256, 512])),
+    ),
+  'heat-plate.md': () =>
+    markdown(
+      ['Explicit', 'ADI'],
+      ['explicit', 'adi'].map((scheme) => converge(p_plate, { scheme, initial: 'gaussian' }, 1, [16, 32, 64, 128])),
     ),
   'membrane.md': () =>
     markdown(
