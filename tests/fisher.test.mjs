@@ -73,3 +73,13 @@ test('every choice runs, and the explicit scheme blows up past its limit', () =>
   assert.deepEqual([...drawn.start], [0, 0.5, 1, 0.5, 0]);
   assert.equal(stepper({ scheme: 'split', D: 0, r: 0, dx: 0.25, dt: 1, boundary: 'neumann' })(drawn.start)[2], 1);
 });
+
+test('a held end keeps its value under both schemes', () => {
+  for (const scheme of SCHEMES) {
+    const run = simulate(problem, { initial: 'peaks', boundary: 'dirichlet', scheme });
+    const ends = [run.u[0], run.u.at(-1)];
+    run.advance(100);
+    assert.deepEqual([run.u[0], run.u.at(-1)], ends, scheme);
+    assert.ok(run.measure().error < (scheme === 'split' ? 2e-3 : 5e-2), `${scheme} ${run.measure().error}`);
+  }
+});
