@@ -22,8 +22,9 @@ export function problem(config, n = DEFAULTS.cells) {
   const dt = c.step * (scheme === 'spectral' ? 0.02 * dx : 0.1 * dx ** 3);
 
   // Without a formula: the spectral scheme on a grid twice as fine, stepped finely.
+  // It starts from the shape itself: the mean of two nodes is not on it.
   const numerical = () => {
-    let fine = Float64Array.from({ length: 2 * n }, (_, i) => (start[i >> 1] + start[((i + 1) >> 1) % n]) / 2);
+    let fine = Float64Array.from({ length: 2 * n }, (_, i) => 2 * profile(i / (2 * n)));
     let now = 0;
     return (t) => {
       const steps = Math.ceil((t - now) / (0.005 * dx) - 1e-9);

@@ -31,6 +31,12 @@ test('differences are second order and the spectral scheme far faster', () => {
   assert.ok(observedOrder(converge(problem, {}, 1, [64, 128])) > 3.5);
 });
 
+test('a start with no formula is followed as closely as one with', () => {
+  // The reference has to start on the shape itself for this to be seen.
+  const [row] = converge(problem, { initial: 'cosine' }, 1, [128]);
+  assert.ok(row.error < 1e-8, `${row.error}`);
+});
+
 test('every start runs under both schemes and keeps its total', () => {
   for (const initial of Object.keys(SHAPES)) {
     for (const scheme of SCHEMES) {
