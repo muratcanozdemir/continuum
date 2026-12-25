@@ -107,13 +107,13 @@ The error in the place of the front when it should be at 0.6, for melting with
 <!-- convergence table -->
 | Cells | Enthalpy, explicit | Enthalpy, implicit | Front tracking |
 |---|---|---|---|
-| 16 | 7.60e-4 | 9.33e-4 | 3.22e-4 |
-| 32 | 2.65e-4 | 8.05e-4 | 1.26e-4 |
-| 64 | 3.84e-4 | 6.40e-4 | 4.65e-5 |
-| 128 | 7.88e-5 | 6.30e-5 | 1.68e-5 |
+| 16 | 7.60e-4 | 9.33e-4 | 2.18e-4 |
+| 32 | 2.65e-4 | 8.05e-4 | 5.24e-5 |
+| 64 | 3.84e-4 | 6.40e-4 | 1.27e-5 |
+| 128 | 7.88e-5 | 6.30e-5 | 3.13e-6 |
 <!-- end convergence table -->
 
-Front tracking falls near second order. The enthalpy method is about first
+Front tracking falls at second order. The enthalpy method is about first
 order, unevenly: it depends on where in a cell the front happens to stand.
 
 ## Things to try
