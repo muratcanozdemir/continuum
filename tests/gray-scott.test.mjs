@@ -56,3 +56,10 @@ test('only the semi-implicit scheme takes a long step', () => {
   good.advance(100);
   assert.ok(good.stable && !good.blownUp);
 });
+
+test('the reference stays finite on every grid the lab offers', () => {
+  for (const n of [32, 64, 128]) {
+    const values = problem({}, n).reference(100);
+    assert.ok(values.every((v) => Math.abs(v) < 2), `${n} cells`);
+  }
+});
