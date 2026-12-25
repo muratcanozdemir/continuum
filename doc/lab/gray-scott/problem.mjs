@@ -41,7 +41,9 @@ export function problem(config, n = DEFAULTS.cells) {
     start,
     stable: c.scheme === 'semi-implicit' || c.step <= h ** 2 / (4 * c.Du),
     stepper: (dt) => (state) => step(state, n, h, dt, c, c.scheme),
-    reference: follow(start, n, h, 2, c),
+    // Steps of 2 suit Runge-Kutta on a coarse grid; on a fine one diffusion
+    // allows less, as it does the explicit scheme.
+    reference: follow(start, n, h, Math.min(2, h ** 2 / (4 * Math.max(c.Du, c.Dv))), c),
     // v is the one to look at.
     view: (state) => state.subarray(n * n),
     measures: (state) => ({ covered: state.subarray(n * n).filter((v) => v > 0.1).length / (n * n) }),
