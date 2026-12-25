@@ -46,8 +46,8 @@ test('the enthalpy steps keep the heat held, and agree for a short step', () => 
   assert.ok(frontOf(a, latent) > 0.1);
 });
 
-test('the front converges: tracking near second order, enthalpy near first', () => {
-  near(observedOrder(study({ scheme: 'tracking' })), 1.7, 0.4, 'tracking');
+test('the front converges: tracking second order, enthalpy near first', () => {
+  near(observedOrder(study({ scheme: 'tracking' })), 2, 0.1, 'tracking');
   for (const scheme of ['enthalpy', 'enthalpy-implicit']) {
     const rows = study({ scheme }, [16, 128]);
     assert.ok(observedOrder(rows) > 0.8, `${scheme} ${observedOrder(rows)}`);

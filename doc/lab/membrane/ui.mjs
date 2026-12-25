@@ -29,7 +29,9 @@ startLab({
     const warn = !stable || blownUp;
     if (blownUp) return { warn, text: 'Blown up. Lower C below 0.707 or take the implicit scheme, then Reset.' };
     if (!stable) return { warn, text: 'Unstable: in two dimensions leapfrog needs C at most 0.707.' };
-    if (config.scheme === 'implicit') return { warn, text: 'Stable at any step.' };
-    return { warn, text: 'Stable.' };
+    const text = config.scheme === 'implicit' ? 'Stable at any step.' : 'Stable.';
+    // The fine waves of an edge never die, and the sum of modes leaves them out.
+    const sharp = config.initial === 'square' || config.initial === 'drawn';
+    return { warn, text: sharp ? `${text} With sharp edges the exact solution shown is only rough.` : text };
   },
 });

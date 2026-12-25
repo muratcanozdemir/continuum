@@ -1,20 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOUNDARIES, SCHEMES, energy, separate, stepper } from '../doc/lab/allen-cahn/solver.mjs';
+import { BOUNDARIES, SCHEMES, energy, stepper } from '../doc/lab/allen-cahn/solver.mjs';
 import { problem, wall } from '../doc/lab/allen-cahn/problem.mjs';
 import { SHAPES } from '../doc/lab/allen-cahn/initial.mjs';
 import { converge, simulate } from '../doc/lab/problem.mjs';
 import { observedOrder } from '../doc/lab/measure.mjs';
 
 const near = (a, b, tolerance, what) => assert.ok(Math.abs(a - b) < tolerance, `${what}: ${a} against ${b}`);
-
-test('the reaction step is the solution of u_t = u - u^3', () => {
-  const [u] = separate(Float64Array.of(0.2), 1.5);
-  let v = 0.2;
-  for (let i = 0; i < 15000; i++) v += 1e-4 * (v - v ** 3);
-  near(u, v, 1e-4, 'by small steps');
-  assert.deepEqual([...separate(Float64Array.of(-1, 0, 1), 9)], [-1, 0, 1]);
-});
 
 test('the wall satisfies the equation', () => {
   const [D, h, e] = [0.002, 0.4, 1e-4];

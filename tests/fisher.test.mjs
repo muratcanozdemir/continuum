@@ -79,3 +79,13 @@ test('a smooth start of its own is followed to second order', () => {
   const [row] = converge(problem, { initial: 'gaussian' }, 1, [200]);
   assert.ok(row.error < 2e-4, `${row.error}`);
 });
+
+test('a held end keeps its value under both schemes', () => {
+  for (const scheme of SCHEMES) {
+    const run = simulate(problem, { initial: 'peaks', boundary: 'dirichlet', scheme });
+    const ends = [run.u[0], run.u.at(-1)];
+    run.advance(100);
+    assert.deepEqual([run.u[0], run.u.at(-1)], ends, scheme);
+    assert.ok(run.measure().error < (scheme === 'split' ? 2e-3 : 5e-2), `${scheme} ${run.measure().error}`);
+  }
+});
