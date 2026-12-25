@@ -22,11 +22,19 @@ The square has standing patterns `sin(mπx) sin(nπy)`, swinging at
 `c π √(m² + n²)`. Unlike a string's, these frequencies are not whole multiples of
 the lowest, which is why a drum does not sound like a note. With free edges the
 patterns are `cos(mπx) cos(nπy)`, the flat one among them. Any start is a sum of
-them, and that sum is the exact solution:
+them, and that sum, carried on without end, is the exact solution. The lab cuts
+it at 47 waves in each direction:
 
 ```js
 {{#include lab/modes2d.mjs:modes}}
 ```
+
+A smooth start, a bump or a single mode, loses nothing to the cut. A start with
+sharp edges, the square or one you draw, loses much, for the membrane never
+damps the fine waves. For the square, the sum the lab shows and one cut at 127
+waves differ by more than 0.1 at time 1. For those starts the lower picture and
+**Max error** are only rough, and **Measure** does not show the order of a
+scheme.
 
 ## The numerical methods
 
