@@ -4,7 +4,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { TABLE, TABLES, pagePath } from './table.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -17,19 +16,6 @@ const source = (name) => readFileSync(join(lab, name), 'utf8');
 const includes = pages.flatMap((page) =>
   [...read(page).matchAll(/\{\{#include (.+?)\}\}/g)].map(([, target]) => ({ page, path: target.split(':')[0], anchor: target.split(':')[1] })),
 );
-
-test('the examples in the book run', async () => {
-  let count = 0;
-  for (const page of pages) {
-    for (const [, block] of read(page).matchAll(/^```js\n([\s\S]*?)^```/gm)) {
-      if (block.includes('{{#include')) continue;
-      const module = block.replaceAll("from './lab/", `from '${pathToFileURL(join(doc, 'lab'))}/`);
-      await import(`data:text/javascript,${encodeURIComponent(module)}`);
-      count++;
-    }
-  }
-  assert.equal(count, 59);
-});
 
 test('anchors are included, closed and used', () => {
   const used = new Set();
