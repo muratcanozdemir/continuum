@@ -73,3 +73,9 @@ test('every choice runs, and the explicit scheme blows up past its limit', () =>
   assert.deepEqual([...drawn.start], [0, 0.5, 1, 0.5, 0]);
   assert.equal(stepper({ scheme: 'split', D: 0, r: 0, dx: 0.25, dt: 1, boundary: 'neumann' })(drawn.start)[2], 1);
 });
+
+test('a smooth start of its own is followed to second order', () => {
+  // The reference has to start on the shape itself for this to be seen.
+  const [row] = converge(problem, { initial: 'gaussian' }, 1, [200]);
+  assert.ok(row.error < 2e-4, `${row.error}`);
+});
