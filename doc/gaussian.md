@@ -55,7 +55,7 @@ far finer computations.
 | Telegraph | 2.60e-4 | 6.58e-5 |
 | Klein-Gordon | 7.61e-4 | 1.92e-4 |
 | Burgers | 4.63e-3 | 2.32e-3 |
-| Fisher-KPP | 3.32e-4 | 8.34e-5 |
+| Fisher-KPP | 8.32e-5 | 2.29e-5 |
 | Korteweg-de Vries | 7.85e-4 | 2.36e-4 |
 | Schrödinger | rounding | rounding |
 <!-- end convergence table -->
