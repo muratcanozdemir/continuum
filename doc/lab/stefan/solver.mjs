@@ -102,7 +102,11 @@ export function frontSpeed(water, ice, s, stefan) {
   return stefan * (right - left);
 }
 
-/** A predictor for where the front will be, then a corrector. */
+/**
+ * A predictor for where the front will be, then two correctors. The front and the
+ * temperature beside it pull on each other so hard that with one corrector the
+ * error in time falls only as dt^1.5.
+ */
 export function trackingStep(n, stefan, dt, ends) {
   let t = 0;
   return (state) => {
@@ -119,9 +123,8 @@ export function trackingStep(n, stefan, dt, ends) {
       ];
     };
     const before = frontSpeed(water, ice, s, stefan);
-    const guess = s + dt * before;
-    const [w, i] = advance(before);
-    const speed = (before + frontSpeed(w, i, guess, stefan)) / 2;
+    let speed = before;
+    for (let pass = 0; pass < 2; pass++) speed = (before + frontSpeed(...advance(speed), s + dt * speed, stefan)) / 2;
     return Float64Array.of(s + dt * speed, ...[...advance(speed)].flatMap((part) => [...part]));
   };
 }
