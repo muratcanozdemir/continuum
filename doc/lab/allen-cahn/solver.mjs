@@ -9,14 +9,6 @@ export const BOUNDARIES = ['neumann', 'periodic'];
 
 export const reaction = (v, h) => (1 - v * v) * (v - h);
 
-// ANCHOR: reaction
-/** u' = u - u^3, the reaction with h = 0, solved exactly over dt. */
-export function separate(u, dt) {
-  const fade = Math.exp(-2 * dt);
-  return u.map((v) => v / Math.sqrt(v * v + (1 - v * v) * fade));
-}
-// ANCHOR_END: reaction
-
 // ANCHOR: step
 /** A function that advances the state by dt. */
 export function stepper({ scheme, D, h, dx, dt, boundary }) {

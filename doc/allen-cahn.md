@@ -39,14 +39,11 @@ Closed ends (no flux) or a ring.
 ## The numerical methods
 
 ```js
-{{#include lab/allen-cahn/solver.mjs:reaction}}
-```
-
-```js
 {{#include lab/allen-cahn/solver.mjs:step}}
 ```
 
-The split scheme is second order. The semi-implicit one is first order and takes
+The split scheme steps the reaction by Heun's method and the diffusion by
+Crank-Nicolson, in Strang's order, and is second order. The semi-implicit one is first order and takes
 any diffusivity. The explicit one needs `D Δt/Δx² + Δt ≤ 1/2`.
 
 With a single wall between two ends the reference is the formula. It is exact on
