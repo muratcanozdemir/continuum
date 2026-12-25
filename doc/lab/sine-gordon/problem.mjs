@@ -36,7 +36,8 @@ export function problem(config, n = DEFAULTS.cells) {
     const m = 2 * n;
     const half = dx / 2;
     let state = new Float64Array(2 * (m + 1));
-    for (let i = 0; i <= m; i++) state[i] = (start[i >> 1] + start[(i + 1) >> 1]) / 2;
+    // From the shape itself: the mean of two nodes is not on it.
+    for (let i = 0; i <= m; i++) state[i] = 4 * profile(i / m);
     const f = (s) => {
       const u = s.subarray(0, m + 1);
       return Float64Array.from(s, (_, i) => {

@@ -39,8 +39,10 @@ export function problem(config, n = DEFAULTS.cells) {
   if (boundary === 'periodic') start[n] = start[0];
   const dt = c.step * (128 / n);
 
-  // Without a formula: Runge-Kutta on a grid twice as fine.
-  let fine = Float64Array.from({ length: 2 * n + 1 }, (_, i) => (start[i >> 1] + start[(i + 1) >> 1]) / 2);
+  // Without a formula: Runge-Kutta on a grid twice as fine, from the shape itself:
+  // the mean of two nodes is not on it.
+  let fine = sample(isWall ? (s) => exact(s * length, 0) : profile, 2 * n);
+  if (boundary === 'periodic') fine[2 * n] = fine[0];
   let now = 0;
   const limit = Math.min((dx / 2) ** 2 / (2 * D), 0.2);
   const f = (v) => v.map((u, i) => (D * secondDifference(v, i, boundary)) / (dx / 2) ** 2 + reaction(u, h));
