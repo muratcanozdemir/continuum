@@ -68,7 +68,8 @@ for (let i = 0; i <= 24; i++) {
 }
 ```
 
-Used by the [heat](heat.md), [wave](wave.md), [membrane](membrane.md),
+Used by the [heat](heat.md), [heat on a plate](heat-plate.md), [wave](wave.md),
+[membrane](membrane.md),
 [telegraph](telegraph.md), [sine-Gordon](sine-gordon.md),
 [Fisher-KPP](fisher.md), [Allen-Cahn](allen-cahn.md) and
 [Gray-Scott](gray-scott.md) equations.

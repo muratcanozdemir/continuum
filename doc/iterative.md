@@ -68,6 +68,7 @@ So the work to solve is in proportion to the number of nodes. The price is that
 the number of cells a side must be a power of two here.
 
 Used by [Laplace's](laplace.md) and [Poisson's](poisson.md) equations, and, with
-each value raised to a floor as it is made, by [American options](american-options.md). The
+each value raised to a floor as it is made, by [American options](american-options.md);
+conjugate gradients also by [hidden sources](hidden-source.md). The
 [Helmholtz](helmholtz.md) equation shows where these methods stop working, when
 the matrix is no longer positive.

@@ -46,6 +46,7 @@ Each step costs a few operations for each node, as an explicit one does, and is
 second order in time. Stable is not the same as accurate: with a very long step
 the sharp features ring, as with Crank-Nicolson on a line.
 
-Used by the [vibrating membrane](membrane.md) and [Gray-Scott](gray-scott.md).
+Used by [heat on a plate](heat-plate.md), the [vibrating membrane](membrane.md)
+and [Gray-Scott](gray-scott.md).
 To solve for a whole field at once there are the [iterative
 solvers](iterative.md).
