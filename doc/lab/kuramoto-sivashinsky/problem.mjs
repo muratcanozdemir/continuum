@@ -9,25 +9,29 @@ import { maxError } from '../measure.mjs';
 
 export const DEFAULTS = { initial: 'cosine', scheme: 'etdrk4', length: 36, cells: 128, step: 0.25 };
 
-/** The reference keeps wavenumbers up to here, where nothing is left to keep. */
-const CUTOFF = 5;
-/** Its own time step: stiff modes slow its convergence, so it is short. */
-const REFERENCE_STEP = 0.01;
+/**
+ * The wavenumbers the reference keeps and its own time step, which stiff modes
+ * make short. What is left out shows only past five figures, so the lab, which
+ * runs the reference beside the scheme, takes the cheaper pair.
+ */
+const LIVE = { cutoff: 5, step: 0.01 };
+/** For the measurements, whose smallest errors are under a millionth. */
+const MEASURED = { cutoff: 8, step: 0.0025 };
 
 export function problem(config, n = DEFAULTS.cells) {
   const c = { ...DEFAULTS, ...config };
-  const { initial, scheme, length, step: dt } = c;
+  const { initial, scheme, length, step: dt, accuracy = LIVE } = c;
   const dx = length / n;
   const xs = Float64Array.from({ length: n }, (_, i) => i * dx);
   const profile = initial === 'drawn' ? interpolate(c.drawn) : SHAPES[initial].f;
   const start = xs.map((x) => profile(x / length));
-  const M = Math.ceil((CUTOFF * length) / (2 * Math.PI));
+  const M = Math.ceil((accuracy.cutoff * length) / (2 * Math.PI));
   const fine = Array.from({ length: 4 * M }, (_, j) => profile(j / (4 * M)));
   let other = galerkin(fine, length, M);
   let now = 0;
   const reference = (t) => {
     if (t < now) [other, now] = [galerkin(fine, length, M), 0];
-    const count = Math.ceil((t - now) / REFERENCE_STEP - 1e-9);
+    const count = Math.ceil((t - now) / accuracy.step - 1e-9);
     for (let i = 0; i < count; i++) other.advance((t - now) / count);
     now = t;
     return xs.map((x) => other.at(x));
@@ -57,7 +61,7 @@ const STEPS = { etdrk4: [1, 0.5, 0.25], cnab2: [0.25, 0.125, 0.0625], euler: [0.
  */
 export function study(config, time = 5, steps = STEPS[config.scheme ?? DEFAULTS.scheme]) {
   return eachGrid(steps, (step) => {
-    const p = problem({ ...config, step }, 128);
+    const p = problem({ ...config, step, accuracy: MEASURED }, 128);
     const count = Math.round(time / step);
     const next = p.stepper(step);
     let u = p.start;
