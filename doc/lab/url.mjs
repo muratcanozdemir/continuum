@@ -4,12 +4,19 @@
 /** The controls with a name, and so a value to keep. */
 const named = (form) => [...form.elements].filter((element) => element.name);
 
-/** Whether a control can take the text. A select only takes what it offers. */
+/**
+ * Whether a control can take the text. A select only takes what it offers, and a
+ * number box only what is within its limits: it would keep a value past them.
+ */
 function accepts(element, text) {
   // There is no drawing to go with the choice of it.
   if (text === 'drawn') return false;
   if (element.options) return [...element.options].some((option) => option.value === text);
-  return text.trim() !== '' && Number.isFinite(Number(text));
+  const number = Number(text);
+  if (text.trim() === '' || !Number.isFinite(number)) return false;
+  // A slider brings a value within its limits by itself.
+  if (element.type !== 'number') return true;
+  return !(element.min !== '' && number < Number(element.min)) && !(element.max !== '' && number > Number(element.max));
 }
 
 /**

@@ -300,6 +300,18 @@ test('the address is written again when a browser refuses it', (t) => {
   assert.equal(location.hash, '#cells=20');
 });
 
+test('a link cannot put a number box past its limits', (t) => {
+  const element = { name: 'left', type: 'number', value: '0', min: '-2', max: '2' };
+  globalThis.location = { hash: '' };
+  t.after(() => delete globalThis.location);
+  const address = keepInAddress({ elements: [element] });
+  for (const [wanted, shown] of [['1.5', '1.5'], ['-2', '-2'], ['2', '2'], ['100', '0'], ['-2.1', '0'], ['', '0']]) {
+    location.hash = `#left=${wanted}`;
+    address.restore();
+    assert.equal(element.value, shown, wanted);
+  }
+});
+
 test('the singular values of the running integral are those of the formula', () => {
   const n = 40;
   const { A } = inverse.differentiation(n);
