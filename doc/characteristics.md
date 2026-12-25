@@ -73,4 +73,5 @@ the total of `u` is not kept, unlike with [finite volumes](finite_volumes.md).
 Cubic interpolation can overshoot at a jump. And stable at any step is not
 accurate at any step: the path must still be traced well.
 
-No lab is built on this module. It is here as the plainest form of the idea.
+No lab is built on this scheme. It is here as the plainest form of the idea; the
+[tracer](tracer.md) lab takes only the interpolation from its module.
