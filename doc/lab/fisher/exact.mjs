@@ -28,16 +28,21 @@ export const minimumSpeed = (D, r) => 2 * Math.sqrt(r * D);
  * Where there is no formula: Runge-Kutta by the method of lines on a grid
  * `finer` times as fine, a different method from the ones it checks. Returns
  * evaluate(t) giving the values at the coarse nodes, for t never decreasing.
+ *
+ * `shape`, of a place from 0 to 1, is the start between the coarse nodes. Without
+ * it they are joined by straight lines, which is not the same start.
  */
-export function fineReference({ start, D, r, length, boundary, finer = 4 }) {
+export function fineReference({ start, D, r, length, boundary, shape, finer = 4 }) {
   const n = start.length - 1;
   const fine = n * finer;
   const dx = length / fine;
   const limit = (0.5 * dx * dx) / D;
   let u = Float64Array.from({ length: fine + 1 }, (_, i) => {
+    if (shape) return shape(i / fine);
     const j = Math.min(Math.floor(i / finer), n - 1);
     return start[j] + (start[j + 1] - start[j]) * (i / finer - j);
   });
+  if (boundary === 'periodic') u[fine] = u[0];
   const f = (v) => {
     const out = v.map((value, i) => (D * secondDifference(v, i, boundary)) / dx ** 2 + r * value * (1 - value));
     if (boundary === 'dirichlet') out[0] = out[fine] = 0;

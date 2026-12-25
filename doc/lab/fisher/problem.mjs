@@ -32,7 +32,7 @@ export function problem(config, n = DEFAULTS.cells) {
   const dt = ((config.step ?? DEFAULTS.step) / r) * (200 / n);
   const reference = exactFront
     ? (t) => Float64Array.from({ length: n + 1 }, (_, i) => exact(i * dx, t))
-    : fineReference({ start, D, r, length, boundary });
+    : fineReference({ start, D, r, length, boundary, shape: isFront || initial === 'box' ? undefined : profile });
   return {
     dx,
     dt,
