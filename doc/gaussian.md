@@ -56,7 +56,7 @@ far finer computations.
 | Klein-Gordon | 7.61e-4 | 1.92e-4 |
 | Burgers | 4.63e-3 | 2.32e-3 |
 | Fisher-KPP | 3.32e-4 | 8.34e-5 |
-| Korteweg-de Vries | 7.85e-4 | 2.36e-4 |
+| Korteweg-de Vries | 3.13e-5 | 2.51e-6 |
 | Schrödinger | rounding | rounding |
 <!-- end convergence table -->
 
