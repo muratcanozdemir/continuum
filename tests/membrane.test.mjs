@@ -62,3 +62,10 @@ test('every start runs, and a brush draws one', () => {
   run.advance(1);
   assert.ok(run.measure().error < 0.2);
 });
+
+test('the cut of the sum loses nothing of a bump and much of a square', () => {
+  const swung = (lambda) => Math.cos(0.5 * Math.sqrt(lambda));
+  const apart = (f) => maxError(modes(f)(64, swung), modes(f, { count: 128, samples: 640 })(64, swung));
+  assert.ok(apart(PLANE_SHAPES.gaussian.f) < 1e-4);
+  assert.ok(apart(PLANE_SHAPES.square.f) > 0.1);
+});
