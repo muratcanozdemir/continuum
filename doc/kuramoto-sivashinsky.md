@@ -100,14 +100,15 @@ The maximum error at time 5 on 128 nodes, for one long wave on a ring of 36:
 | Steps to time 5 | ETDRK4 | Crank-Nicolson, Adams-Bashforth |
 |---|---|---|
 | 5 | 1.27e-2 | 2.14e+0 |
-| 10 | 6.67e-4 | 9.17e-2 |
-| 20 | 3.36e-5 | 2.02e-2 |
-| 40 | 8.83e-6 | 5.02e-3 |
-| 80 | 4.90e-6 | 1.27e-3 |
+| 10 | 6.64e-4 | 9.17e-2 |
+| 20 | 3.06e-5 | 2.02e-2 |
+| 40 | 5.86e-6 | 5.02e-3 |
+| 80 | 8.43e-7 | 1.26e-3 |
 <!-- end convergence table -->
 
-The steps are Δt = 1, 1/2, 1/4, 1/8 and 1/16. At the shortest of them ETDRK4
-has reached the reference's own error, and stops falling.
+The steps are Δt = 1, 1/2, 1/4, 1/8 and 1/16. ETDRK4 falls by about twenty
+at each of the first two halvings and by less after them, and is more than a
+hundred times closer than the other scheme at every step.
 
 ## Things to try
 
