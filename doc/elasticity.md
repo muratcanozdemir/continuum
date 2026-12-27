@@ -67,6 +67,9 @@ and a displacement chosen in advance with the force that makes it:
 {{#include lab/elasticity/exact.mjs:manufactured}}
 ```
 
+The push in the middle has no formula. It is compared with the same elements and
+leapfrog with a quarter of the time step, which shows only what the step costs.
+
 ## Locking
 
 A bilinear element cannot bend without also shearing, so a fully integrated beam

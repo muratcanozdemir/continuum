@@ -32,6 +32,10 @@ nonlinear ones almost never. There are formulas:
 The formulas hold their own values at the ends. A lump or a drawing has free
 ends.
 
+Those two have no formula. Their reference is Runge-Kutta on a grid twice as
+fine. It takes the curvature with the same second difference as the schemes, so
+it cannot catch a mistake in that.
+
 ## The numerical methods
 
 ```js

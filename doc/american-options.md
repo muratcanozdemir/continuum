@@ -20,7 +20,7 @@ its value solves the Black-Scholes equation. The right to exercise early adds a
 floor: an option worth less than what it pays would be bought and exercised at
 once. Where the value is above the floor the holder waits, and the equation
 holds as before. Where it is on the floor the holder should exercise, and the
-value falls behind what the equation would give, hence the inequality.
+value is held above what the equation alone would give, hence the inequality.
 
 The price `S*(τ)` that separates the two regions is not given. It is part of the
 answer, as the front is in the [Stefan problem](stefan.md), and the value meets

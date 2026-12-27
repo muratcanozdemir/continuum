@@ -61,6 +61,9 @@ assert.ok(ray(5.2).bending > 2 * Math.PI);
 ## Convergence
 
 How far from the exact place a path is after one orbit. A cell here is one step.
+The dashed path in the lab, and the error beside the run, are instead against
+Runge-Kutta with a tenth of the step: it shares the force with all three schemes
+and cannot catch a mistake in it.
 
 <!-- convergence table -->
 | Steps per orbit | Runge-Kutta | Leapfrog | Euler |

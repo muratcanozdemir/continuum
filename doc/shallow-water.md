@@ -35,7 +35,8 @@ uniform water between:
 ```
 
 The raised patch has no formula. It is compared with the same method on 1600
-cells.
+cells, which shows what a coarser grid costs and cannot catch a mistake in the
+method.
 
 ## The numerical methods
 

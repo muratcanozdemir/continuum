@@ -27,6 +27,19 @@ come out as they went in, and named them **solitons**.
 {{#include lab/kdv/exact.mjs:solitons}}
 ```
 
+The lab's ring is not the whole line. There the taller soliton laps the shorter
+and they collide again, each time moving both, and the reference counts those
+moves:
+
+```js
+{{#include lab/kdv/exact.mjs:ring}}
+```
+
+The other starts have no formula. Their reference is the spectral scheme below
+on a grid twice as fine, with shorter steps. It shares the solver's code, so for
+those starts it shows what the grid and the step cost, and cannot catch a mistake
+in the scheme itself.
+
 ## The numerical methods
 
 The differences Zabusky and Kruskal used:

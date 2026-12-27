@@ -18,7 +18,8 @@ export function problem(config, n = DEFAULTS.cells) {
   const inside = f.map((v, k) => (k % w === 0 || k % w === n || k < w || k >= n * w ? 0 : v));
   const scale = inside.reduce((a, v) => Math.max(a, v), 0);
   const start = exact.map((v, k) => (k % w === 0 || k % w === n || k < w || k >= n * w ? v : 0));
-  // Start from Lap u = sqrt(2 f), which already bends the right way.
+  // One Poisson step from zero inside. Away from the edges that is
+  // Lap u = sqrt(2 f), which already bends the right way.
   poissonStep(start, inside, n, sign);
   return {
     dx: 1 / n,

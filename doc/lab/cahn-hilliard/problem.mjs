@@ -31,12 +31,15 @@ function follow(start, n, eps, most) {
 export function problem(config, n = DEFAULTS.cells) {
   const c = { ...DEFAULTS, ...config };
   const start = starting(c, n);
+  // Minus the Laplacian of the finest wave the grid holds.
+  const finest = 2 * (Math.PI * n) ** 2;
   return {
     dx: 1 / n,
     dt: c.step,
     start,
-    // Explicit: the fastest mode on the grid must not be overshot.
-    stable: c.scheme !== 'explicit' || c.step * c.eps ** 2 * (2 * (Math.PI * n) ** 2) ** 2 <= 2,
+    // Explicit: the finest wave must not be overshot. Where c is near -1 or 1,
+    // c^3 - c rises twice as fast as c, which adds to the stiff term.
+    stable: c.scheme !== 'explicit' || c.step * ((c.eps * finest) ** 2 + 2 * finest) <= 2,
     stepper: (dt) => stepper(n, c.eps, dt, c.scheme),
     reference: follow(start, n, c.eps, c.step / 4),
     measures: (state) => ({ mass: state.reduce((a, b) => a + b, 0) / (n * n), energy: energy(state, n, c.eps) }),

@@ -69,8 +69,9 @@ A flat pulse meeting glass:
 {{#include lab/maxwell/exact.mjs:fresnel}}
 ```
 
-The slits and the lens have no formula: they are compared with a grid twice as
-fine.
+The slits and the lens have no formula, and the glass has none once the echo
+reaches the wall: there the lab compares with the same method on a grid twice as
+fine, which cannot catch a mistake in the method.
 
 ## Convergence
 

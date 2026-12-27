@@ -56,15 +56,17 @@ export function laplacian(u, dx, dy, kind) {
 export function adiStep(u, rx, ry, kind) {
   const explicit = (r) => (values) => values.map((v, i) => v + (r / 2) * secondDifference(values, i, kind));
   const implicit = (r) => (values) => solveImplicit(values, r / 2, kind);
-  const half = alongX(alongY(u, explicit(ry)), implicit(rx));
-  const next = alongY(alongX(half, explicit(rx)), implicit(ry));
-  // Fixed sides are not stepped: put back what was there.
-  if (kind === 'dirichlet') {
+  // Fixed sides are not stepped: each sweep's result, half-way ones included,
+  // gets back what was there, or sides that vary along their length leak in.
+  const sides = (v) => {
+    if (kind !== 'dirichlet') return v;
     const { nx, ny } = u;
     for (let j = 0; j <= ny; j++) {
-      for (let i = 0; i <= nx; i++) if (i === 0 || j === 0 || i === nx || j === ny) next.data[j * (nx + 1) + i] = u.data[j * (nx + 1) + i];
+      for (let i = 0; i <= nx; i++) if (i === 0 || j === 0 || i === nx || j === ny) v.data[j * (nx + 1) + i] = u.data[j * (nx + 1) + i];
     }
-  }
-  return next;
+    return v;
+  };
+  const half = alongX(sides(alongY(u, explicit(ry))), implicit(rx));
+  return sides(alongY(sides(alongX(half, explicit(rx))), implicit(ry)));
 }
 // ANCHOR_END: adi

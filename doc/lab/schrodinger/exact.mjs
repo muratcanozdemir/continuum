@@ -3,7 +3,7 @@
 // ANCHOR: free
 /** A Gaussian packet of width sigma, moving at k, with nothing in its way. */
 export function freePacket(x0, k, sigma) {
-  return (x, t) => {
+  const wave = (x, t) => {
     // The width grows by the complex factor 1 + i t / (2 sigma^2).
     const b = t / (2 * sigma * sigma);
     const size = 1 + b * b;
@@ -12,23 +12,30 @@ export function freePacket(x0, k, sigma) {
     const phase = (d * d * b) / (4 * sigma * sigma * size) + k * (x - x0) - (k * k * t) / 2 - Math.atan(b) / 2;
     return [amplitude * Math.cos(phase), amplitude * Math.sin(phase)];
   };
+  // Where the packet is at time t, and how far from there it is worth adding.
+  wave.extent = (t) => [x0 + k * t, 12 * sigma * Math.hypot(1, t / (2 * sigma * sigma))];
+  return wave;
 }
 // ANCHOR_END: free
 
 // ANCHOR: images
 /** On a ring of this length: the packet on the line, with every turn added up. */
-export const onRing = (wave, length) => (x, t) => added(wave, t, (m) => [[x + m * length, 1]]);
+export const onRing = (wave, length) => (x, t) => added(wave, t, [[x, 1]], length);
 
 /** Between walls at -length/2 and length/2: each wall turns an image over. */
-export const inWalls = (wave, length) => (x, t) =>
-  added(wave, t, (m) => [[x + 2 * m * length, 1], [-length - x + 2 * m * length, -1]]);
+export const inWalls = (wave, length) => (x, t) => added(wave, t, [[x, 1], [-length - x, -1]], 2 * length);
 
-/** The sum of the images, far enough each way for the times the lab reaches. */
-function added(wave, t, images) {
+/**
+ * The sum of the images, which repeat every `period`: as many as the packet has
+ * reached by now, since it goes on round and spreads for as long as it is run.
+ */
+function added(wave, t, places, period) {
+  const [centre, reach] = wave.extent(t);
   let [re, im] = [0, 0];
-  for (let m = -4; m <= 4; m++) {
-    for (const [y, sign] of images(m)) {
-      const [a, b] = wave(y, t);
+  for (const [place, sign] of places) {
+    const last = Math.floor((centre + reach - place) / period);
+    for (let m = Math.ceil((centre - reach - place) / period); m <= last; m++) {
+      const [a, b] = wave(place + m * period, t);
       re += sign * a;
       im += sign * b;
     }

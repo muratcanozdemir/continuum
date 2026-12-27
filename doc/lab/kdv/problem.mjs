@@ -1,7 +1,7 @@
 // KdV as a problem on a ring of n nodes over [-length/2, length/2).
 
 import { spectral, zabuskyKruskal } from './solver.mjs';
-import { pair, soliton } from './exact.mjs';
+import { pairOnRing, solitonOnRing } from './exact.mjs';
 import { SHAPES } from './initial.mjs';
 import { interpolate } from '../initial.mjs';
 
@@ -13,10 +13,8 @@ export function problem(config, n = DEFAULTS.cells) {
   const speed = c.c;
   const dx = length / n;
   const xs = Float64Array.from({ length: n }, (_, i) => i * dx - length / 2);
-  const formula = { one: soliton(speed, -8), two: pair(speed, -10, speed / 4, -2) }[initial];
+  const exact = { one: solitonOnRing(speed, -8, length), two: pairOnRing(speed, -10, speed / 4, -2, length) }[initial];
   const profile = initial === 'drawn' ? interpolate(c.drawn) : SHAPES[initial]?.f;
-  // A soliton that leaves one end comes in at the other.
-  const exact = formula && ((x, t) => formula(x, t) + formula(x + length, t) + formula(x - length, t));
   const start = exact ? xs.map((x) => exact(x, 0)) : xs.map((x) => 2 * profile(x / length + 0.5));
   // "step" is in units of what each scheme takes with ease.
   const dt = c.step * (scheme === 'spectral' ? 0.02 * dx : 0.1 * dx ** 3);

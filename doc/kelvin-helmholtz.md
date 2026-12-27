@@ -84,9 +84,9 @@ The mean error in the density of the carried ripple at time 0.5:
 <!-- convergence table -->
 | Cells | HLLC | First order |
 |---|---|---|
-| 16 | 6.55e-3 | 6.23e-2 |
-| 32 | 1.89e-3 | 4.21e-2 |
-| 64 | 5.23e-4 | 2.49e-2 |
+| 16 | 6.44e-3 | 6.23e-2 |
+| 32 | 1.86e-3 | 4.21e-2 |
+| 64 | 5.15e-4 | 2.49e-2 |
 <!-- end convergence table -->
 
 ## Things to try

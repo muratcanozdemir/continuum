@@ -47,6 +47,9 @@ A barrier has no formula in time, but what finally gets through is known:
 {{#include lab/schrodinger/exact.mjs:barrier}}
 ```
 
+So the reference beside the barrier run is split-step with a quarter of the step.
+That is one of the solvers under test, and it cannot catch a mistake in it.
+
 ```js
 import assert from 'node:assert/strict';
 import { simulate } from './lab/problem.mjs';

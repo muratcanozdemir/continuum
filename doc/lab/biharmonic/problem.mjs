@@ -30,7 +30,10 @@ export const LOADS = {
   two: { label: 'Push and pull', f: (x, y) => 12000 * PLANE_SHAPES.two.f(x, y) },
 };
 
-/** The same equations on a grid twice as fine, taken at the coarse nodes. */
+/**
+ * The same equations on a grid twice as fine, taken at the coarse nodes. It is
+ * the solver's own method, so a mistake in that would not show against it.
+ */
 function finer(f, n, edges) {
   const u = new Float64Array((2 * n + 1) ** 2);
   const step = gradients(samplePlane(f, 2 * n), 2 * n, edges, true);

@@ -49,7 +49,8 @@ any diffusivity. The explicit one needs `D Δt/Δx² + Δt ≤ 1/2`.
 With a single wall between two ends the reference is the formula. It is exact on
 the whole line, so a wide wall, which feels the ends, leaves an error that no
 grid removes. Otherwise, and on a ring, the reference is Runge-Kutta on a grid
-twice as fine.
+twice as fine. It shares the second difference and the reaction term with the
+schemes, so it cannot catch a mistake in either.
 
 ```js
 import assert from 'node:assert/strict';

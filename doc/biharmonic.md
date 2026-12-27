@@ -25,7 +25,8 @@ chosen in advance:
 {{#include lab/biharmonic/problem.mjs:manufactured}}
 ```
 
-and for other loads, the same method on a grid twice as fine.
+and for other loads, the same method on a grid twice as fine. That shows what
+the coarser grid costs, and cannot catch a mistake in the method.
 
 ## The numerical methods
 
