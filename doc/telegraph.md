@@ -97,7 +97,7 @@ assert.ok(Math.abs(run.u[peak] - Math.exp(-0.4 * run.time)) < 0.002);
 ## Convergence
 
 The maximum error at time 1, for a Gaussian sent right on an open line with
-`R = 0.6`, `L = C = 2`, `G = 0` and `C = 0.8`:
+`R = 0.6`, `L = C = 2`, `G = 0` and a Courant number of 0.8:
 
 <!-- convergence table -->
 | Cells | Leapfrog | Average acceleration |

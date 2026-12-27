@@ -52,8 +52,9 @@ export function problem(config, n = DEFAULTS.cells) {
   const N = n * n;
   const dx = 1 / n;
   const at = (x, y) => f(x, y, U, WIDTH);
-  // Sound goes at 1 or less, in each of two directions.
-  const dt = (courant * dx) / (smooth ? 3.8 : 2.2 + U);
+  // The fastest waves along x and along y, added. Sound goes at 1 or less in
+  // the streams and at up to 1.33 in the thin parts of the ripple.
+  const dt = (courant * dx) / (smooth ? 4.2 : 2.2 + U);
   const start = averages(at, n);
   return {
     dx,

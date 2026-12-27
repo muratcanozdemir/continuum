@@ -18,9 +18,10 @@ causes shows in the data as the pattern `u[k]`, shrunk by `s[k]`.
 ```
 
 The exact solution is the sum of `(u[k]·b / s[k]) v[k]`. Noise puts something
-into every `u[k]`, and division by a small `s[k]` blows it up. All the methods
-below but one add up these terms with weights, the **filter factors**, that run
-from 1 for large `s` to 0 for small:
+into every `u[k]`, and division by a small `s[k]` blows it up. Truncation,
+Tikhonov and Landweber's iteration, below, add up these terms with weights, the
+**filter factors**, that run from 1 for large `s` to 0 for small. The penalty on
+differences and conjugate gradients do not:
 
 ```js
 {{#include lab/inverse.mjs:filters}}
@@ -47,8 +48,7 @@ steps does what `λ` does.
 ```
 
 **Conjugate gradients** reaches the same kind of answer in far fewer steps. Its
-filter factors depend on the data, so it is the one method here that the sum
-above does not describe.
+filter factors depend on the data, so no weights fixed beforehand describe it.
 
 ```js
 {{#include lab/inverse.mjs:cgls}}
@@ -97,9 +97,10 @@ assert.ok(error(naive(parts, b)) > 0.5); // 1% noise, over 50% error
 assert.ok(error(tikhonov(parts, b, lambda)) < 0.12);
 ```
 
-The error of each method, relative to the function, on 100 cells. All but the
-last column are told the size of the noise. The fifth column penalises the second
-differences.
+The error of each method, relative to the function, on 100 cells. From
+truncated to conjugate gradients they are told the size of the noise; the L-curve
+is not, and the plain solution has no use for it. The fifth column penalises the
+second differences.
 
 <!-- convergence table -->
 | Noise | Plain | Truncated | Tikhonov | Smooth | Landweber | Conjugate gradients | L-curve |

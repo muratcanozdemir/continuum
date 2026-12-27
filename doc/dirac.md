@@ -67,6 +67,11 @@ Wilson's term cures it, at the price of one order of accuracy.
 
 ## Convergence
 
+The reference in the lab is split-step, which for a free packet is exact for
+every wave the grid holds, and with the step is taken with a quarter of the time
+step. It cannot catch a mistake in split-step itself; the massless and trembling
+formulae above are what the tests hold it against.
+
 The largest error in `ψ` for a free packet at time 5:
 
 <!-- convergence table -->

@@ -65,8 +65,8 @@ export function svd(A) {
 
 // ANCHOR: filters
 /**
- * Every method here but conjugate gradients adds up the same terms, (u.b / s) v,
- * and differs only in the weight it gives each: its filter factor.
+ * The plain solution, truncation and Tikhonov add up the same terms, (u.b / s) v,
+ * and differ only in the weight they give each: its filter factor.
  */
 export function filtered({ s, u, v }, b, factor) {
   const x = new Float64Array(v[0].length);

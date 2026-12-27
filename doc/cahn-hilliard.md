@@ -51,6 +51,10 @@ assert.ok(after.energy < before.energy);
 
 ## Convergence
 
+The picture beside the run is the semi-implicit scheme with a quarter of the
+step. It is the solver's own code, so it shows what the longer step costs, and
+cannot catch a mistake in the scheme.
+
 The same start at time 0.005 against a grid of 128. Once the boundaries are
 resolved, a spectral method's error falls faster than any power of the spacing:
 

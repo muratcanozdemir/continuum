@@ -85,3 +85,12 @@ test('explicit Euler never is stable', () => {
   run.advance(3000);
   assert.ok(run.blownUp || run.measure().norm > 2);
 });
+
+test('the free reference goes on round the ring and between the walls', () => {
+  // Split-step is exact for a free packet, however long the step.
+  for (const boundary of BOUNDARIES) {
+    const p = problem({ initial: 'free', boundary }, 512);
+    const u = p.stepper(300)(p.start);
+    p.reference(300).forEach((v, i) => assert.ok(Math.abs(v - u[i]) < 1e-9, boundary));
+  }
+});

@@ -19,7 +19,7 @@ export const DEFAULTS = {
 export function problem(config, n = DEFAULTS.cells) {
   const { initial, scheme, length, D, r } = { ...DEFAULTS, ...config };
   const isFront = initial === 'front';
-  // The front's own values are held at fixed ends; a shape of one's own has 0.
+  // Fixed ends are held at the values they start with.
   const boundary = { ...DEFAULTS, ...config }.boundary;
   // The formula is for the whole line. On a ring the front meets itself.
   const exactFront = isFront && boundary !== 'periodic';

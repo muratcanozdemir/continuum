@@ -132,7 +132,7 @@ does if `Δt` shrinks like `Δx²`, which is how **Measure** treats it.
 
 1. Send the **Hot block** round the ring with upwind, then Lax-Wendroff: one
    rounds it off, the other leaves ripples.
-2. Set `C = 1` and watch all three stable schemes become exact.
+2. Set the lab's `C`, which is `|ν|`, to 1 and watch all three stable schemes become exact.
 3. Lower `C` to 0.1 with Lax-Friedrichs, and compare the gain plot with upwind's.
 4. Choose FTCS and press Play.
 5. Make the velocity negative with an inflow value of 1.

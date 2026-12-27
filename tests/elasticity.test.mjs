@@ -86,3 +86,13 @@ test('every case runs and can be drawn', () => {
   bad.advance(500);
   assert.equal(bad.blownUp, true);
 });
+
+test('the von Mises stress of a thick body counts the stress across the plane', () => {
+  // Stretched alike both ways: only the difference from the third is left.
+  const p = problem({ initial: 'squeeze', show: 'stress' }, 8);
+  const n = p.start.length / 2;
+  const a = 0.01;
+  const stretched = Float64Array.from({ length: 2 * n }, (_, c) => (a * (c < n ? c % 9 : Math.floor((c - n) / 9))) / 8);
+  const { mu } = material(1, 0.3, 'strain');
+  p.view(stretched).forEach((v) => assert.ok(Math.abs(v - 2 * mu * a) < 1e-12, `${v}`));
+});

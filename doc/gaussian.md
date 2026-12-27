@@ -44,7 +44,8 @@ assert.ok(Math.abs(Math.max(...panels.wave.now()) - 0.5) < 0.02);
 
 The mean distance from the reference at the end of the shared clock. The
 references are exact solutions, except for Fisher-KPP and KdV, where they are
-far finer computations.
+far finer computations by the same schemes, which cannot catch a mistake in
+them.
 
 <!-- convergence table -->
 | Equation | 128 cells | 256 cells |

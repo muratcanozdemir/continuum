@@ -94,11 +94,13 @@ export function problem(config, cells = DEFAULTS.cells) {
     return ux.map((_, i) => {
       if (show === 'volume') return ux[i] + vy[i];
       if (show === 'rotation') return vx[i] - uy[i];
-      // Von Mises: the part of the stress that changes shape.
+      // Von Mises: the part of the stress that changes shape. A thick body is
+      // also stressed across the plane, to keep it from moving that way.
+      const zz = plane === 'strain' ? solid.lambda * (ux[i] + vy[i]) : 0;
       const xx = (solid.lambda + 2 * solid.mu) * ux[i] + solid.lambda * vy[i];
       const yy = (solid.lambda + 2 * solid.mu) * vy[i] + solid.lambda * ux[i];
       const xy = solid.mu * (uy[i] + vx[i]);
-      return Math.sqrt(Math.max(xx * xx - xx * yy + yy * yy + 3 * xy * xy, 0));
+      return Math.sqrt(((xx - yy) ** 2 + (yy - zz) ** 2 + (zz - xx) ** 2) / 2 + 3 * xy * xy);
     });
   };
   const rest = sample(grid, (x, y) => [x, y]);

@@ -440,3 +440,12 @@ test('the arrows move a cursor within the picture and raise a line', () => {
   assert.equal(line[7], 0);
   assert.equal(raise(line, 2, 1, -1, 1, 4)[2], 1, 'held at the top');
 });
+
+test('alternating directions leave a harmonic field alone, whatever its sides do', () => {
+  for (const f of [(x, y) => x * x - y * y, (x, y) => x ** 3 - 3 * x * y * y]) {
+    const start = field(16, 16, f);
+    let u = start;
+    for (let i = 0; i < 50; i++) u = adiStep(u, 2, 2, 'dirichlet');
+    assert.ok(maxError(u.data, start.data) < 1e-12);
+  }
+});
